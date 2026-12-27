@@ -69,11 +69,11 @@ caterpillar), `images`, `shapes` (contours and midlines), `scheme` and
 ## Examples
 
 ``` r
-f <- system.file("extdata", "example_larvae.png", package = "LepiVisionR")
+f <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
 res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
 res$results[, c("larva_id", "length_mm", "size_class")]
 #>             larva_id length_mm size_class
-#> 1 example_larvae_L01     12.95     medium
-#> 2 example_larvae_L02     29.85      large
-#> 3 example_larvae_L03      6.25      small
+#> 1 example_larvae_L01     29.91      large
+#> 2 example_larvae_L02      6.22      small
+#> 3 example_larvae_L03     12.97     medium
 ```

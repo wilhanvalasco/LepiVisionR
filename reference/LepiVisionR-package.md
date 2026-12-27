@@ -15,6 +15,8 @@ control measures.
 
 Useful links:
 
+- <https://wilhanvalasco.github.io/LepiVisionR/>
+
 - <https://github.com/wilhanvalasco/LepiVisionR>
 
 - Report bugs at <https://github.com/wilhanvalasco/LepiVisionR/issues>

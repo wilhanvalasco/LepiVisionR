@@ -1,12 +1,22 @@
-# Draw outlines and midlines over the photograph
+# Plot an analysis
 
-Draw outlines and midlines over the photograph
+`type = "image"` draws outlines and midlines over the photograph.
+`type = "sizes"` shows the distribution of body lengths against the size
+classes.
 
 ## Usage
 
 ``` r
 # S3 method for class 'larva_analysis'
-plot(x, image = 1, zoom = NULL, labels = TRUE, ...)
+plot(
+  x,
+  type = c("image", "sizes"),
+  image = 1,
+  zoom = NULL,
+  labels = TRUE,
+  lang = c("en", "pt"),
+  ...
+)
 ```
 
 ## Arguments
@@ -14,6 +24,10 @@ plot(x, image = 1, zoom = NULL, labels = TRUE, ...)
 - x:
 
   A `larva_analysis` object.
+
+- type:
+
+  `"image"` or `"sizes"`.
 
 - image:
 
@@ -27,6 +41,10 @@ plot(x, image = 1, zoom = NULL, labels = TRUE, ...)
 
   Write the measurements beside each caterpillar.
 
+- lang:
+
+  `"en"` or `"pt"`, language of the text in `type = "sizes"`.
+
 - ...:
 
   Not used.
@@ -38,6 +56,9 @@ plot(x, image = 1, zoom = NULL, labels = TRUE, ...)
 ## Examples
 
 ``` r
-f <- system.file("extdata", "example_larvae.png", package = "LepiVisionR")
-plot(analyze_larvae(f, quiet = TRUE))
+f <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
+res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
+plot(res)
+
+plot(res, type = "sizes")
 ```

@@ -8,14 +8,14 @@ line below can be run as it is.
 ``` r
 
 library(LepiVisionR)
-photo <- system.file("extdata", "example_larvae.png", package = "LepiVisionR")
+photo <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
 res <- analyze_larvae(photo, calibration = 10, quiet = TRUE)
 res
 #> 3 caterpillar(s) in 1 image(s)
 #>            larva_id score length_px length_mm size_class quality
-#>  example_larvae_L01 0.752     129.5     12.95     medium      ok
-#>  example_larvae_L02 0.738     298.5     29.85      large      ok
-#>  example_larvae_L03 0.587      62.5      6.25      small      ok
+#>  example_larvae_L01 0.705     299.1     29.91      large      ok
+#>  example_larvae_L02 0.582      62.2      6.22      small      ok
+#>  example_larvae_L03 0.418     129.7     12.97     medium      ok
 #> Size classes: GRDC GrowNotes, Helicoverpa size categories (small up to 7 mm; medium 8-23 mm; large 24 mm or more) 
 #> Areas without a detection are not proof of absence.
 plot(res)
@@ -72,16 +72,27 @@ you do this with the mouse.
 
 b <- data.frame(image = basename(photo), res$results[1, c("x0", "y0", "x1", "y1")])
 analyze_larvae(photo, calibration = 10, boxes = b, quiet = TRUE)$results$length_mm
-#> [1] 12.95
+#> [1] 29.91
 ```
 
 ## Many photographs
 
 ``` r
 
-res <- analyze_larvae("my_photos/")
+res <- analyze_larvae("my_photos/", calibration = 10)
 export_results(res, "results/")
 ```
+
+The package ships six synthetic photographs. Two of them are used here:
+
+``` r
+
+f <- system.file("extdata", "batch", c("plant_02.jpg", "plant_04.jpg"), package = "LepiVisionR")
+batch <- analyze_larvae(f, calibration = 10, quiet = TRUE)
+plot(batch, "sizes")
+```
+
+![](getting-started_files/figure-html/unnamed-chunk-6-1.png)
 
 ## Limits
 

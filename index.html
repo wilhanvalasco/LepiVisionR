@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="index.html">LepiVisionR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,8 +71,16 @@
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/analyze_larvae.html">analyze_larvae</a></span><span class="op">(</span><span class="st">"photo.jpg"</span>, calibration <span class="op">=</span> <span class="fl">12</span><span class="op">)</span>   <span class="co"># 12 pixels per mm</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/export_results.html">export_results</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"results"</span><span class="op">)</span></span></code></pre></div>
+<div class="float">
+<img src="reference/figures/app-compare.png" alt="Original and processed photograph in the application"><div class="figcaption">Original and processed photograph in the application</div>
+</div>
+<p>The application has four areas: <strong>Analyse</strong> (original and processed photograph under a sliding bar, with correction by hand), <strong>Batch</strong> (many photographs, with an example set), <strong>Report</strong> and <strong>Export</strong>.</p>
 <p>Manual: <a href="https://wilhanvalasco.github.io/LepiVisionR/" class="uri">https://wilhanvalasco.github.io/LepiVisionR/</a></p>
 <table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
 <thead><tr>
 <th>Function</th>
 <th>Use</th>
@@ -91,8 +99,12 @@
 <td>published or personal size limits</td>
 </tr>
 <tr>
+<td><code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code></td>
+<td>outlined photograph or distribution of lengths</td>
+</tr>
+<tr>
 <td><code><a href="reference/export_results.html">export_results()</a></code></td>
-<td>CSV, annotated images, HTML report</td>
+<td>Excel, CSV, annotated images, masks, crops, HTML report</td>
 </tr>
 <tr>
 <td><code><a href="reference/run_app.html">run_app()</a></code></td>
@@ -103,13 +115,13 @@
 <div class="section level2">
 <h2 id="status">Status<a class="anchor" aria-label="anchor" href="#status"></a>
 </h2>
-<p>Development version. Tested on 60 photographs of potted soybean (one camera, one morning), leaving out one whole series at a time: 53% of the caterpillars found, 70% of the marks correct. <strong>Review every image.</strong> Given the right region, length agrees with the reviewed reference within about 6% (95% limits, n = 49 outlines accepted by the package). That reference was drawn with computer assistance, not with callipers.</p>
+<p>Development version. Tested on 60 photographs of potted soybean (one camera, one morning), leaving out one whole series at a time: 56% of the caterpillars found, 64% of the marks correct. <strong>Review every image.</strong> Given the right region, length agrees with the reviewed reference within about 8% (95% limits, n = 49 outlines accepted by the package). That reference was drawn with computer assistance, not with callipers.</p>
 <p>The package does not identify species, estimate instars or recommend control.</p>
 </div>
 <div class="section level2">
 <h2 id="português">Português<a class="anchor" aria-label="anchor" href="#portugu%C3%AAs"></a>
 </h2>
-<p>Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e classifica por tamanho. Use <code><a href="reference/run_app.html">LepiVisionR::run_app()</a></code> e escolha PT. A detecção automática encontra cerca de metade das lagartas em séries novas, portanto revise cada imagem no aplicativo. Guia completo em <code><a href="articles/guia-em-portugues.html">vignette("guia-em-portugues")</a></code>.</p>
+<p>Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e classifica por tamanho. Use <code><a href="reference/run_app.html">LepiVisionR::run_app()</a></code> e escolha PT. O aplicativo tem as abas Analisar, Lote, Relatório e Exportar, e um lote de exemplo com seis imagens. A detecção automática encontra cerca de metade das lagartas em séries novas, portanto revise cada imagem no aplicativo. Guia completo em <code><a href="articles/guia-em-portugues.html">vignette("guia-em-portugues")</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a>
