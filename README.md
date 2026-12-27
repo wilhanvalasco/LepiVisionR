@@ -21,7 +21,9 @@ export_results(res, "results")
 
 The application has four areas: **Analyse** (original and processed photograph under a sliding bar, with correction by hand), **Batch** (many photographs, with an example set), **Report** and **Export**.
 
-Manual: <https://wilhanvalasco.github.io/LepiVisionR/>
+**Try it in the browser, no installation: <https://wilhanvalasco.github.io/LepiVisionR/>**
+
+[Manual](https://wilhanvalasco.github.io/LepiVisionR/reference/index.html)
 
 | Function | Use |
 |---|---|
@@ -44,7 +46,7 @@ Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e cl
 
 ## Author
 
-<img src="man/figures/author.png" alt="Wilhan Valasco dos Santos" width="180" />
+<img src="man/figures/author.png" alt="Wilhan Valasco dos Santos" width="220" />
 
 **Wilhan Valasco dos Santos**, developer and maintainer. Agronomist, M.Sc. in Plant Protection, PhD candidate in Biotechnology and Biodiversity.
 

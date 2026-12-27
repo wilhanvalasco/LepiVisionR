@@ -15,5 +15,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with: {extra-packages: "any::pkgdown, local::.", needs: website}
       - run: Rscript -e 'pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)'
+      # the home page is hand written; pkgdown keeps the manual under /reference, /articles and /news
+      - run: cp -R website/. docs/
       - uses: JamesIves/github-pages-deploy-action@v4
         with: {clean: false, branch: gh-pages, folder: docs}

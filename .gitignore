@@ -13,3 +13,4 @@ docs/
 *.jpg
 !inst/extdata/batch/*.jpg
 !inst/extdata/*.jpg
+!website/**/*.jpg

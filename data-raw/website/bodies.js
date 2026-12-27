@@ -1,0 +1,9 @@
+// straightened example bodies as point clouds: node bodies.js
+const E=require('../../website/assets/engine.js'),fs=require('fs');const b=fs.readFileSync('website/assets/model.bin'),M=E.parseModel(b.buffer.slice(b.byteOffset,b.byteOffset+b.length));let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const names=['example_larvae.jpg',...[1,2,3,4,5,6].map(i=>`plant_0${i}.jpg`)],out=[],pts=[];
+for(let i=1;i<=7;i++){const r=fs.readFileSync(`par/${i}.raw`),w=r.readInt32LE(0),h=r.readInt32LE(4),n=w*h,im={w,h,c:[0,1,2].map(k=>Float32Array.from(r.subarray(8+k*n,8+(k+1)*n)))},o=E.analyze(im,M,.365,2016);
+for(const l of o.larvae){const p=l.midline,s=[0];for(let k=1;k<p.length;k++)s.push(s[k-1]+Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]));const T=s[s.length-1],c=l.contour,ins=(x,y)=>{let q=false;for(let a=0,z=c.length-1;a<c.length;z=a++)if((c[a][1]>y)!==(c[z][1]>y)&&x<(c[z][0]-c[a][0])*(y-c[a][1])/(c[z][1]-c[a][1])+c[a][0])q=!q;return q};
+const N=Math.round(700+l.length*20),st=pts.length/5;let tr=0,got=0;while(got<N&&tr++<N*20){const t=rnd()*T;let k=1;while(s[k]<t)k++;const f=(t-s[k-1])/(s[k]-s[k-1]||1),dx=p[k][0]-p[k-1][0],dy=p[k][1]-p[k-1][1],q=Math.hypot(dx,dy)||1,v=(rnd()*2-1)*l.width*.75,x=p[k-1][0]+f*dx-dy/q*v,y=p[k-1][1]+f*dy+dx/q*v;if(!ins(x,y))continue;const j=Math.round(x)+Math.round(y)*w;pts.push(Math.round(t/T*l.length*10),Math.round(v*10),im.c[0][j],im.c[1][j],im.c[2][j]);got++}
+out.push({f:names[i-1],mm:+(l.length/10).toFixed(2),w:+(l.width/10).toFixed(2),s:+l.score.toFixed(3),n:got,o:st})}}
+const n=pts.length/5,u=Buffer.alloc(n*7);for(let i=0;i<n;i++){u.writeInt16LE(pts[5*i],i*7);u.writeInt16LE(pts[5*i+1],i*7+2);for(let k=0;k<3;k++)u[i*7+4+k]=pts[5*i+2+k]}
+fs.writeFileSync('website/assets/bodies.bin',u);fs.writeFileSync('bodies.json',JSON.stringify(out));console.log(n,u.length,JSON.stringify(out));
