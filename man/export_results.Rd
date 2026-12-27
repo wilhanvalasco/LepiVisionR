@@ -2,26 +2,36 @@
 % Please edit documentation in R/output.R
 \name{export_results}
 \alias{export_results}
-\title{Save results, annotated images and a report}
+\title{Export measurements, images and a report}
 \usage{
-export_results(x, dir, images = TRUE, report = TRUE)
+export_results(
+  x,
+  dir,
+  what = c("csv", "images", "report"),
+  lang = c("en", "pt"),
+  info = list()
+)
 }
 \arguments{
-\item{x}{A \code{larva_analysis} object.}
+\item{x}{A \code{larva_analysis} object, or a list of them (one per photograph).}
 
 \item{dir}{Output folder, created if needed.}
 
-\item{images}{Also save the annotated images (PNG).}
+\item{what}{What to write: \code{"csv"} and \code{"xlsx"} tables, annotated \code{"images"}, binary \code{"masks"}, one \code{"crops"} image per
+caterpillar, and the HTML \code{"report"}. \code{"xlsx"} needs the \pkg{zip} package.}
 
-\item{report}{Also write a self-contained HTML report.}
+\item{lang}{Language of the report, \code{"en"} or \code{"pt"}.}
+
+\item{info}{Optional named list for the report header: \code{title}, \code{author}, \code{site}, \code{notes}.}
 }
 \value{
 Paths of the files written, invisibly.
 }
 \description{
-Save results, annotated images and a report
+Export measurements, images and a report
 }
 \examples{
-f <- system.file("extdata", "example_larvae.png", package = "LepiVisionR")
-export_results(analyze_larvae(f, quiet = TRUE), file.path(tempdir(), "larvae"), images = FALSE)
+f <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
+res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
+export_results(res, file.path(tempdir(), "larvae"), what = c("csv", "report"))
 }

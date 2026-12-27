@@ -17,7 +17,7 @@ O pacote traz uma imagem sintética com corpos de tamanho conhecido. Todas as li
 
 ```{r}
 library(LepiVisionR)
-foto <- system.file("extdata", "example_larvae.png", package = "LepiVisionR")
+foto <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
 res <- analyze_larvae(foto, calibration = 10, quiet = TRUE)
 res
 plot(res)
@@ -44,9 +44,19 @@ calibrate_image(c(0, 0, 2000, 0), length_mm = 200, length_sd_mm = 7,
 
 `size_scheme("embrapa")` separa em 15 mm. `size_scheme("grdc")` separa em pequena, média e grande. `size_scheme(c(10, 20))` usa os seus limites e registra que são seus. Um comprimento muito próximo do limite aparece como `undetermined` (indeterminado).
 
+## Muitas fotografias
+
+```{r, fig.width = 8, fig.height = 4.2}
+f <- system.file("extdata", "batch", c("plant_02.jpg", "plant_04.jpg"), package = "LepiVisionR")
+lote <- analyze_larvae(f, calibration = 10, quiet = TRUE)
+plot(lote, "sizes", lang = "pt")
+```
+
+`export_results(lote, "resultados", lang = "pt")` grava planilha Excel, CSV, fotografias anotadas e relatório.
+
 ## Aplicativo
 
-`run_app()` abre a interface. Escolha PT no topo. Passe o mouse sobre a lagarta para ver as medidas, arraste uma caixa para incluir uma lagarta que faltou e exclua as falsas.
+`run_app()` abre a interface. Escolha PT no topo. Em **Analisar**, arraste a barra vertical para comparar a fotografia original com a processada. Em **Lote**, processe várias fotos de uma vez ou carregue o lote de exemplo. **Relatório** e **Exportar** reúnem os resultados. Passe o mouse sobre a lagarta para ver as medidas, arraste uma caixa para incluir uma lagarta que faltou e exclua as falsas.
 
 ## Limitações
 

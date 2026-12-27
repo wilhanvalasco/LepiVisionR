@@ -1,126 +1,126 @@
 library(shiny)
 library(LepiVisionR)
+ns <- asNamespace("LepiVisionR")
 
 tr <- list(
-  tagline = c("Caterpillar size from photographs", "Tamanho de lagartas por fotografia"),
-  upload = c("Photographs", "Fotografias"), browse = c("Choose files", "Escolher arquivos"), none = c("JPG, PNG, TIFF or HEIC", "JPG, PNG, TIFF ou HEIC"),
-  example = c("Use the example", "Usar o exemplo"), run = c("Analyse", "Analisar"), scheme = c("Size classes", "Classes de tamanho"),
-  grdc = c("Small, medium, large (7 / 23 mm)", "Pequena, média, grande (7 / 23 mm)"), embrapa = c("Small, large (15 mm, Embrapa)", "Pequena, grande (15 mm, Embrapa)"),
-  custom = c("My own limits", "Meus limites"), lim = c("Limits in mm, separated by a comma", "Limites em mm, separados por vírgula"),
-  cal = c("Scale", "Escala"), calhelp = c("Press the ruler button on the image, click the two ends of an object of known size next to the caterpillar, then enter its size.",
-    "Aperte o botão da régua na imagem, clique nas duas pontas de um objeto de tamanho conhecido ao lado da lagarta e informe o tamanho."),
-  mm = c("Real size (mm)", "Tamanho real (mm)"), apply = c("Apply scale", "Aplicar escala"), clear = c("Remove scale", "Remover escala"),
-  allim = c("Use for all images", "Usar em todas as imagens"), sens = c("Detection sensitivity", "Sensibilidade da detecção"),
-  count = c("Caterpillars", "Lagartas"), mean = c("Mean length", "Comprimento médio"), range = c("Range", "Mínimo e máximo"), rev = c("To review", "Para revisar"),
-  image = c("Image", "Imagem"), results = c("Measurements", "Medidas"), export = c("Export", "Exportar"), dl = c("Download results (ZIP)", "Baixar resultados (ZIP)"),
-  empty = c("Add photographs to start.", "Adicione fotografias para começar."), nocal = c("No scale: lengths in pixels.", "Sem escala: comprimentos em pixels."),
-  scaled = c("Scale: %.2f px/mm", "Escala: %.2f px/mm"), absent = c("No detection here is not proof that there is no caterpillar.", "Região sem detecção não garante ausência de lagarta."),
-  id = c("ID", "ID"), len = c("Length", "Comprimento"), wid = c("Width", "Largura"), cls = c("Size", "Tamanho"), score = c("Score", "Confiança"), qual = c("Quality", "Qualidade"),
-  det = c("Automatic", "Automática"), man = c("Manual", "Manual"), source = c("Source of the limits", "Fonte dos limites"), working = c("Analysing", "Analisando"),
-  err = c("Could not analyse: ", "Não foi possível analisar: "), privacy = c("Images stay on this computer.", "As imagens ficam neste computador."),
-  masks = c("Outlines", "Contornos"), lines = c("Midlines", "Linhas de medida"), fill = c("Fill", "Preenchimento"),
-  t_add = c("Add a caterpillar: drag a box", "Incluir lagarta: arraste uma caixa"), t_del = c("Remove the selected caterpillar", "Excluir a lagarta selecionada"),
-  t_rule = c("Ruler: click two points", "Régua: clique em dois pontos"), t_fit = c("Fit to window", "Ajustar à janela"), t_in = c("Zoom in", "Ampliar"), t_out = c("Zoom out", "Reduzir"),
-  t_orig = c("Hold to see the original", "Segure para ver a original"), hist = c("Length distribution", "Distribuição dos comprimentos"))
-cls_pt <- c(small = "pequena", medium = "média", large = "grande", undetermined = "indeterminada", "not calibrated" = "sem escala", "check outline" = "revisar contorno")
-qual_pt <- c(ok = "ok", "check: outline reaches the box" = "revisar: contorno toca a caixa", "check: body curled on itself or poor outline" = "revisar: corpo enrolado ou contorno ruim",
-  "check: irregular outline" = "revisar: contorno irregular", "check: too few pixels" = "revisar: poucos pixels", "not measured" = "não medida")
+  tab1 = c("Analyse", "Analisar"), tab2 = c("Batch", "Lote"), tab3 = c("Report", "Relat\u00f3rio"), tab4 = c("Export", "Exportar"),
+  upload = c("Photographs", "Fotografias"), browse = c("Choose", "Escolher"), none = c("JPG, PNG, TIFF, HEIC", "JPG, PNG, TIFF, HEIC"),
+  example = c("Open an example", "Abrir um exemplo"), exbatch = c("Load the example batch", "Carregar o lote de exemplo"), run = c("Find and measure", "Localizar e medir"), runall = c("Process batch", "Processar lote"),
+  scheme = c("Size classes", "Classes de tamanho"), grdc = c("GRDC: 7 and 23 mm", "GRDC: 7 e 23 mm"), embrapa = c("Embrapa: 15 mm", "Embrapa: 15 mm"), custom = c("My own limits", "Meus limites"),
+  lim = c("Limits in mm, separated by ;", "Limites em mm, separados por ;"), cal = c("Scale", "Escala"),
+  calhelp = c("With the ruler, click the two ends of an object of known size beside the caterpillar.", "Com a r\u00e9gua, clique nas duas pontas de um objeto de tamanho conhecido ao lado da lagarta."),
+  ruler = c("Use the ruler", "Usar a r\u00e9gua"), mm = c("Real size (mm)", "Tamanho real (mm)"), apply = c("Apply", "Aplicar"), clear = c("Remove", "Remover"), allim = c("Same scale for all photographs", "Mesma escala em todas as fotos"),
+  sens = c("Sensitivity", "Sensibilidade"), count = c("Caterpillars", "Lagartas"), med = c("Median length", "Comprimento mediano"), range = c("Range", "M\u00ednimo e m\u00e1ximo"), rev = c("To review", "Para revisar"), photos = c("Photographs", "Fotografias"), fails = c("Failed", "Com falha"),
+  results = c("Measurements", "Medidas"), empty = c("Add a photograph or open the example.", "Adicione uma fotografia ou abra o exemplo."), nocal = c("No scale yet: lengths in pixels.", "Ainda sem escala: comprimentos em pixels."), scaled = c("%s pixels per mm", "%s pixels por mm"),
+  absent = c("No detection is not proof of absence.", "Regi\u00e3o sem detec\u00e7\u00e3o n\u00e3o garante aus\u00eancia."), id = c("ID", "ID"), len = c("Length", "Comprimento"), wid = c("Width", "Largura"), cls = c("Size", "Tamanho"), score = c("Score", "Confian\u00e7a"), qual = c("Quality", "Qualidade"),
+  det = c("Automatic", "Autom\u00e1tica"), man = c("Manual", "Manual"), source = c("Class limits", "Limites das classes"), working = c("Measuring", "Medindo"), err = c("Could not analyse: ", "N\u00e3o foi poss\u00edvel analisar: "), privacy = c("Your photographs stay on this computer.", "Suas fotos ficam neste computador."),
+  v_cmp = c("Compare", "Comparar"), v_proc = c("Processed", "Processada"), v_orig = c("Original", "Original"), lines = c("Midline", "Linha de medida"),
+  t_add = c("Add a caterpillar: drag a box", "Incluir lagarta: arraste uma caixa"), t_del = c("Remove the selected caterpillar", "Excluir a lagarta selecionada"), t_rule = c("Ruler: click two points", "R\u00e9gua: clique em dois pontos"), t_fit = c("Fit to window", "Ajustar \u00e0 janela"), t_in = c("Zoom in", "Ampliar"), t_out = c("Zoom out", "Reduzir"), t_full = c("Full screen", "Tela cheia"),
+  dist = c("Length distribution", "Distribui\u00e7\u00e3o dos comprimentos"), comp = c("Size classes", "Classes de tamanho"), byimg = c("By photograph", "Por fotografia"),
+  b_title = c("Measure many photographs at once", "Me\u00e7a v\u00e1rias fotografias de uma vez"), b_help = c("Choose several files. A photograph that fails does not stop the others, and each one opens for correction.", "Escolha v\u00e1rios arquivos. Uma foto com falha n\u00e3o interrompe as outras, e cada uma pode ser aberta para corre\u00e7\u00e3o."),
+  b_scale = c("Pixels per mm for the whole batch (optional)", "Pixels por mm para todo o lote (opcional)"), b_empty = c("Choose the files, or load the example batch with six photographs.", "Escolha os arquivos ou carregue o lote de exemplo, com seis fotografias."), b_ready = c("%d photographs ready", "%d fotografias prontas"), open = c("Open", "Abrir"), ok = c("Measured", "Medida"), review = c("Review", "Revisar"), zero = c("None found", "Nenhuma encontrada"), wait = c("Waiting", "Aguardando"), failed = c("Failed", "Falhou"),
+  r_head = c("Report details", "Dados do relat\u00f3rio"), r_title = c("Title", "T\u00edtulo"), r_author = c("Prepared by", "Elaborado por"), r_site = c("Site", "Local"), r_notes = c("Notes", "Observa\u00e7\u00f5es"), r_dl = c("Download HTML", "Baixar HTML"), r_pdf = c("Save as PDF", "Salvar em PDF"), r_empty = c("The report appears here after the first analysis.", "O relat\u00f3rio aparece aqui depois da primeira an\u00e1lise."), r_lang = c("Report language", "Idioma do relat\u00f3rio"),
+  e_title = c("Choose what to extract", "Escolha o que extrair"), e_help = c("Everything goes into one ZIP file.", "Tudo sai em um \u00fanico arquivo ZIP."), e_btn = c("Download ZIP", "Baixar ZIP"), e_empty = c("Analyse a photograph or a batch first.", "Analise uma foto ou um lote primeiro."),
+  e_xlsx = c("Excel workbook", "Planilha Excel"), e_xlsx2 = c("Measurements, photographs and settings", "Medidas, fotografias e configura\u00e7\u00f5es"), e_csv = c("CSV tables", "Tabelas CSV"), e_csv2 = c("For R, Python or any statistical software", "Para R, Python ou outro programa estat\u00edstico"), e_images = c("Annotated photographs", "Fotografias anotadas"), e_images2 = c("Red outline, midline and length", "Contorno vermelho, linha de medida e comprimento"),
+  e_crops = c("One image per caterpillar", "Uma imagem por lagarta"), e_crops2 = c("Close-up of each measured body", "Recorte ampliado de cada corpo medido"), e_masks = c("Masks", "M\u00e1scaras"), e_masks2 = c("Black and white, original resolution", "Preto e branco, na resolu\u00e7\u00e3o original"), e_report = c("HTML report", "Relat\u00f3rio HTML"), e_report2 = c("With the details filled in the Report tab", "Com os dados preenchidos na aba Relat\u00f3rio"))
 T_ <- function(k, l) unname(tr[[k]][if (identical(l, "pt")) 2 else 1])
-cl_ <- function(v, l) if (identical(l, "pt")) unname(cls_pt[v]) else v
-ql_ <- function(v, l) if (identical(l, "pt")) unname(qual_pt[v]) else v
-icon_ <- function(d) HTML(sprintf("<svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'>%s</svg>", d))
-ic <- list(add = "<rect x='4' y='4' width='16' height='16' rx='2' stroke-dasharray='3 3'/><path d='M12 9v6M9 12h6'/>", del = "<path d='M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12'/>",
-  rule = "<rect x='2.5' y='8.5' width='19' height='7' rx='1'/><path d='M7 8.5v3M11 8.5v4M15 8.5v3M19 8.5v3'/>", fit = "<path d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/>",
-  zin = "<path d='M12 6v12M6 12h12'/>", zout = "<path d='M6 12h12'/>", eye = "<path d='M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z'/><circle cx='12' cy='12' r='2.6'/>")
+icon_ <- function(d, s = 18) HTML(sprintf("<svg viewBox='0 0 24 24' width='%d' height='%d' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>%s</svg>", s, s, d))
+ic <- list(add = "<rect x='4' y='4' width='16' height='16' rx='2' stroke-dasharray='3 3'/><path d='M12 9v6M9 12h6'/>", del = "<path d='M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12'/>", rule = "<rect x='2.5' y='8.5' width='19' height='7' rx='1'/><path d='M7 8.5v3M11 8.5v4M15 8.5v3M19 8.5v3'/>",
+  fit = "<circle cx='12' cy='12' r='3'/><path d='M12 3v3M12 18v3M3 12h3M18 12h3'/>", zin = "<path d='M12 6v12M6 12h12'/>", zout = "<path d='M6 12h12'/>", full = "<path d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/>")
+logo <- HTML("<svg viewBox='0 0 28 28' width='28' height='28' aria-hidden='true'><path d='M4 21C3 9 12 4 25 4c0 13-8 20-21 17z' fill='#0B5D44'/><path d='M8 18c3-6 6 0 9-4s4-3 5-2.500' fill='none' stroke='#fff' stroke-width='4.200' stroke-linecap='round'/><path d='M8 18c3-6 6 0 9-4s4-3 5-2.500' fill='none' stroke='#E11D2E' stroke-width='1.200' stroke-linecap='round'/></svg>")
 
 ui <- function(req) {
   l <- if (identical(parseQueryString(req$QUERY_STRING)$lang, "pt")) "pt" else "en"; t <- function(k) T_(k, l)
   btn <- function(id, k, d) tags$button(id = id, type = "button", class = "tool", title = t(k), `aria-label` = t(k), icon_(d))
-  tags$html(lang = l, tags$head(tags$meta(name = "viewport", content = "width=device-width, initial-scale=1"), tags$title("LepiVisionR"),
-      tags$link(rel = "stylesheet", href = "app.css")),
+  up <- function(id, multi) fileInput(id, t("upload"), multiple = multi, accept = c("image/*", ".heic", ".tif", ".tiff"), buttonLabel = t("browse"), placeholder = t("none"))
+  tabs <- c("analyse", "batch", "report", "export")
+  pick <- function(k, on) tags$label(class = "choice", tags$input(type = "checkbox", name = "what", value = k, checked = if (on) NA), span(tags$b(t(paste0("e_", k))), tags$small(t(paste0("e_", k, "2")))))
+  tags$html(lang = l, tags$head(tags$meta(name = "viewport", content = "width=device-width, initial-scale=1"), tags$title("LepiVisionR"), tags$link(rel = "icon", href = "data:,"), tags$link(rel = "stylesheet", href = "app.css")),
     tags$body(`data-lang` = l, bootstrapLib(),
-      tags$header(div(class = "brand", tags$b("LepiVisionR"), span(t("tagline"))),
-        tags$nav(tags$a(href = "?lang=en", class = if (l == "en") "on", "EN"), tags$a(href = "?lang=pt", class = if (l == "pt") "on", "PT"))),
-      tags$main(
-        tags$aside(
-          fileInput("files", t("upload"), multiple = TRUE, accept = c("image/*", ".heic", ".tif", ".tiff"), buttonLabel = t("browse"), placeholder = t("none")),
-          actionLink("example", t("example")),
-          selectInput("scheme", t("scheme"), stats::setNames(c("grdc", "embrapa", "custom"), c(t("grdc"), t("embrapa"), t("custom"))), selectize = FALSE),
-          conditionalPanel("input.scheme=='custom'", textInput("limits", t("lim"), "10, 20")),
+      tags$header(class = "top", div(class = "brand", logo, "LepiVisionR"), tags$nav(role = "tablist", lapply(1:4, function(i) tags$button(type = "button", role = "tab", class = if (i == 1) "tab on" else "tab", `data-tab` = tabs[i], `aria-selected` = if (i == 1) "true" else "false", t(paste0("tab", i))))),
+        div(class = "lang", tags$a(href = "?lang=en", class = if (l == "en") "on", "EN"), tags$a(href = "?lang=pt", class = if (l == "pt") "on", "PT"))),
+      tags$main(id = "p_analyse", class = "pane split",
+        tags$aside(up("files", TRUE), actionLink("example", t("example")), selectInput("scheme", t("scheme"), stats::setNames(c("grdc", "embrapa", "custom"), c(t("grdc"), t("embrapa"), t("custom"))), selectize = FALSE), conditionalPanel("input.scheme=='custom'", textInput("limits", t("lim"), "10; 20")),
           sliderInput("sens", t("sens"), 0, 100, 50, ticks = FALSE), actionButton("run", t("run"), class = "primary"),
-          tags$section(tags$h2(t("cal")), p(class = "help", t("calhelp")), numericInput("ref_mm", t("mm"), NA, min = .1),
-            checkboxInput("cal_all", t("allim"), FALSE), div(class = "row2", actionButton("cal_apply", t("apply")), actionButton("cal_clear", t("clear"))), uiOutput("cal_state")),
-          tags$section(tags$h2(t("export")), downloadButton("zip", t("dl"), icon = NULL)), p(class = "help", t("privacy"))),
+          tags$section(tags$h2(t("cal")), p(class = "help", t("calhelp")), tags$button(type = "button", class = "btn wide", id = "rule2", icon_(ic$rule, 16), t("ruler")), div(class = "row2", numericInput("ref_mm", t("mm"), NA, min = .1), actionButton("cal_apply", t("apply")), actionButton("cal_clear", t("clear"))), checkboxInput("cal_all", t("allim"), FALSE), uiOutput("cal_state")), p(class = "help", t("privacy"))),
         div(class = "work", uiOutput("kpi"),
-          div(class = "bar", uiOutput("pick", inline = TRUE), div(class = "tools", btn("t_in", "t_in", ic$zin), btn("t_out", "t_out", ic$zout), btn("t_fit", "t_fit", ic$fit),
-              btn("t_orig", "t_orig", ic$eye), btn("t_rule", "t_rule", ic$rule), btn("t_add", "t_add", ic$add), btn("t_del", "t_del", ic$del))),
-          div(id = "viewer", tabindex = "0", tags$canvas(id = "cv"), div(id = "tip"), div(id = "blank", t("empty"))),
-          div(class = "layers", tags$label(tags$input(type = "checkbox", id = "l_mask", checked = NA), t("masks")), tags$label(tags$input(type = "checkbox", id = "l_line", checked = NA), t("lines")),
-            tags$label(t("fill"), tags$input(type = "range", id = "l_fill", min = 0, max = 100, value = 25)), span(class = "help", t("absent"))),
-          div(class = "lower", div(tags$h2(t("results")), uiOutput("table"), uiOutput("src")), div(tags$h2(t("hist")), plotOutput("hist", height = 210))))),
+          div(class = "stage", div(class = "bar", div(class = "seg", role = "group", lapply(c("cmp", "proc", "orig"), function(k) tags$button(type = "button", `data-view` = k, class = if (k == "cmp") "on", t(paste0("v_", k))))), uiOutput("pick", inline = TRUE),
+              div(class = "tools", btn("t_rule", "t_rule", ic$rule), btn("t_add", "t_add", ic$add), btn("t_del", "t_del", ic$del), tags$i(), btn("t_out", "t_out", ic$zout), btn("t_in", "t_in", ic$zin), btn("t_fit", "t_fit", ic$fit), btn("t_full", "t_full", ic$full))),
+            div(id = "viewer", tabindex = "0", tags$canvas(id = "cv"), span(class = "tag left", t("v_orig")), span(class = "tag right", t("v_proc")), div(id = "tip"), div(id = "blank", t("empty")))),
+          p(class = "help foot", t("absent")), uiOutput("lower"))),
+      tags$main(id = "p_batch", class = "pane split", hidden = NA,
+        tags$aside(tags$h1(t("b_title")), p(class = "help", t("b_help")), up("bfiles", TRUE), actionLink("exbatch", t("exbatch")), numericInput("bscale", t("b_scale"), NA, min = .01), actionButton("brun", t("runall"), class = "primary")),
+        div(class = "work", uiOutput("bkpi"), uiOutput("cards"), uiOutput("bcharts"))),
+      tags$main(id = "p_report", class = "pane split", hidden = NA,
+        tags$aside(tags$h1(t("r_head")), textInput("r_title", t("r_title"), ""), textInput("r_author", t("r_author"), ""), textInput("r_site", t("r_site"), ""), textAreaInput("r_notes", t("r_notes"), "", rows = 4), selectInput("r_lang", t("r_lang"), c("Portugu\u00eas" = "pt", English = "en"), selected = l, selectize = FALSE), downloadButton("r_dl", t("r_dl"), icon = NULL, class = "primary"), tags$button(type = "button", id = "r_pdf", class = "btn wide", t("r_pdf"))),
+        div(class = "paper", uiOutput("report"))),
+      tags$main(id = "p_export", class = "pane", hidden = NA, div(class = "extract", tags$h1(t("e_title")), p(class = "help", t("e_help")), div(class = "choices", id = "what", pick("xlsx", TRUE), pick("csv", TRUE), pick("images", TRUE), pick("crops", FALSE), pick("masks", FALSE), pick("report", TRUE)), uiOutput("e_state"), downloadButton("zip", t("e_btn"), icon = NULL, class = "primary"))),
       tags$script(src = "app.js")))
 }
 
 server <- function(input, output, session) {
-  lang <- isolate(if (identical(parseQueryString(session$clientData$url_search)$lang, "pt")) "pt" else "en"); t <- function(k) T_(k, lang)
-  S <- reactiveValues(files = NULL, res = NULL, cal = list(), cur = NULL, pts = NULL)
-  dir <- tempfile("lepi"); dir.create(dir); session$onSessionEnded(function() unlink(dir, recursive = TRUE)); addResourcePath(paste0("img", session$token), dir)
-  observeEvent(input$files, { nm <- make.unique(gsub("[^[:alnum:]._-]", "_", input$files$name)); p <- file.path(dir, nm); file.copy(input$files$datapath, p, overwrite = TRUE); load_files(p) })
-  observeEvent(input$example, { f <- system.file("extdata", "example_larvae.png", package = "LepiVisionR"); p <- file.path(dir, basename(f)); file.copy(f, p, overwrite = TRUE)
-    load_files(p); S$cal[[basename(p)]] <- 10; analyse() })
-  load_files <- function(p) { S$files <- p; S$res <- NULL; S$cal <- list(); S$cur <- basename(p[1]) }
-  scheme <- function() { if (input$scheme != "custom") return(size_scheme(input$scheme))
-    size_scheme(as.numeric(strsplit(input$limits, "[,;]")[[1]])) }
-  thr <- function() { m <- LepiVisionR:::lv_default_model$threshold; s <- input$sens / 100; if (s >= .5) m * (1 - s) * 2 + .02 * (s - .5) * 2 else m + (.98 - m) * (.5 - s) * 2 }
+  lang <- isolate(if (identical(parseQueryString(session$clientData$url_search)$lang, "pt")) "pt" else "en"); t <- function(k) T_(k, lang); num <- function(v, d = 1) ns$lv_num(v, lang, d); word <- function(k) unname(ns$lv_words[[lang]][k])
+  qual <- function(s) if (lang == "pt") unname(ns$lv_quality_pt[s]) else s; dot <- function(k) tags$i(class = "dot", style = paste0("background:", ns$lv_pal$class[[k]]))
+  S <- reactiveValues(files = NULL, res = list(), bad = list(), cal = list(), cur = NULL, pts = NULL)
+  dir <- tempfile("lepi"); dir.create(dir); session$onSessionEnded(function() unlink(dir, recursive = TRUE)); pre <- paste0("img", session$token); addResourcePath(pre, dir)
   safe <- function(expr) tryCatch(expr, error = function(e) { showNotification(paste0(t("err"), conditionMessage(e)), type = "error", duration = 8); NULL })
-  measure <- function(files, boxes = NULL) analyze_larvae(files, calibration = lapply(files, function(f) S$cal[[basename(f)]]), scheme = scheme(), threshold = thr(), boxes = boxes, quiet = TRUE)
-  analyse <- function() { req(S$files); withProgress(message = t("working"), { R <- list()
-      for (i in seq_along(S$files)) { r <- safe(measure(S$files[i])); if (!is.null(r)) R[[basename(S$files[i])]] <- r; incProgress(1 / length(S$files), detail = basename(S$files[i])) } }); S$res <- R }
-  observeEvent(input$run, analyse())
-  cur <- reactive({ req(S$res, S$cur); S$res[[S$cur]] })
-  all_rows <- reactive({ if (!length(S$res)) return(NULL); do.call(rbind, lapply(S$res, function(r) r$results)) })
-  # corrections: redo the measurement of one image from its boxes
-  redo <- function(b) { f <- S$files[basename(S$files) == S$cur]; old <- S$res[[S$cur]]$results
-    r <- safe(measure(f, b)); if (is.null(r)) return(); k <- match(paste(r$results$x0, r$results$y0, r$results$x1, r$results$y1), paste(old$x0, old$y0, old$x1, old$y1))
-    r$results$score <- old$score[k]; r$results$source <- ifelse(is.na(k), "manual", old$source[k]); S$res[[S$cur]] <- r }
-  bx <- function() { r <- S$res[[S$cur]]$results; data.frame(image = rep(S$cur, nrow(r)), r[, c("x0", "y0", "x1", "y1")]) }
-  observeEvent(input$add_box, { req(S$files, S$cur); if (is.null(S$res)) S$res <- list(); b <- as.numeric(unlist(input$add_box[c("x0", "y0", "x1", "y1")]))
-    n <- data.frame(image = S$cur, x0 = b[1], y0 = b[2], x1 = b[3], y1 = b[4]); redo(if (is.null(S$res[[S$cur]])) n else rbind(bx(), n)) })
-  observeEvent(input$del_id, { req(S$res[[S$cur]]); b <- bx(); redo(b[S$res[[S$cur]]$results$larva_id != input$del_id$id, , drop = FALSE]) })
+  put <- function(from, names) { p <- file.path(dir, make.unique(gsub("[^[:alnum:]._-]", "_", names))); file.copy(from, p, overwrite = TRUE); S$files <- p; S$res <- list(); S$bad <- list(); S$cal <- list(); S$pts <- NULL; S$cur <- basename(p[1]); p }
+  scheme <- function() if (input$scheme != "custom") size_scheme(input$scheme) else size_scheme(suppressWarnings(as.numeric(gsub(",", ".", strsplit(input$limits, ";")[[1]], fixed = TRUE))))
+  thr <- function() { m <- ns$lv_default_model$threshold; s <- input$sens / 100; if (s >= .5) m * (1 - s) * 2 + .02 * (s - .5) * 2 else m + (.98 - m) * (.5 - s) * 2 }
+  measure <- function(f, boxes = NULL) analyze_larvae(f, calibration = list(S$cal[[basename(f)]]), scheme = scheme(), threshold = thr(), boxes = boxes, quiet = TRUE)
+  process <- function(files) { n <- length(files); withProgress(message = t("working"), value = 0, for (i in seq_len(n)) { k <- basename(files[i]); incProgress(0, detail = sprintf("%d / %d  %s", i, n, k)); S$bad[[k]] <- NULL
+      r <- tryCatch(measure(files[i]), error = function(e) conditionMessage(e)); if (is.character(r)) { S$bad[[k]] <- r; S$res[[k]] <- NULL } else S$res[[k]] <- r; incProgress(1 / n) })
+    if (length(S$bad) && n == 1) showNotification(paste0(t("err"), S$bad[[1]]), type = "error", duration = 8) }
+  observeEvent(input$files, put(input$files$datapath, input$files$name)); observeEvent(input$bfiles, put(input$bfiles$datapath, input$bfiles$name))
+  observeEvent(input$example, { p <- put(system.file("extdata", "example_larvae.jpg", package = "LepiVisionR"), "example_larvae.jpg"); S$cal[[basename(p)]] <- 10; process(p) })
+  observeEvent(input$exbatch, { f <- list.files(system.file("extdata", "batch", package = "LepiVisionR"), "jpg$", full.names = TRUE); put(f, basename(f)); updateNumericInput(session, "bscale", value = 10) })
+  observeEvent(input$run, { req(S$files, S$cur); process(S$files[basename(S$files) == S$cur]) })
+  observeEvent(input$brun, { req(S$files); if (isTRUE(input$bscale > 0)) for (k in basename(S$files)) S$cal[[k]] <- input$bscale; process(S$files) })
+  all <- reactive({ k <- intersect(basename(S$files), names(S$res)); if (!length(k)) NULL else ns$lv_merge(S$res[k]) })
+
+  # corrections: measure one photograph again from its boxes
+  redo <- function(k, b) { f <- S$files[basename(S$files) == k]; old <- S$res[[k]]$results; r <- safe(measure(f, b)); if (is.null(r)) return(); q <- c("x0", "y0", "x1", "y1")
+    m <- if (is.null(old)) rep(NA, nrow(r$results)) else match(do.call(paste, r$results[q]), do.call(paste, old[q])); if (!is.null(old)) { r$results$score <- old$score[m]; r$results$source <- ifelse(is.na(m), "manual", old$source[m]) }; S$res[[k]] <- r }
+  bx <- function(k) { r <- S$res[[k]]$results; data.frame(image = rep(k, nrow(r)), r[, c("x0", "y0", "x1", "y1")]) }
+  observeEvent(input$add_box, { req(S$files, S$cur); b <- as.numeric(unlist(input$add_box[c("x0", "y0", "x1", "y1")])); n <- data.frame(image = S$cur, x0 = b[1], y0 = b[2], x1 = b[3], y1 = b[4]); redo(S$cur, if (is.null(S$res[[S$cur]])) n else rbind(bx(S$cur), n)) })
+  observeEvent(input$del_id, { req(S$res[[S$cur]]); redo(S$cur, bx(S$cur)[S$res[[S$cur]]$results$larva_id != input$del_id$id, , drop = FALSE]) })
   observeEvent(input$ruler, S$pts <- as.numeric(unlist(input$ruler[c("x0", "y0", "x1", "y1")])))
-  recal <- function() for (n in names(S$res)) { keep <- S$cur; S$cur <- n; redo(bx()); S$cur <- keep }
-  observeEvent(input$cal_apply, { req(S$pts, input$ref_mm > 0); k <- safe(calibrate_image(S$pts, input$ref_mm, input$ref_mm * .01)); req(k)
-    for (n in if (isTRUE(input$cal_all)) basename(S$files) else S$cur) S$cal[[n]] <- k; recal() })
-  observeEvent(input$cal_clear, { S$cal <- list(); S$pts <- NULL; recal() })
-  observeEvent(input$scheme, if (length(S$res)) recal(), ignoreInit = TRUE); observeEvent(input$limits, if (length(S$res) && input$scheme == "custom") safe(recal()), ignoreInit = TRUE)
-  output$pick <- renderUI({ req(S$files); selectInput("img", NULL, basename(S$files), selected = isolate(S$cur), selectize = FALSE) })
-  observeEvent(input$img, S$cur <- input$img)
-  observe({ req(S$files, S$cur); f <- S$files[basename(S$files) == S$cur]; v <- file.path(dir, paste0("view_", tools::file_path_sans_ext(S$cur), ".jpg"))
-    im <- safe(magick::image_orient(magick::image_read(f)[1])); req(im); i <- magick::image_info(im)
-    if (!file.exists(v)) magick::image_write(magick::image_resize(im, "2400x2400>"), v, format = "jpeg", quality = 90)
-    session$sendCustomMessage("image", list(url = paste0("img", session$token, "/", utils::URLencode(basename(v))), w = i$width, h = i$height, key = S$cur)) })
+  recal <- function(k = names(S$res)) for (n in intersect(k, names(S$res))) redo(n, bx(n))
+  observeEvent(input$cal_apply, { req(S$pts, isTRUE(input$ref_mm > 0)); k <- safe(calibrate_image(S$pts, input$ref_mm, input$ref_mm * .01)); req(k); to <- if (isTRUE(input$cal_all)) basename(S$files) else S$cur; for (n in to) S$cal[[n]] <- k; recal(to) })
+  observeEvent(input$cal_clear, { S$cal <- list(); S$pts <- NULL; recal() }); observeEvent(input$scheme, recal(), ignoreInit = TRUE); observeEvent(input$limits, if (input$scheme == "custom") recal(), ignoreInit = TRUE)
+
+  output$pick <- renderUI({ req(length(S$files) > 1); selectInput("img", NULL, basename(S$files), selected = S$cur, selectize = FALSE) })
+  observeEvent(input$img, S$cur <- input$img); observeEvent(input$open, { req(input$open$k %in% basename(S$files)); S$cur <- input$open$k })
+  observe({ req(S$files, S$cur); f <- S$files[basename(S$files) == S$cur]; im <- safe(magick::image_orient(magick::image_read(f)[1])); if (is.null(im)) return(); i <- magick::image_info(im); v <- paste0("view_", tools::file_path_sans_ext(S$cur), ".jpg")
+    magick::image_write(magick::image_resize(im, "2400x2400>"), file.path(dir, v), format = "jpeg", quality = 90); session$sendCustomMessage("image", list(url = paste0(pre, "/", utils::URLencode(v), "?", as.integer(Sys.time())), w = i$width, h = i$height, key = S$cur)) })
   observe({ req(S$cur); r <- S$res[[S$cur]]; if (is.null(r)) { session$sendCustomMessage("shapes", list(key = S$cur, items = list())); return() }
-    d <- r$results; u <- function(px, mm) if (is.na(px)) "-" else if (is.na(mm)) paste(round(px), "px") else paste(format(round(mm, 1), nsmall = 1), "mm")
-    it <- lapply(seq_len(nrow(d)), function(i) { s <- r$shapes[[d$larva_id[i]]]; list(id = d$larva_id[i], box = as.numeric(d[i, c("x0", "y0", "x1", "y1")]), ok = d$quality[i] == "ok",
-      contour = if (is.null(s)) list() else unname(round(s$contour, 1)), midline = if (is.null(s)) list() else unname(round(s$midline, 1)),
-      rows = list(c(t("score"), if (is.na(d$score[i])) t("man") else sprintf("%s %.0f%%", t("det"), 100 * d$score[i])), c(t("len"), u(d$length_px[i], d$length_mm[i])), c(t("wid"), u(d$width_px[i], d$width_mm[i])),
-        c(t("cls"), paste0(cl_(d$size_class[i], lang), if (!is.na(d$class_probability[i])) sprintf(" (%.0f%%)", 100 * d$class_probability[i]))), c(t("qual"), ql_(d$quality[i], lang)), c(t("source"), r$scheme$source))) })
+    d <- r$results; u <- function(px, mm) if (is.na(px)) "-" else if (is.na(mm)) paste(round(px), "px") else paste(num(mm), "mm")
+    it <- lapply(seq_len(nrow(d)), function(i) { s <- r$shapes[[d$larva_id[i]]]; list(id = d$larva_id[i], box = as.numeric(d[i, c("x0", "y0", "x1", "y1")]), ok = d$quality[i] == "ok", label = u(d$length_px[i], d$length_mm[i]), contour = if (is.null(s)) list() else unname(round(s$contour, 1)), midline = if (is.null(s)) list() else unname(round(s$midline, 1)),
+      rows = list(c(t("cls"), paste0(word(d$size_class[i]), if (!is.na(d$class_probability[i])) sprintf(" (%.0f%%)", 100 * d$class_probability[i]))), c(t("wid"), u(d$width_px[i], d$width_mm[i])), c(t("score"), if (is.na(d$score[i])) t("man") else sprintf("%s, %.0f%%", t("det"), 100 * d$score[i])), c(t("qual"), qual(d$quality[i])))) })
     session$sendCustomMessage("shapes", list(key = S$cur, items = it)) })
-  output$table <- renderUI({ d <- all_rows(); if (is.null(d) || !nrow(d)) return(p(class = "help", if (is.null(d)) t("empty") else t("absent")))
-    q <- function(px, mm) ifelse(is.na(px), "-", ifelse(is.na(mm), paste(round(px), "px"), paste(format(round(mm, 1), nsmall = 1, trim = TRUE), "mm")))
-    div(class = "scroll", tags$table(tags$thead(tags$tr(lapply(c("id", "len", "wid", "cls", "score", "qual"), function(k) tags$th(t(k))))),
-      tags$tbody(lapply(seq_len(nrow(d)), function(i) tags$tr(`data-id` = d$larva_id[i], `data-img` = d$image[i], tabindex = "0", tags$td(d$larva_id[i]), tags$td(q(d$length_px[i], d$length_mm[i])), tags$td(q(d$width_px[i], d$width_mm[i])),
-        tags$td(cl_(d$size_class[i], lang)), tags$td(if (is.na(d$score[i])) t("man") else sprintf("%.0f%%", 100 * d$score[i])), tags$td(ql_(d$quality[i], lang))))))) })
-  output$src <- renderUI({ req(length(S$res), S$res[[1]]); s <- S$res[[1]]$scheme; req(s, length(s$url)); p(class = "help", t("source"), ": ", if (is.na(s$url)) s$source else tags$a(href = s$url, target = "_blank", rel = "noopener", s$source)) })
-  output$cal_state <- renderUI({ k <- if (!is.null(S$cur)) S$cal[[S$cur]]; p(class = "help", if (is.null(k)) t("nocal") else sprintf(t("scaled"), if (is.numeric(k)) k else k$px_per_mm)) })
-  output$kpi <- renderUI({ d <- all_rows(); if (is.null(d)) return(NULL); ok <- d[d$quality == "ok", ]; mm <- nrow(ok) && !anyNA(ok$length_mm); v <- if (mm) ok$length_mm else ok$length_px; un <- if (mm) " mm" else " px"
-    f <- function(z) if (mm) format(round(z, 1), nsmall = 1) else round(z); box <- function(k, z) div(span(t(k)), tags$b(z))
-    div(class = "kpi", box("count", nrow(d)), box("mean", if (nrow(ok)) paste0(f(mean(v)), un) else "-"), box("range", if (nrow(ok)) paste0(f(min(v)), " - ", f(max(v)), un) else "-"), box("rev", sum(d$quality != "ok"))) })
-  output$hist <- renderPlot({ d <- all_rows(); req(d); d <- d[d$quality == "ok", ]; req(nrow(d)); mm <- !anyNA(d$length_mm); v <- sort(if (mm) d$length_mm else d$length_px); lim <- if (mm) S$res[[1]]$scheme$limits
-    par(mar = c(3.4, 0.6, 0.6, 0.6), mgp = c(2, .5, 0), fg = "#94A3B8", col.axis = "#475569", col.lab = "#334155", bg = "transparent"); b <- pretty(c(0, v), 12); n <- cut(v, b, labels = FALSE); y <- ave(v, n, FUN = seq_along)
-    plot(v, y, xlim = range(b), ylim = c(.3, max(4, y) + .6), pch = 21, cex = 1.5, col = "#FFFFFF", bg = "#2563EB", yaxt = "n", ylab = "", xlab = if (mm) "mm" else "px", bty = "n", tcl = -.2)
-    abline(v = lim, col = "#059669", lty = 3) }, bg = "transparent", res = 96)
-  output$zip <- downloadHandler("lepivisionr_results.zip", function(file) { req(length(S$res)); o <- tempfile(); dir.create(o); utils::write.csv(all_rows(), file.path(o, "larvae.csv"), row.names = FALSE)
-    for (n in names(S$res)) export_results(S$res[[n]], file.path(o, tools::file_path_sans_ext(n))); old <- setwd(o); on.exit(setwd(old)); zip::zipr(file, list.files(".", full.names = TRUE)) })
+
+  kpis <- function(d, extra = NULL) { z <- ns$lv_lengths(d); un <- paste0(" ", z$unit); box <- function(k, v) div(span(t(k)), tags$b(v)); f <- function(v) num(v, if (z$mm) 1 else 0)
+    div(class = "kpi", extra, box("count", nrow(d)), if (length(z$v)) tagList(box("med", paste0(f(stats::median(z$v)), un)), box("range", paste0(f(min(z$v)), if (lang == "pt") " a " else " to ", f(max(z$v)), un))), box("rev", sum(d$quality != "ok"))) }
+  charts <- function(x) { d <- x$results; s <- ns$lv_svg_sizes(d, x$scheme, lang); if (!nzchar(s)) return(NULL); div(class = "charts", div(tags$h2(t("dist")), HTML(s)), div(tags$h2(t("comp")), HTML(ns$lv_html_classes(d, x$scheme, lang)))) }
+  output$kpi <- renderUI({ req(S$cur, S$res[[S$cur]]); kpis(S$res[[S$cur]]$results) })
+  output$lower <- renderUI({ req(S$cur, S$res[[S$cur]]); x <- S$res[[S$cur]]; d <- x$results; if (!nrow(d)) return(NULL); q <- function(px, mm) ifelse(is.na(px), "-", ifelse(is.na(mm), paste(round(px), "px"), paste(num(mm), "mm")))
+    tagList(tags$h2(t("results")), div(class = "scroll", tags$table(tags$thead(tags$tr(lapply(c("id", "len", "wid", "cls", "score", "qual"), function(k) tags$th(t(k))))), tags$tbody(lapply(seq_len(nrow(d)), function(i) tags$tr(`data-id` = d$larva_id[i], tabindex = "0", tags$td(d$larva_id[i]), tags$td(tags$b(q(d$length_px[i], d$length_mm[i]))), tags$td(q(d$width_px[i], d$width_mm[i])), tags$td(dot(d$size_class[i]), word(d$size_class[i])), tags$td(if (is.na(d$score[i])) t("man") else sprintf("%.0f%%", 100 * d$score[i])), tags$td(qual(d$quality[i]))))))), charts(x),
+      p(class = "help", paste0(t("source"), ": "), if (is.na(x$scheme$url)) x$scheme$source else tags$a(href = x$scheme$url, target = "_blank", rel = "noopener", x$scheme$source))) })
+  output$cal_state <- renderUI({ k <- if (!is.null(S$cur)) S$cal[[S$cur]]; p(class = "help", if (is.null(k)) t("nocal") else sprintf(t("scaled"), num(if (is.numeric(k)) k else k$px_per_mm, 2))) })
+
+  plain <- function(f) { i <- magick::image_resize(magick::image_orient(magick::image_read(f)[1]), "640x640>"); p <- paste0("th_", tools::file_path_sans_ext(basename(f)), ".jpg"); magick::image_write(i, file.path(dir, p), format = "jpeg", quality = 80); paste0(pre, "/", utils::URLencode(p)) }
+  output$bkpi <- renderUI({ x <- all(); req(x, length(S$files) > 1); kpis(x$results, tagList(div(span(t("photos")), tags$b(nrow(x$images))), if (length(S$bad)) div(span(t("fails")), tags$b(length(S$bad))))) })
+  output$cards <- renderUI({ if (is.null(S$files)) return(div(class = "blank", t("b_empty")))
+    tagList(if (!length(S$res)) p(class = "ready", sprintf(t("b_ready"), length(S$files))), div(class = "cards", lapply(S$files, function(f) { k <- basename(f); r <- S$res[[k]]; bad <- S$bad[[k]]; z <- if (!is.null(r)) ns$lv_lengths(r$results)
+      src <- if (!is.null(r)) ns$lv_thumb(r, 1, 640) else tryCatch(plain(f), error = function(e) NULL); st <- if (!is.null(bad)) "failed" else if (is.null(r)) "wait" else if (!nrow(r$results)) "zero" else if (any(r$results$quality != "ok")) "review" else "ok"
+      tags$button(type = "button", class = paste("card", st), `data-open` = k, div(class = "ph", if (!is.null(src)) tags$img(src = src, alt = "")), div(class = "cap", tags$b(k), span(class = "st", t(st)), span(if (!is.null(bad)) bad else if (length(z$v)) paste0(nrow(r$results), " \u00b7 ", num(stats::median(z$v), if (z$mm) 1 else 0), " ", z$unit) else ""))) }))) })
+  output$bcharts <- renderUI({ x <- all(); req(x, length(S$files) > 1, nrow(x$results) > 0); tagList(charts(x), tags$h2(t("byimg")), div(class = "wide", HTML(ns$lv_svg_images(x, lang)))) })
+
+  info <- reactive(list(title = input$r_title, author = input$r_author, site = input$r_site, notes = input$r_notes)); info_d <- debounce(info, 700)
+  output$report <- renderUI({ x <- all(); if (is.null(x)) return(div(class = "blank", t("r_empty"))); tags$iframe(id = "doc", title = t("tab3"), srcdoc = ns$lv_report(x, input$r_lang, info_d())) })
+  output$r_dl <- downloadHandler(function() if (input$r_lang == "pt") "relatorio_lagartas.html" else "caterpillar_report.html", function(file) { x <- all(); req(x); writeLines(enc2utf8(ns$lv_report(x, input$r_lang, info())), file, useBytes = TRUE) })
+  output$e_state <- renderUI({ x <- all(); if (is.null(x)) p(class = "help", t("e_empty")) else p(class = "ready", sprintf("%d %s, %d %s", nrow(x$images), tolower(t("photos")), nrow(x$results), tolower(t("count")))) })
+  output$zip <- downloadHandler("lepivisionr.zip", function(file) { x <- all(); req(x); w <- if (is.null(input$what)) c("xlsx", "csv", "images", "report") else input$what; req(length(w)); o <- tempfile("out"); on.exit(unlink(o, recursive = TRUE)); export_results(x, o, w, input$r_lang, info()); zip::zip(file, list.files(o), root = o) })
+  outputOptions(output, "cards", suspendWhenHidden = TRUE); for (k in c("r_dl", "zip")) outputOptions(output, k, suspendWhenHidden = FALSE)
 }
 shinyApp(ui, server)

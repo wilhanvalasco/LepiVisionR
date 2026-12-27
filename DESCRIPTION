@@ -1,7 +1,7 @@
 Package: LepiVisionR
 Type: Package
 Title: Detection and Size Measurement of Caterpillars from Photographs
-Version: 0.1.0
+Version: 0.2.0
 Date: 2026-12-27
 Authors@R:
     person(given = c("Wilhan", "Valasco"), family = "dos Santos",
@@ -24,7 +24,6 @@ Depends:
 Imports:
     graphics,
     grDevices,
-    imager,
     magick,
     stats,
     tools,

@@ -17,7 +17,7 @@ The package ships a synthetic image with bodies of known size, so every line bel
 
 ```{r}
 library(LepiVisionR)
-photo <- system.file("extdata", "example_larvae.png", package = "LepiVisionR")
+photo <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
 res <- analyze_larvae(photo, calibration = 10, quiet = TRUE)
 res
 plot(res)
@@ -62,8 +62,16 @@ analyze_larvae(photo, calibration = 10, boxes = b, quiet = TRUE)$results$length_
 ## Many photographs
 
 ```r
-res <- analyze_larvae("my_photos/")
+res <- analyze_larvae("my_photos/", calibration = 10)
 export_results(res, "results/")
+```
+
+The package ships six synthetic photographs. Two of them are used here:
+
+```{r, fig.width = 8, fig.height = 4.2}
+f <- system.file("extdata", "batch", c("plant_02.jpg", "plant_04.jpg"), package = "LepiVisionR")
+batch <- analyze_larvae(f, calibration = 10, quiet = TRUE)
+plot(batch, "sizes")
 ```
 
 ## Limits

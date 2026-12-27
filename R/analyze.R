@@ -31,7 +31,7 @@ lv_model <- function(model = NULL) {
 #'   per caterpillar), `images`, `shapes` (contours and midlines), `scheme` and
 #'   `settings`.
 #' @examples
-#' f <- system.file("extdata", "example_larvae.png", package = "LepiVisionR")
+#' f <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
 #' res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
 #' res$results[, c("larva_id", "length_mm", "size_class")]
 #' @export

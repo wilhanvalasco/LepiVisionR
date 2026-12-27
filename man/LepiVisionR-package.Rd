@@ -6,11 +6,14 @@
 \alias{LepiVisionR-package}
 \title{LepiVisionR: caterpillar detection and size measurement from photographs}
 \description{
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+
 Locates caterpillars on photographs of plants, outlines each one, measures the body along its curved midline and assigns a size class with limits taken from published scouting guides or set by the user. Candidate regions come from colour and lightness contrast in the CIELAB space and are screened by a random forest evaluated in base R, so no external runtime is needed. Lengths are given in pixels and, when the image is calibrated, in millimetres with an uncertainty interval. A bilingual 'shiny' application allows inspection and manual correction. The package does not identify species, estimate instars or recommend control measures.
 }
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://wilhanvalasco.github.io/LepiVisionR/}
   \item \url{https://github.com/wilhanvalasco/LepiVisionR}
   \item Report bugs at \url{https://github.com/wilhanvalasco/LepiVisionR/issues}
 }

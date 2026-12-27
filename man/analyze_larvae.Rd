@@ -50,7 +50,7 @@ body along its curved midline and assigns a size class. Pass several paths,
 or a folder, to process a batch.
 }
 \examples{
-f <- system.file("extdata", "example_larvae.png", package = "LepiVisionR")
+f <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
 res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
 res$results[, c("larva_id", "length_mm", "size_class")]
 }

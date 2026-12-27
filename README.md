@@ -17,6 +17,10 @@ plot(res)
 export_results(res, "results")
 ```
 
+![Original and processed photograph in the application](man/figures/app-compare.png)
+
+The application has four areas: **Analyse** (original and processed photograph under a sliding bar, with correction by hand), **Batch** (many photographs, with an example set), **Report** and **Export**.
+
 Manual: <https://wilhanvalasco.github.io/LepiVisionR/>
 
 | Function | Use |
@@ -24,18 +28,19 @@ Manual: <https://wilhanvalasco.github.io/LepiVisionR/>
 | `analyze_larvae()` | detect, outline, measure and classify by size |
 | `calibrate_image()` | pixels to millimetres, with uncertainty |
 | `size_scheme()` | published or personal size limits |
-| `export_results()` | CSV, annotated images, HTML report |
+| `plot()` | outlined photograph or distribution of lengths |
+| `export_results()` | Excel, CSV, annotated images, masks, crops, HTML report |
 | `run_app()` | bilingual application |
 
 ## Status
 
-Development version. Tested on 60 photographs of potted soybean (one camera, one morning), leaving out one whole series at a time: 53% of the caterpillars found, 70% of the marks correct. **Review every image.** Given the right region, length agrees with the reviewed reference within about 6% (95% limits, n = 49 outlines accepted by the package). That reference was drawn with computer assistance, not with callipers.
+Development version. Tested on 60 photographs of potted soybean (one camera, one morning), leaving out one whole series at a time: 56% of the caterpillars found, 64% of the marks correct. **Review every image.** Given the right region, length agrees with the reviewed reference within about 8% (95% limits, n = 49 outlines accepted by the package). That reference was drawn with computer assistance, not with callipers.
 
 The package does not identify species, estimate instars or recommend control.
 
 ## Português
 
-Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e classifica por tamanho. Use `LepiVisionR::run_app()` e escolha PT. A detecção automática encontra cerca de metade das lagartas em séries novas, portanto revise cada imagem no aplicativo. Guia completo em `vignette("guia-em-portugues")`.
+Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e classifica por tamanho. Use `LepiVisionR::run_app()` e escolha PT. O aplicativo tem as abas Analisar, Lote, Relatório e Exportar, e um lote de exemplo com seis imagens. A detecção automática encontra cerca de metade das lagartas em séries novas, portanto revise cada imagem no aplicativo. Guia completo em `vignette("guia-em-portugues")`.
 
 ## Author
 
