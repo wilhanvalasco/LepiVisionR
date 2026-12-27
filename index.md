@@ -29,7 +29,10 @@ The application has four areas: **Analyse** (original and processed
 photograph under a sliding bar, with correction by hand), **Batch**
 (many photographs, with an example set), **Report** and **Export**.
 
-Manual: <https://wilhanvalasco.github.io/LepiVisionR/>
+**Try it in the browser, no installation:
+<https://wilhanvalasco.github.io/LepiVisionR/>**
+
+[Manual](https://wilhanvalasco.github.io/LepiVisionR/reference/index.html)
 
 | Function | Use |
 |----|----|

@@ -2,6 +2,9 @@
 
 ## LepiVisionR 0.2.0
 
+- New website in Portuguese and English. The detector also runs in the
+  browser, in JavaScript, with the same results as the R package (13
+  images compared, lengths within 0.15%).
 - New application: original and processed photograph under a sliding
   bar, outlines in red, batch processing with an example set, report and
   export areas.
