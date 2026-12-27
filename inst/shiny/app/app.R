@@ -13,6 +13,7 @@ tr <- list(
   ruler = c("Use the ruler", "Usar a r\u00e9gua"), mm = c("Real size (mm)", "Tamanho real (mm)"), apply = c("Apply", "Aplicar"), clear = c("Remove", "Remover"), allim = c("Same scale for all photographs", "Mesma escala em todas as fotos"),
   sens = c("Sensitivity", "Sensibilidade"), count = c("Caterpillars", "Lagartas"), med = c("Median length", "Comprimento mediano"), range = c("Range", "M\u00ednimo e m\u00e1ximo"), rev = c("To review", "Para revisar"), photos = c("Photographs", "Fotografias"), fails = c("Failed", "Com falha"),
   results = c("Measurements", "Medidas"), empty = c("Add a photograph or open the example.", "Adicione uma fotografia ou abra o exemplo."), nocal = c("No scale yet: lengths in pixels.", "Ainda sem escala: comprimentos em pixels."), scaled = c("%s pixels per mm", "%s pixels por mm"),
+  s_focus = c("%s pixels per mm, estimated from the focus of the camera. Uncertainty of about %s%%. A ruler is more accurate.", "%s pixels por mm, estimados pelo foco da c\u00e2mera. Incerteza de cerca de %s%%. A r\u00e9gua \u00e9 mais exata."), s_learn = c("Without a ruler in the picture? Apply the ruler in two photographs of this camera and the others get an estimated scale.", "Sem r\u00e9gua na foto? Aplique a r\u00e9gua em duas fotos desta c\u00e2mera e as outras recebem uma escala estimada."),
   absent = c("No detection is not proof of absence.", "Regi\u00e3o sem detec\u00e7\u00e3o n\u00e3o garante aus\u00eancia."), id = c("ID", "ID"), len = c("Length", "Comprimento"), wid = c("Width", "Largura"), cls = c("Size", "Tamanho"), score = c("Score", "Confian\u00e7a"), qual = c("Quality", "Qualidade"),
   det = c("Automatic", "Autom\u00e1tica"), man = c("Manual", "Manual"), source = c("Class limits", "Limites das classes"), working = c("Measuring", "Medindo"), err = c("Could not analyse: ", "N\u00e3o foi poss\u00edvel analisar: "), privacy = c("Your photographs stay on this computer.", "Suas fotos ficam neste computador."),
   v_cmp = c("Compare", "Comparar"), v_proc = c("Processed", "Processada"), v_orig = c("Original", "Original"), lines = c("Midline", "Linha de medida"),
@@ -62,10 +63,15 @@ ui <- function(req) {
 server <- function(input, output, session) {
   lang <- isolate(if (identical(parseQueryString(session$clientData$url_search)$lang, "pt")) "pt" else "en"); t <- function(k) T_(k, lang); num <- function(v, d = 1) ns$lv_num(v, lang, d); word <- function(k) unname(ns$lv_words[[lang]][k])
   qual <- function(s) if (lang == "pt") unname(ns$lv_quality_pt[s]) else s; dot <- function(k) tags$i(class = "dot", style = paste0("background:", ns$lv_pal$class[[k]]))
-  S <- reactiveValues(files = NULL, res = list(), bad = list(), cal = list(), cur = NULL, pts = NULL)
+  S <- reactiveValues(meta = list(), learn = NULL, files = NULL, res = list(), bad = list(), cal = list(), cur = NULL, pts = NULL)
   dir <- tempfile("lepi"); dir.create(dir); session$onSessionEnded(function() unlink(dir, recursive = TRUE)); pre <- paste0("img", session$token); addResourcePath(pre, dir)
   safe <- function(expr) tryCatch(expr, error = function(e) { showNotification(paste0(t("err"), conditionMessage(e)), type = "error", duration = 8); NULL })
-  put <- function(from, names) { p <- file.path(dir, make.unique(gsub("[^[:alnum:]._-]", "_", names))); file.copy(from, p, overwrite = TRUE); S$files <- p; S$res <- list(); S$bad <- list(); S$cal <- list(); S$pts <- NULL; S$cur <- basename(p[1]); p }
+  put <- function(from, names) { p <- file.path(dir, make.unique(gsub("[^[:alnum:]._-]", "_", names))); file.copy(from, p, overwrite = TRUE); S$files <- p; S$res <- list(); S$bad <- list(); S$cal <- list(); S$pts <- NULL; S$cur <- basename(p[1]); auto(p); p }
+  # scale from the camera, when the file keeps its data; photographs with a ruler teach the scale of an unknown phone
+  taught <- function(lens) { d <- S$learn; d <- d[!is.na(d$lens) & d$lens %in% lens & is.finite(d$focus), , drop = FALSE]; if (is.null(d) || nrow(d) < 2) NULL else ns$lv_fit_phone(lens, d$focus, d$s) }
+  auto <- function(p) for (f in p) { k <- basename(f); m <- tryCatch(ns$lv_meta(f), error = function(e) NULL); S$meta[[k]] <- m; if (is.null(m)) next; z <- ns$lv_auto(f, taught(m$lens)); if (is.finite(z$px_per_mm)) S$cal[[k]] <- z }
+  learn <- function(k, px) { m <- S$meta[[k]]; if (is.null(m) || is.na(m$lens) || !is.finite(m$focus)) return(); i <- magick::image_info(magick::image_read(S$files[basename(S$files) == k])[1]); d <- S$learn; if (!is.null(d)) d <- d[d$key != k, , drop = FALSE]
+    S$learn <- rbind(d, data.frame(key = k, lens = m$lens, focus = m$focus, s = px / (max(i$width, i$height) / 4032 * m$zoom))); o <- S$files[vapply(basename(S$files), function(n) { q <- S$cal[[n]]; n != k && (is.null(q) || (is.list(q) && !is.null(q$source))) && identical(S$meta[[n]]$lens, m$lens) }, TRUE)]; if (length(o)) { auto(o); recal(basename(o)) } }
   scheme <- function() if (input$scheme != "custom") size_scheme(input$scheme) else size_scheme(suppressWarnings(as.numeric(gsub(",", ".", strsplit(input$limits, ";")[[1]], fixed = TRUE))))
   thr <- function(v = input$sens) { m <- ns$lv_model()$threshold; s <- v / 100; if (s >= .5) m * (1 - s) * 2 + .02 * (s - .5) * 2 else m + (.98 - m) * (.5 - s) * 2 }
   measure <- function(f, boxes = NULL, th = thr()) analyze_larvae(f, calibration = list(S$cal[[basename(f)]]), scheme = scheme(), threshold = th, boxes = boxes, quiet = TRUE)
@@ -92,7 +98,7 @@ server <- function(input, output, session) {
   observeEvent(input$del_id, { req(S$res[[S$cur]]); redo(S$cur, bx(S$cur)[S$res[[S$cur]]$results$larva_id != input$del_id$id, , drop = FALSE]) })
   observeEvent(input$ruler, S$pts <- as.numeric(unlist(input$ruler[c("x0", "y0", "x1", "y1")])))
   recal <- function(k = names(S$res)) for (n in intersect(k, names(S$res))) redo(n, bx(n))
-  observeEvent(input$cal_apply, { req(S$pts, isTRUE(input$ref_mm > 0)); k <- safe(calibrate_image(S$pts, input$ref_mm, input$ref_mm * .01)); req(k); to <- if (isTRUE(input$cal_all)) basename(S$files) else S$cur; for (n in to) S$cal[[n]] <- k; recal(to) })
+  observeEvent(input$cal_apply, { req(S$pts, isTRUE(input$ref_mm > 0)); k <- safe(calibrate_image(S$pts, input$ref_mm, input$ref_mm * .01)); req(k); to <- if (isTRUE(input$cal_all)) basename(S$files) else S$cur; for (n in to) S$cal[[n]] <- k; recal(to); learn(S$cur, k$px_per_mm) })
   observeEvent(input$cal_clear, { S$cal <- list(); S$pts <- NULL; recal() }); observeEvent(input$scheme, recal(), ignoreInit = TRUE); observeEvent(input$limits, if (input$scheme == "custom") recal(), ignoreInit = TRUE)
 
   output$pick <- renderUI({ req(length(S$files) > 1); selectInput("img", NULL, basename(S$files), selected = S$cur, selectize = FALSE) })
@@ -112,7 +118,8 @@ server <- function(input, output, session) {
   output$lower <- renderUI({ req(S$cur, S$res[[S$cur]]); x <- S$res[[S$cur]]; d <- x$results; if (!nrow(d)) return(NULL); q <- function(px, mm) ifelse(is.na(px), "-", ifelse(is.na(mm), paste(round(px), "px"), paste(num(mm), "mm")))
     tagList(tags$h2(t("results")), div(class = "scroll", tags$table(tags$thead(tags$tr(lapply(c("id", "len", "wid", "cls", "score", "qual"), function(k) tags$th(t(k))))), tags$tbody(lapply(seq_len(nrow(d)), function(i) tags$tr(`data-id` = d$larva_id[i], tabindex = "0", tags$td(d$larva_id[i]), tags$td(tags$b(q(d$length_px[i], d$length_mm[i]))), tags$td(q(d$width_px[i], d$width_mm[i])), tags$td(dot(d$size_class[i]), word(d$size_class[i])), tags$td(if (is.na(d$score[i])) t("man") else sprintf("%.0f%%", 100 * d$score[i])), tags$td(qual(d$quality[i]))))))), charts(x),
       p(class = "help", paste0(t("source"), ": "), if (is.na(x$scheme$url)) x$scheme$source else tags$a(href = x$scheme$url, target = "_blank", rel = "noopener", x$scheme$source))) })
-  output$cal_state <- renderUI({ k <- if (!is.null(S$cur)) S$cal[[S$cur]]; p(class = "help", if (is.null(k)) t("nocal") else sprintf(t("scaled"), num(if (is.numeric(k)) k else k$px_per_mm, 2))) })
+  output$cal_state <- renderUI({ k <- if (!is.null(S$cur)) S$cal[[S$cur]]; v <- if (is.null(k)) NA else if (is.numeric(k)) k else k$px_per_mm; m <- if (!is.null(S$cur)) S$meta[[S$cur]]
+    p(class = "help", if (is.na(v)) paste(t("nocal"), if (!is.null(m) && is.finite(m$focus)) t("s_learn") else "") else if (is.list(k) && !is.null(k$source)) sprintf(t("s_focus"), num(v, 2), round(196 * k$cv)) else sprintf(t("scaled"), num(v, 2))) })
 
   plain <- function(f) { i <- magick::image_resize(magick::image_orient(magick::image_read(f)[1]), "640x640>"); p <- paste0("th_", tools::file_path_sans_ext(basename(f)), ".jpg"); magick::image_write(i, file.path(dir, p), format = "jpeg", quality = 80); paste0(pre, "/", utils::URLencode(p)) }
   output$bkpi <- renderUI({ x <- all(); req(x, length(S$files) > 1); kpis(x$results, tagList(div(span(t("photos")), tags$b(nrow(x$images))), if (length(S$bad)) div(span(t("fails")), tags$b(length(S$bad))))) })

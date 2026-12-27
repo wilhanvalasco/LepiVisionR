@@ -39,7 +39,10 @@ lv_model <- function(model = NULL) {
 #' @param calibration `NULL` (lengths in pixels only), a number (pixels per
 #'   millimetre at the plane of the caterpillar) or the result of
 #'   [calibrate_image()]. One calibration is used for all images; pass a list
-#'   with one element per image when the camera distance changes.
+#'   with one element per image when the camera distance changes. For photographs
+#'   without any reference, `"photo"` estimates the scale from the focus of the
+#'   camera, and the result of [calibrate_phone()] does the same for your phone
+#'   (see [photo_scale()]).
 #' @param scheme Size classes, see [size_scheme()].
 #' @param threshold Minimum detection score. `NULL` uses the value stored in
 #'   the model.
@@ -69,7 +72,7 @@ analyze_larvae <- function(images, calibration = NULL, scheme = "grdc", threshol
   if (!length(images)) stop("No images found.", call. = FALSE)
   model <- lv_model(model); if (is.null(threshold)) threshold <- model$threshold
   if (!inherits(scheme, "larva_scheme")) scheme <- size_scheme(scheme)
-  cal <- lv_calibrations(calibration, length(images))
+  cal <- if (identical(calibration, "photo") || inherits(calibration, "larva_phone")) lapply(images, lv_auto, phone = if (inherits(calibration, "larva_phone")) calibration) else lv_calibrations(calibration, length(images))
   one <- function(i) lv_analyze_one(images[i], cal[[i]], boxes, model, threshold, cores)
   R <- lapply(seq_along(images), function(i) {
     if (!quiet) message(sprintf("[%d/%d] %s", i, length(images), basename(images[i])))
@@ -86,7 +89,7 @@ analyze_larvae <- function(images, calibration = NULL, scheme = "grdc", threshol
 }
 
 lv_failed <- function(f, msg) list(rows = NULL, shapes = NULL, info = data.frame(image = basename(f), path = f, width = NA_integer_, height = NA_integer_, n_larvae = NA_integer_,
-  px_per_mm = NA_real_, seconds = NA_real_, status = "failed", message = msg))
+  px_per_mm = NA_real_, scale_cv = NA_real_, scale_source = "none", seconds = NA_real_, status = "failed", message = msg))
 
 #' One photograph: read, detect, outline, measure
 #' @noRd
@@ -116,7 +119,7 @@ lv_analyze_one <- function(f, cal, boxes, model, threshold, cores) {
     }
     row$px_per_mm <- cal$px_per_mm; row$scale_cv <- cal$cv; rows[[j]] <- row
   }
-  list(rows = rows, shapes = shapes, info = data.frame(image = basename(f), path = f, width = W, height = H, n_larvae = nrow(d), px_per_mm = cal$px_per_mm,
+  list(rows = rows, shapes = shapes, info = data.frame(image = basename(f), path = f, width = W, height = H, n_larvae = nrow(d), px_per_mm = cal$px_per_mm, scale_cv = cal$cv, scale_source = cal$source,
     seconds = round(proc.time()[[3]] - t0, 2), status = "ok", message = ""))
 }
 
@@ -146,7 +149,7 @@ reprocess_larvae <- function(x, images = NULL, ...) {
   k <- match(basename(images), x$images$image); if (anyNA(k)) stop("Image not in this analysis.", call. = FALSE)
   if (!length(k)) return(x)
   a <- list(...); if (is.null(a$scheme)) a$scheme <- x$scheme; if (is.null(a$min_probability)) a$min_probability <- x$settings$min_probability
-  if (is.null(a$calibration)) a$calibration <- as.list(x$images$px_per_mm[k])
+  if (is.null(a$calibration)) a$calibration <- lapply(k, function(i) structure(as.list(x$images[i, c("px_per_mm", "scale_cv", "scale_source")]), names = c("px_per_mm", "cv", "source"), class = "larva_calibration"))
   y <- do.call(analyze_larvae, c(list(x$images$path[k]), a)); z <- lv_merge(list(x, y)); n <- nrow(x$images); old <- setdiff(seq_len(n), k); ord <- integer(n); ord[old] <- old; ord[k] <- n + seq_along(k)
   gone <- x$results$larva_id[x$results$image %in% x$images$image[k]]; r <- rbind(x$results[!x$results$image %in% x$images$image[k], , drop = FALSE], y$results); r <- r[order(match(r$image, x$images$image)), , drop = FALSE]; rownames(r) <- NULL
   im <- z$images[ord, , drop = FALSE]; rownames(im) <- NULL; x$shapes <- c(x$shapes[setdiff(names(x$shapes), gone)], y$shapes); x$results <- r; x$images <- im; x
@@ -187,12 +190,16 @@ lv_finish <- function(d, scheme, min_probability) {
   cbind(d, cl, class_source = rep(scheme$source, n))
 }
 
+#' Scale from the camera data as a calibration; failure leaves the lengths in pixels
+#' @noRd
+lv_auto <- function(f, phone = NULL) { z <- tryCatch(lv_photo_scale(f, phone), error = function(e) list(px_per_mm = NA_real_, cv = NA_real_, source = "none")); structure(list(px_per_mm = z$px_per_mm, cv = z$cv, source = z$source), class = "larva_calibration") }
+
 lv_calibrations <- function(cal, n) {
   one <- function(k) {
-    if (is.null(k) || (length(k) == 1 && is.atomic(k) && is.na(k))) return(list(px_per_mm = NA_real_, cv = NA_real_))
-    if (inherits(k, "larva_calibration")) return(list(px_per_mm = k$px_per_mm, cv = k$cv))
-    if (is.numeric(k) && length(k) == 1 && k > 0) return(list(px_per_mm = k, cv = 0))
-    stop("`calibration` must be a positive number (px per mm) or come from calibrate_image().", call. = FALSE)
+    if (is.null(k) || (length(k) == 1 && is.atomic(k) && is.na(k))) return(list(px_per_mm = NA_real_, cv = NA_real_, source = "none"))
+    if (inherits(k, "larva_calibration")) return(list(px_per_mm = k$px_per_mm, cv = k$cv, source = if (is.na(k$px_per_mm)) "none" else if (is.null(k$source)) "reference" else k$source))
+    if (is.numeric(k) && length(k) == 1 && k > 0) return(list(px_per_mm = k, cv = 0, source = "given"))
+    stop("`calibration` must be a positive number (px per mm), \"photo\", or come from calibrate_image() or calibrate_phone().", call. = FALSE)
   }
   if (is.list(cal) && !inherits(cal, "larva_calibration")) {
     if (length(cal) != n) stop("Give one calibration per image.", call. = FALSE)

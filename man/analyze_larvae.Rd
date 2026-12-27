@@ -22,7 +22,10 @@ analyze_larvae(
 \item{calibration}{\code{NULL} (lengths in pixels only), a number (pixels per
 millimetre at the plane of the caterpillar) or the result of
 \code{\link[=calibrate_image]{calibrate_image()}}. One calibration is used for all images; pass a list
-with one element per image when the camera distance changes.}
+with one element per image when the camera distance changes. For photographs
+without any reference, \code{"photo"} estimates the scale from the focus of the
+camera, and the result of \code{\link[=calibrate_phone]{calibrate_phone()}} does the same for your phone
+(see \code{\link[=photo_scale]{photo_scale()}}).}
 
 \item{scheme}{Size classes, see \code{\link[=size_scheme]{size_scheme()}}.}
 

@@ -41,6 +41,25 @@ calibrate_image(c(0, 0, 2000, 0), length_mm = 200, length_sd_mm = 7,
                 height_mm = 90, height_sd_mm = 20, focal_px = 3270)
 ```
 
+### Fotografias sem nenhuma referência
+
+Quando a foto não tem vaso, régua nem objeto conhecido, a própria câmera serve de referência. O celular grava no arquivo a posição em que a lente parou ao focar, e ela depende da distância até a folha:
+
+```r
+res <- analyze_larvae("fotos_campo/", calibration = "photo")
+photo_scale("fotos_campo/IMG_0001.HEIC")   # escala de uma foto, ou o motivo de não haver
+```
+
+A câmera traseira do iPhone 8 já vem calibrada. Para outro celular, fotografe uma régua em duas ou mais distâncias, uma única vez:
+
+```r
+celular <- calibrate_phone(c("regua_perto.jpg", "regua_longe.jpg"), c(24.1, 14.8))
+saveRDS(celular, "meu_celular.rds")
+res <- analyze_larvae("fotos_campo/", calibration = celular)
+```
+
+Em 52 lagartas do estudo, com cada série fora do ajuste, o comprimento em milímetros diferiu em 6,3% na média do obtido com o vaso (maior diferença, 41%). Há três condições. O arquivo precisa ser o original, pois aplicativos de mensagem apagam os dados da câmera. Ele não pode estar recortado. E o foco precisa estar na lagarta, por isso toque nela na tela antes de fotografar. Uma régua ao lado da lagarta continua mais exata.
+
 ## Classes de tamanho
 
 `size_scheme("embrapa")` separa em 15 mm. `size_scheme("grdc")` separa em pequena, média e grande. `size_scheme(c(10, 20))` usa os seus limites e registra que são seus. Um comprimento muito próximo do limite aparece como `undetermined` (indeterminado).

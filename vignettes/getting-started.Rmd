@@ -41,6 +41,25 @@ calibrate_image(c(0, 0, 2000, 0), length_mm = 200, length_sd_mm = 7,
                 height_mm = 90, height_sd_mm = 20, focal_px = 3270)
 ```
 
+### Photographs without any reference
+
+When the photograph has no pot, ruler or known object, use the camera itself. The phone writes in the file where the lens stopped to focus, which depends on the distance to the leaf:
+
+```r
+res <- analyze_larvae("field_photos/", calibration = "photo")
+photo_scale("field_photos/IMG_0001.HEIC")   # scale of one photograph, or the reason for having none
+```
+
+The rear camera of the iPhone 8 is built in. For another phone, photograph a ruler at two or more distances, once:
+
+```r
+phone <- calibrate_phone(c("ruler_near.jpg", "ruler_far.jpg"), c(24.1, 14.8))
+saveRDS(phone, "my_phone.rds")
+res <- analyze_larvae("field_photos/", calibration = phone)
+```
+
+In 52 caterpillars of the study, with each series left out, length in millimetres differed by 6.3% on average from the one obtained with the pot (largest difference, 41%). Three conditions apply. The file must be the original one, since messaging apps remove the camera data. It cannot be cropped. And the focus must be on the caterpillar, so touch it on the screen before taking the photograph. A ruler beside the caterpillar is still more accurate.
+
 ## Size classes
 
 `size_scheme("embrapa")` splits at 15 mm. `size_scheme("grdc")` gives small, medium and large. `size_scheme(c(10, 20))` uses your own limits and records that they are yours. A length very close to a limit is reported as `undetermined`.

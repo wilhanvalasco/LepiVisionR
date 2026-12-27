@@ -1,3 +1,11 @@
+# LepiVisionR 0.4.0
+
+* Scale without a reference in the photograph. `photo_scale()` reads the focus position that the camera writes in the file and turns it into pixels per millimetre. Use it with `analyze_larvae(calibration = "photo")`. The lens of the study (iPhone 8, rear camera) is built in. In 52 caterpillars, with each series left out, length in millimetres differed by 6.3% on average from the one obtained with the pot.
+* `calibrate_phone()` learns the scale of another phone from two or more photographs with a ruler.
+* No scale is given, and the reason is reported, when the file lost its camera data, was cropped or was focused outside the calibrated range.
+* `images` now records `scale_cv` and `scale_source`. `reprocess_larvae()` keeps the uncertainty of the scale, which was lost before.
+* The application and the website set the scale on their own when the file allows it.
+
 # LepiVisionR 0.3.0
 
 * New detector: a compact convolutional network (MobileNetV2 encoder with a pyramid decoder, 1.85 million parameters) trained by transfer learning. It runs in base R, without Python or any external runtime. On photographs out of training it found 84% of the caterpillars on potted soybean, against 56% for the random forest of version 0.2.0, and 85% in a public field set, against 16%.
