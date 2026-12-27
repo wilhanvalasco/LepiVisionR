@@ -37,7 +37,7 @@
 body lengths against the size classes.
 }
 \examples{
-f <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
+f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
 res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
 plot(res)
 plot(res, type = "sizes")

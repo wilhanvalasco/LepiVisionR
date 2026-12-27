@@ -1,4 +1,4 @@
 # run from the package folder; the first argument is a folder of extra test photographs, not distributed
-library(LepiVisionR); a<-commandArgs(TRUE); P<-"inst/extdata/"; f<-c(paste0(P,"example_larvae.jpg"),list.files(paste0(P,"batch"),"jpg",full.names=TRUE),sprintf("%s/full/%d.jpg",a[1],c(1645,1660,1671,1675,1693,1704))); dir.create("par",FALSE)
+library(LepiVisionR); a<-commandArgs(TRUE); P<-"tests/testthat/synthetic/"; f<-c(paste0(P,"example_larvae.jpg"),list.files(paste0(P,"batch"),"jpg",full.names=TRUE),sprintf("%s/full/%d.jpg",a[1],c(1645,1660,1671,1675,1693,1704))); dir.create("par",FALSE)
 for(i in seq_along(f)){x<-LepiVisionR:::lv_read(f[i]); con<-file(sprintf("par/%d.raw",i),"wb"); writeBin(as.integer(dim(x)[1:2]),con,size=4); writeBin(as.raw(as.vector(x)),con); close(con)
  r<-analyze_larvae(f[i],quiet=TRUE); s<-min(1,2016/max(dim(x))); n<-nrow(LepiVisionR:::lv_candidates(LepiVisionR:::lv_resize(x,s))$features); write.csv(cbind(f=i,ncand=n,r$results[,c("score","x0","y0","x1","y1","length_px","width_px","chord_px","area_px","quality")]),sprintf("par/%d.csv",i),row.names=FALSE); cat(basename(f[i]),n,nrow(r$results),"\n")}

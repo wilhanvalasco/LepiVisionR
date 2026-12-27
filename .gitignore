@@ -11,6 +11,6 @@ docs/
 *.heic
 *.MOV
 *.jpg
-!inst/extdata/batch/*.jpg
-!inst/extdata/*.jpg
+!inst/extdata/photos/*.jpg
+!tests/testthat/synthetic/**/*.jpg
 !website/**/*.jpg

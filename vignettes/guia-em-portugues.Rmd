@@ -8,22 +8,23 @@ vignette: >
 ---
 
 ```{r setup, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5, dpi = 96)
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 5.2, fig.height = 6.9, dpi = 96)
 ```
 
 ## Medir uma fotografia
 
-O pacote traz uma imagem sintética com corpos de tamanho conhecido. Todas as linhas abaixo podem ser executadas.
+O pacote traz seis fotografias reais do estudo, de fácil a muito difícil. Todas as linhas abaixo podem ser executadas.
 
 ```{r}
 library(LepiVisionR)
-foto <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
-res <- analyze_larvae(foto, calibration = 10, quiet = TRUE)
+fotos <- system.file("extdata", "photos", package = "LepiVisionR")
+escala <- read.csv(file.path(fotos, "scale.csv"))
+res <- analyze_larvae(file.path(fotos, "1_easy.jpg"), calibration = escala$px_per_mm[1], quiet = TRUE)
 res
 plot(res)
 ```
 
-O comprimento segue a linha central do corpo, e não a reta entre as pontas.
+O comprimento segue a linha central do corpo, e não a reta entre as pontas. `score` é a probabilidade estimada de a marca ser uma lagarta.
 
 ## Definir a escala
 
@@ -46,20 +47,29 @@ calibrate_image(c(0, 0, 2000, 0), length_mm = 200, length_sd_mm = 7,
 
 ## Muitas fotografias
 
+Informe uma pasta ou uma lista de arquivos. Uma fotografia que não abre não interrompe as outras.
+
 ```{r, fig.width = 8, fig.height = 4.2}
-f <- system.file("extdata", "batch", c("plant_02.jpg", "plant_04.jpg"), package = "LepiVisionR")
+f <- file.path(fotos, c("2_intermediate.jpg", "5_brown.jpg", "ausente.jpg"))
 lote <- analyze_larvae(f, calibration = 10, quiet = TRUE)
-plot(lote, "sizes", lang = "pt")
+lote$images[, c("image", "n_larvae", "status")]
 ```
 
-`export_results(lote, "resultados", lang = "pt")` grava planilha Excel, CSV, fotografias anotadas e relatório.
+`reprocess_larvae()` tenta de novo as que falharam, ou as que você indicar:
+
+```{r, eval = FALSE}
+lote <- reprocess_larvae(lote)
+export_results(lote, "resultados", what = c("xlsx", "images", "report", "pdf"), lang = "pt")
+```
 
 ## Aplicativo
 
-`run_app()` abre a interface. Escolha PT no topo. Em **Analisar**, arraste a barra vertical para comparar a fotografia original com a processada. Em **Lote**, processe várias fotos de uma vez ou carregue o lote de exemplo. **Relatório** e **Exportar** reúnem os resultados. Passe o mouse sobre a lagarta para ver as medidas, arraste uma caixa para incluir uma lagarta que faltou e exclua as falsas.
+`run_app()` abre a interface em português ou inglês. Em **Analisar**, arraste a barra vertical para comparar a fotografia original com a processada, passe o mouse sobre a lagarta para ver as medidas, arraste uma caixa para incluir a que faltou e exclua as falsas. **Lote** recebe arquivos ou uma pasta inteira, e as fotografias marcadas podem ser processadas de novo. **Relatório** e **Exportar** reúnem os resultados.
 
 ## Limitações
 
-- A detecção automática foi desenvolvida com 60 fotografias de soja em vaso, uma câmera e uma manhã. Revise todas as imagens.
-- Região sem detecção não garante ausência de lagarta.
-- Tamanho não é ínstar, nem espécie, nem recomendação de controle.
+A rede foi testada só em fotos que ficaram fora do treino: 84% das lagartas encontradas e 90% das marcações corretas em soja em vaso (62 lagartas, uma câmera, uma manhã), 67% e 100% em 41 imagens de várias culturas, 85% e 83% em 300 fotos de lavoura de soja de um conjunto público. As lagartas muito pequenas e as verde-claras são as que mais passam sem marca. As seis fotos que acompanham o pacote fizeram parte do treino do modelo final, por isso mostram como ele funciona, e não o seu desempenho.
+
+Com a região certa, o comprimento diferiu da referência em 1,8% na média (54 contornos aceitos pelo pacote). A referência foi traçada na imagem com assistência de inteligência artificial, sem paquímetro. Em milímetros, a escala é a maior fonte de erro.
+
+Uma área sem marca não prova que não há lagartas. O pacote não identifica espécie, não estima ínstar e não recomenda controle.

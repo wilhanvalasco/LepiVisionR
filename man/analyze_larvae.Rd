@@ -12,6 +12,7 @@ analyze_larvae(
   boxes = NULL,
   min_probability = 0.8,
   model = NULL,
+  cores = 1,
   quiet = FALSE
 )
 }
@@ -35,7 +36,12 @@ measured. This is how manual corrections are applied.}
 \item{min_probability}{Size classes less probable than this are reported as
 \code{"undetermined"}.}
 
-\item{model}{Detection model; \code{NULL} uses the one shipped with the package.}
+\item{model}{Detection model. \code{NULL} uses the convolutional network shipped
+with the package; \code{"forest"} uses the random forest of version 0.2.0, kept
+for comparison.}
+
+\item{cores}{Processor cores for the network (Linux and macOS). The result
+does not change, only the time.}
 
 \item{quiet}{Suppress progress messages.}
 }
@@ -47,10 +53,12 @@ per caterpillar), \code{images}, \code{shapes} (contours and midlines), \code{sc
 \description{
 Finds caterpillars on plant photographs, outlines each one, measures the
 body along its curved midline and assigns a size class. Pass several paths,
-or a folder, to process a batch.
+or a folder, to process a batch. In a batch, an image that cannot be read
+does not stop the others: its message is kept in \code{images$message}, and
+\code{\link[=reprocess_larvae]{reprocess_larvae()}} tries it again.
 }
 \examples{
-f <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
+f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
 res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
 res$results[, c("larva_id", "length_mm", "size_class")]
 }

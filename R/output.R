@@ -3,30 +3,31 @@
 #' @param x A `larva_analysis` object, or a list of them (one per photograph).
 #' @param dir Output folder, created if needed.
 #' @param what What to write: `"csv"` and `"xlsx"` tables, annotated `"images"`, binary `"masks"`, one `"crops"` image per
-#'   caterpillar, and the HTML `"report"`. `"xlsx"` needs the \pkg{zip} package.
+#'   caterpillar, the HTML `"report"` and the same report as `"pdf"`. `"xlsx"` needs the \pkg{zip} package.
 #' @param lang Language of the report, `"en"` or `"pt"`.
 #' @param info Optional named list for the report header: `title`, `author`, `site`, `notes`.
 #' @return Paths of the files written, invisibly.
 #' @examples
-#' f <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
+#' f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
 #' res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
 #' export_results(res, file.path(tempdir(), "larvae"), what = c("csv", "report"))
 #' @export
 export_results <- function(x, dir, what = c("csv", "images", "report"), lang = c("en", "pt"), info = list()) {
-  x <- lv_merge(x); lang <- match.arg(lang); what <- match.arg(what, c("csv", "xlsx", "images", "masks", "crops", "report"), several.ok = TRUE)
+  x <- lv_merge(x); lang <- match.arg(lang); what <- match.arg(what, c("csv", "xlsx", "images", "masks", "crops", "report", "pdf"), several.ok = TRUE)
   dir.create(dir, showWarnings = FALSE, recursive = TRUE); out <- character(); r <- x$results; im <- x$images[names(x$images) != "path"]
   sub <- function(d) { p <- file.path(dir, d); dir.create(p, showWarnings = FALSE); p }
   if ("csv" %in% what) { f <- file.path(dir, c("larvae.csv", "images.csv")); utils::write.csv(r, f[1], row.names = FALSE); utils::write.csv(im, f[2], row.names = FALSE); out <- c(out, f) }
   if ("xlsx" %in% what) { f <- file.path(dir, "larvae.xlsx"); s <- x$settings
     lv_xlsx(list(larvae = r, images = im, settings = data.frame(setting = c(names(s), "size_scheme", "size_limits_mm"), value = c(vapply(s, as.character, ""), x$scheme$source, paste(x$scheme$limits, collapse = "; ")))), f); out <- c(out, f) }
-  base <- tools::file_path_sans_ext(x$images$image)
-  if ("images" %in% what) { p <- sub("annotated"); for (i in seq_along(base)) { f <- file.path(p, paste0(base[i], "_annotated.png")); s <- 2000 / max(x$images$width[i], x$images$height[i])
+  base <- tools::file_path_sans_ext(x$images$image); fine <- which(x$images$status != "failed")
+  if ("images" %in% what) { p <- sub("annotated"); for (i in fine) { f <- file.path(p, paste0(base[i], "_annotated.png")); s <- 2000 / max(x$images$width[i], x$images$height[i])
       grDevices::png(f, round(x$images$width[i] * s), round(x$images$height[i] * s), res = 160); tryCatch(lv_draw(x, i), finally = grDevices::dev.off()); out <- c(out, f) } }
-  if ("masks" %in% what) { p <- sub("masks"); for (i in seq_along(base)) { f <- file.path(p, paste0(base[i], "_mask.png")); g <- magick::image_draw(magick::image_blank(x$images$width[i], x$images$height[i], "black"), antialias = FALSE)
+  if ("masks" %in% what) { p <- sub("masks"); for (i in fine) { f <- file.path(p, paste0(base[i], "_mask.png")); g <- magick::image_draw(magick::image_blank(x$images$width[i], x$images$height[i], "black"), antialias = FALSE)
       for (id in r$larva_id[r$image == x$images$image[i]]) if (!is.null(x$shapes[[id]])) graphics::polygon(x$shapes[[id]]$contour, col = "white", border = NA)
       grDevices::dev.off(); magick::image_write(magick::image_convert(g, type = "bilevel"), f, format = "png"); out <- c(out, f) } }
   if ("crops" %in% what && nrow(r)) { p <- sub("crops"); for (id in r$larva_id) { f <- file.path(p, paste0(id, ".png")); grDevices::png(f, 700, 700, res = 130); tryCatch(lv_draw(x, match(r$image[r$larva_id == id], x$images$image), id), finally = grDevices::dev.off()); out <- c(out, f) } }
   if ("report" %in% what) { f <- file.path(dir, "report.html"); writeLines(enc2utf8(lv_report(x, lang, info)), f, useBytes = TRUE); out <- c(out, f) }
+  if ("pdf" %in% what) { f <- file.path(dir, "report.pdf"); lv_pdf(x, f, lang, info); out <- c(out, f) }
   invisible(out)
 }
 
@@ -67,7 +68,7 @@ lv_report <- function(x, lang = "en", info = list()) {
   len <- function(i) if (is.na(r$length_px[i])) "&ndash;" else if (is.na(r$length_mm[i])) paste(round(r$length_px[i]), "px") else paste(lv_num(r$length_mm[i], lang), "mm"); iv <- function(i) if (is.na(r$length_mm[i])) "&ndash;" else paste(lv_num(r$length_mm_low[i], lang), if (lang == "pt") "a" else "to", lv_num(r$length_mm_high[i], lang))
   body <- if (!nrow(r)) sprintf("<p>%s</p>", w[["none"]]) else paste0("<table><thead><tr>", paste0("<th>", w[c("id", "mm", "ci", "width", "class", "score", "quality")], "</th>", collapse = ""), "</tr></thead><tbody>", paste0(vapply(seq_len(nrow(r)), function(i)
     sprintf("<tr><td>%s</td><td><b>%s</b></td><td>%s</td><td>%s</td><td><i class='dot' style='background:%s'></i>%s</td><td>%s</td><td>%s</td></tr>", lv_esc(r$larva_id[i]), len(i), iv(i), if (is.na(r$width_mm[i])) "&ndash;" else paste(lv_num(r$width_mm[i], lang), "mm"), lv_pal$class[[r$size_class[i]]], w[[r$size_class[i]]], if (is.na(r$score[i])) w[["manual"]] else paste0(round(100 * r$score[i]), "%"), lv_esc(q(r$quality[i]))), ""), collapse = ""), "</tbody></table>")
-  figs <- paste0(vapply(seq_len(nrow(x$images)), function(i) sprintf("<figure><img alt='' src='%s'><figcaption>%s<b>%d</b></figcaption></figure>", lv_thumb(x, i), lv_esc(x$images$image[i]), x$images$n_larvae[i]), ""), collapse = "")
+  figs <- paste0(vapply(which(x$images$status != "failed"), function(i) sprintf("<figure><img alt='' src='%s'><figcaption>%s<b>%d</b></figcaption></figure>", lv_thumb(x, i), lv_esc(x$images$image[i]), x$images$n_larvae[i]), ""), collapse = "")
   meta <- c(if (!is.null(e("author"))) sprintf("<span>%s <b>%s</b></span>", w[["by"]], e("author")), if (!is.null(e("site"))) sprintf("<span>%s <b>%s</b></span>", w[["place"]], e("site")), sprintf("<span>%s</span>", if (lang == "pt") format(Sys.Date(), "%d/%m/%Y") else format(Sys.Date(), "%Y-%m-%d")))
   sec <- function(t, s) if (nzchar(s)) sprintf("<section><h2>%s</h2>%s</section>", w[[t]], s) else ""
   paste0("<!doctype html><html lang='", if (lang == "pt") "pt-BR" else "en", "'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>", if (is.null(e("title"))) w[["title"]] else e("title"), "</title><style>", lv_report_css, "</style></head><body><header><p>LepiVisionR</p><h1>", if (is.null(e("title"))) w[["title"]] else e("title"), "</h1><div class='meta'>", paste(meta, collapse = ""), "</div></header><main><div class='kpis'>",
@@ -80,3 +81,31 @@ lv_report_css <- paste0("*{box-sizing:border-box}body{margin:0;background:#fff;c
   "main{max-width:936px;margin:0 auto;padding:0 28px 60px}.kpis{display:flex;flex-wrap:wrap;gap:16px 44px;padding:26px 0;border-bottom:1px solid #E4EAE7}.kpis span{display:block;color:#6B7A73;font-size:13px}.kpis b{font-size:26px;font-weight:600;letter-spacing:-.02em;color:#0B1512;font-variant-numeric:tabular-nums}section{margin-top:40px;break-inside:avoid}h2{font-size:18px;font-weight:600;letter-spacing:-.01em;color:#0B1512;margin:0 0 14px}",
   ".ribbon{display:flex;gap:3px;height:22px}.ribbon i{border-radius:3px}.ribbon i:first-child{border-radius:11px 3px 3px 11px}.ribbon i:last-child{border-radius:3px 11px 11px 3px}.ribbon i:only-child{border-radius:11px}.keys{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:14px}.keys div{display:flex;align-items:baseline;gap:7px}.keys i,.dot{display:inline-block;width:9px;height:9px;border-radius:50%}.keys b{font-size:18px;color:#0B1512}.keys em{font-style:normal;color:#6B7A73;font-size:13px}.dot{margin-right:7px}",
   ".figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}.figs.one{grid-template-columns:1fr}figure{margin:0;break-inside:avoid}figure img{width:100%;border-radius:8px;display:block}figcaption{display:flex;justify-content:space-between;font-size:13px;color:#6B7A73;margin-top:6px;word-break:break-all}figcaption b{color:#0B1512}table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}th{text-align:left;color:#6B7A73;font-weight:500}th,td{padding:8px 10px 8px 0;border-bottom:1px solid #E4EAE7}td b{font-weight:600}.note{color:#6B7A73}.method{font-size:13px;color:#6B7A73}.method p{max-width:72ch;margin:0 0 8px}a{color:#0B5D44}@media print{header{padding-left:28px;padding-right:28px}section{margin-top:26px}}")
+
+#' Report as a PDF file, drawn with base graphics
+#' @noRd
+lv_pdf <- function(x, file, lang = "en", info = list()) {
+  w <- lv_words[[lang]]; r <- x$results; z <- lv_lengths(r); has <- function(k) length(info[[k]]) && nzchar(info[[k]]); W <- 8.27; H <- 11.69; M <- .75
+  grDevices::pdf(file, W, H, title = if (has("title")) info$title else w[["title"]], pointsize = 10, useDingbats = FALSE); on.exit(grDevices::dev.off()); page <- 0L
+  op <- graphics::par(no.readonly = TRUE); font <- function(...) graphics::text(..., family = "Helvetica", adj = c(0, 1))
+  fresh <- function() { page <<- page + 1L; graphics::par(fig = c(0, 1, 0, 1), mar = rep(0, 4), new = FALSE, xpd = NA); graphics::plot(NA, xlim = c(0, W), ylim = c(H, 0), axes = FALSE, xlab = "", ylab = "", xaxs = "i", yaxs = "i")
+    graphics::text(M, H - .45, paste0("LepiVisionR ", x$settings$package), adj = c(0, .5), cex = .75, col = lv_pal$muted); graphics::text(W - M, H - .45, page, adj = c(1, .5), cex = .75, col = lv_pal$muted) }
+  back <- function() { graphics::par(fig = c(0, 1, 0, 1), mar = rep(0, 4), new = TRUE); graphics::plot(NA, xlim = c(0, W), ylim = c(H, 0), axes = FALSE, xlab = "", ylab = "", xaxs = "i", yaxs = "i") }
+  box <- function(x0, y0, x1, y1) { graphics::par(fig = c(x0 / W, x1 / W, 1 - y1 / H, 1 - y0 / H), new = TRUE) }
+  head <- function(y, k) { font(M, y, w[[k]], cex = 1.25, font = 2, col = lv_pal$green); y + .34 }
+  fresh(); y <- M; for (l in strwrap(if (has("title")) info$title else w[["title"]], 44)) { font(M, y, l, cex = 2, font = 2, col = lv_pal$ink); y <- y + .36 }
+  meta <- c(if (has("author")) paste(w[["by"]], info$author), if (has("site")) paste(w[["place"]], info$site), if (lang == "pt") format(Sys.Date(), "%d/%m/%Y") else format(Sys.Date(), "%Y-%m-%d")); font(M, y + .05, paste(meta, collapse = "     "), cex = .95, col = lv_pal$muted); y <- y + .55
+  k <- c(count = nrow(r), photos = nrow(x$images)); if (length(z$v)) k <- c(k, med = paste(lv_num(stats::median(z$v), lang), z$unit), range = paste(lv_num(min(z$v), lang), if (lang == "pt") "a" else "to", lv_num(max(z$v), lang))); k <- c(k, review = sum(r$quality != "ok"))
+  xs <- seq(M, W - M, length.out = length(k) + 1)[seq_along(k)]; font(xs, y, w[names(k)], cex = .8, col = lv_pal$muted); font(xs, y + .18, k, cex = 1.35, font = 2, col = lv_pal$ink); y <- y + .75
+  if (length(z$v)) { y <- head(y, "dist"); box(M, y, W - M, y + 2.6); lv_plot_sizes(x, lang); back(); y <- y + 2.8 }
+  if (has("notes")) { y <- head(y, "notes"); for (l in strwrap(info$notes, 105)) { font(M, y, l, cex = .95, col = lv_pal$text); y <- y + .18 }; y <- y + .2 }
+  y <- head(y, "method"); for (l in strwrap(c(w[["m1"]], w[["m2"]], paste0(w[["src"]], ": ", x$scheme$source, ".")), 105)) { font(M, y, l, cex = .9, col = lv_pal$text); y <- y + .18 }
+  im <- which(x$images$status != "failed"); s <- (W - 2 * M - .3) / 2
+  for (i in seq_along(im)) { q <- (i - 1) %% 4; if (!q) { fresh(); invisible(head(M, "photos")) }; a <- M + (q %% 2) * (s + .3); b <- M + .5 + (q %/% 2) * 4.9; f <- x$images$width[im[i]] / x$images$height[im[i]]; h <- min(s / f, 4.4); u <- h * f
+    box(a, b, a + u, b + h); graphics::par(mar = rep(0, 4)); lv_draw(x, im[i], labels = FALSE, pixels = 720); back(); font(a, b + h + .06, x$images$image[im[i]], cex = .75, col = lv_pal$muted); graphics::text(a + u, b + h + .06, x$images$n_larvae[im[i]], adj = c(1, 1), cex = .9, font = 2) }
+  if (nrow(r)) { at <- M + c(0, 2.35, 3.25, 4.5, 5.35); tx <- cbind(r$larva_id, ifelse(is.na(r$length_px), "", ifelse(is.na(r$length_mm), paste(round(r$length_px), "px"), paste(lv_num(r$length_mm, lang), "mm"))), ifelse(is.na(r$length_mm), "", paste(lv_num(r$length_mm_low, lang), if (lang == "pt") "a" else "to", lv_num(r$length_mm_high, lang))),
+      w[r$size_class], if (lang == "pt") lv_quality_pt[r$quality] else r$quality); y <- H
+    for (i in seq_len(nrow(tx))) { if (y > H - 1) { fresh(); y <- head(M, "table"); font(at, y, w[c("id", "mm", "ci", "class", "quality")], cex = .8, font = 2, col = lv_pal$ink); y <- y + .22; graphics::segments(M, y, W - M, y, col = lv_pal$ink) }
+      font(at, y + .05, substr(tx[i, ], 1, 44), cex = .78, col = lv_pal$text); y <- y + .225; graphics::segments(M, y, W - M, y, col = lv_pal$line) } }
+  invisible(file)
+}

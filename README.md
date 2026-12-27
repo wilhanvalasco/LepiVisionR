@@ -19,30 +19,41 @@ export_results(res, "results")
 
 ![Original and processed photograph in the application](man/figures/app-compare.png)
 
-The application has four areas: **Analyse** (original and processed photograph under a sliding bar, with correction by hand), **Batch** (many photographs, with an example set), **Report** and **Export**.
+The application has four areas: **Analyse** (original and processed photograph under a sliding bar, three real examples, correction by hand), **Batch** (files or a whole folder, with failures listed and ticked photographs processed again), **Report** and **Export**.
 
 **Try it in the browser, no installation: <https://wilhanvalasco.github.io/LepiVisionR/>**
 
-[Manual](https://wilhanvalasco.github.io/LepiVisionR/reference/index.html)
+[Illustrated manual](https://wilhanvalasco.github.io/LepiVisionR/manual.html) and [function reference](https://wilhanvalasco.github.io/LepiVisionR/reference/index.html)
 
 | Function | Use |
 |---|---|
 | `analyze_larvae()` | detect, outline, measure and classify by size |
+| `reprocess_larvae()` | run again the photographs that failed, or the ones you name |
 | `calibrate_image()` | pixels to millimetres, with uncertainty |
 | `size_scheme()` | published or personal size limits |
 | `plot()` | outlined photograph or distribution of lengths |
-| `export_results()` | Excel, CSV, annotated images, masks, crops, HTML report |
+| `export_results()` | Excel, CSV, annotated images, masks, crops, HTML and PDF report |
 | `run_app()` | bilingual application |
 
-## Status
+## Validation
 
-Development version. Tested on 60 photographs of potted soybean (one camera, one morning), leaving out one whole series at a time: 56% of the caterpillars found, 64% of the marks correct. **Review every image.** Given the right region, length agrees with the reviewed reference within about 8% (95% limits, n = 49 outlines accepted by the package). That reference was drawn with computer assistance, not with callipers.
+Results of version 0.3.0 on photographs kept out of training. A mark is correct when it overlaps the reference box by at least 0.30.
 
-The package does not identify species, estimate instars or recommend control.
+| Photographs | Caterpillars | Found | Marks correct |
+|---|---|---|---|
+| Potted soybean, each series left out (60) | 62 | 84% (95% CI 70 to 95%) | 90% (83 to 96%) |
+| Several crops, six groups (41) | 42 | 67% (51 to 81%) | 100% |
+| Soybean field, public set (300) | 106 | 85% (74 to 94%) | 83% (72 to 92%) |
+
+The random forest of version 0.2.0 found 56% on potted soybean and 16% in the field. It is still available with `model = "forest"`.
+
+Given the right region, length differed from the reference by 1.8% on average, with a bias of -0.1% (54 outlines). That reference was traced on the image with artificial intelligence assistance, not with callipers. **Review every image.** The package does not identify species, estimate instars or recommend control.
+
+The network was trained with 60 photographs by the author, 41 images from several crops, and the public sets of [Tetila et al. (2024)](https://doi.org/10.1016/j.atech.2024.100405) and [Obasekore et al. (2023)](https://doi.org/10.3390/s23063147). The third-party photographs are not redistributed.
 
 ## Português
 
-Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e classifica por tamanho. Use `LepiVisionR::run_app()` e escolha PT. O aplicativo tem as abas Analisar, Lote, Relatório e Exportar, e um lote de exemplo com seis imagens. A detecção automática encontra cerca de metade das lagartas em séries novas, portanto revise cada imagem no aplicativo. Guia completo em `vignette("guia-em-portugues")`.
+Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e classifica por tamanho. Use `LepiVisionR::run_app()` e escolha PT. O aplicativo tem as abas Analisar, Lote, Relatório e Exportar, com fotografias reais de exemplo. Em fotos fora do treino, encontrou 84% das lagartas em soja em vaso (90% das marcações corretas) e 85% em lavoura (83% corretas). Revise cada imagem no aplicativo. Guia completo em `vignette("guia-em-portugues")` e no [manual ilustrado](https://wilhanvalasco.github.io/LepiVisionR/manual.html).
 
 ## Author
 

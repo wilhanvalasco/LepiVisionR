@@ -1,4 +1,4 @@
-# Synthetic examples with bodies of known size (no research photograph is distributed). 10 px = 1 mm.
+# Synthetic images with bodies of known size, used only in the tests. 10 px = 1 mm.
 # usage, from the package root: Rscript data-raw/03_example_image.R
 source("R/image.R"); W <- 1400; H <- 1000
 X <- matrix(seq_len(W), W, H); Y <- matrix(rep(seq_len(H), each = W), W, H)
@@ -22,14 +22,14 @@ save_as <- function(im, f, ...) magick::image_write(magick::image_read(aperm(im,
 tone <- list(c(52, 42, 34, 206, 176, 126), c(96, 72, 50, 214, 186, 140), c(64, 58, 52, 190, 182, 168), c(120, 92, 62, 226, 200, 152))
 scene <- function(seed, soil, leaves, larvae, f, ...) { set.seed(seed); im <- ground(soil); for (l in leaves) im <- leaf(im, l[1], l[2], l[3], l[4], l[5], c(l[6], l[6] + 38, l[6] * .5)); R <- list()
   for (b in larvae) { c0 <- tone[[b[7]]]; z <- body(im, b[1], b[2], b[3], b[4], b[5], b[6], c0[1:3], c0[4:6]); im <- z$im; R[[length(R) + 1]] <- z$row }; save_as(finish(im), f, ...); cbind(image = basename(f), do.call(rbind, R)) }
-dir.create("inst/extdata/batch", showWarnings = FALSE)
-T1 <- scene(7, FALSE, list(c(480, 520, 450, 270, .25, 74), c(1060, 430, 320, 200, -.7, 86)), list(c(230, 470, 300, 42, .1, 1.1, 1), c(560, 640, 130, 20, -.6, .5, 2), c(1010, 420, 62, 11, .9, .2, 3)), "inst/extdata/example_larvae.jpg", format = "jpeg", quality = 93)
-write.csv(T1, "inst/extdata/example_truth.csv", row.names = FALSE)
-L <- function(a, b, s = 70) list(c(470, 540, 440, 265, a, s), c(1050, 430, 330, 205, b, s + 12)); j <- function(i) sprintf("inst/extdata/batch/plant_%02d.jpg", i)
+dir.create("tests/testthat/synthetic/batch", showWarnings = FALSE)
+T1 <- scene(7, FALSE, list(c(480, 520, 450, 270, .25, 74), c(1060, 430, 320, 200, -.7, 86)), list(c(230, 470, 300, 42, .1, 1.1, 1), c(560, 640, 130, 20, -.6, .5, 2), c(1010, 420, 62, 11, .9, .2, 3)), "tests/testthat/synthetic/example_larvae.jpg", format = "jpeg", quality = 93)
+write.csv(T1, "tests/testthat/synthetic/example_truth.csv", row.names = FALSE)
+L <- function(a, b, s = 70) list(c(470, 540, 440, 265, a, s), c(1050, 430, 330, 205, b, s + 12)); j <- function(i) sprintf("tests/testthat/synthetic/batch/plant_%02d.jpg", i)
 B <- rbind(scene(11, FALSE, L(.2, -.6), list(c(300, 520, 84, 14, .4, .5, 1), c(960, 450, 58, 10, -.5, .3, 3)), j(1), format = "jpeg", quality = 88),
   scene(12, TRUE, L(-.25, .5, 78), list(c(330, 560, 210, 30, -.2, .9, 2), c(1000, 400, 118, 18, .7, -.6, 1), c(560, 420, 66, 11, .3, .3, 4)), j(2), format = "jpeg", quality = 88),
   scene(13, FALSE, L(.45, -.3, 66), list(c(290, 430, 340, 46, .5, -.9, 1)), j(3), format = "jpeg", quality = 88),
   scene(14, TRUE, L(0, .8, 74), list(c(340, 480, 150, 22, .3, 1.2, 4), c(1010, 330, 172, 25, 1.2, .5, 2)), j(4), format = "jpeg", quality = 88),
   scene(15, FALSE, L(.1, -.9, 82), list(c(360, 580, 262, 37, -.35, .7, 3), c(1020, 480, 92, 15, -1, .5, 1), c(300, 440, 74, 12, -.2, .2, 2)), j(5), format = "jpeg", quality = 88),
   scene(16, TRUE, L(-.1, .2, 70), list(c(300, 500, 300, 41, .25, -1.1, 2), c(980, 400, 136, 21, .2, .8, 3)), j(6), format = "jpeg", quality = 88))
-write.csv(B, "inst/extdata/batch/truth.csv", row.names = FALSE)
+write.csv(B, "tests/testthat/synthetic/batch/truth.csv", row.names = FALSE)

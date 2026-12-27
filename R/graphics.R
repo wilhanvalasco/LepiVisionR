@@ -16,7 +16,7 @@ lv_words <- list(
     quality = "Qualidade", manual = "manual", method = "Como ler este relat\u00f3rio",
     m1 = "O comprimento segue a linha central curva de cada corpo. O intervalo combina a incerteza da escala e do contorno. Um tamanho pr\u00f3ximo do limite entre classes aparece como indeterminado.",
     m2 = "Regi\u00e3o sem detec\u00e7\u00e3o n\u00e3o garante aus\u00eancia de lagarta. Tamanho n\u00e3o \u00e9 estimativa de \u00ednstar, identifica\u00e7\u00e3o de esp\u00e9cie nem recomenda\u00e7\u00e3o de controle.", src = "Limites das classes", none = "Nenhuma lagarta foi detectada.", nomm = "Sem escala definida: comprimentos em pixels.", by = "Elaborado por", place = "Local", notes = "Observa\u00e7\u00f5es"))
-lv_quality_pt <- c(ok = "ok", "check: outline reaches the box" = "revisar: contorno toca a caixa", "check: body curled on itself or poor outline" = "revisar: corpo enrolado ou contorno ruim",
+lv_quality_pt <- c(ok = "ok", "check: outline reaches the box" = "revisar: contorno toca a caixa", "check: body leaves the photograph" = "revisar: corpo sai da fotografia", "check: body curled on itself or poor outline" = "revisar: corpo enrolado ou contorno ruim",
   "check: irregular outline" = "revisar: contorno irregular", "check: too few pixels" = "revisar: poucos pixels", "not measured" = "n\u00e3o medida")
 lv_num <- function(v, lang, d = 1) { s <- formatC(v, format = "f", digits = d); if (lang == "pt") s <- sub(".", ",", s, fixed = TRUE); s }
 
@@ -111,7 +111,7 @@ lv_thumb <- function(x, i, side = 900) {
 #' @param ... Not used.
 #' @return `x`, invisibly.
 #' @examples
-#' f <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
+#' f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
 #' res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
 #' plot(res)
 #' plot(res, type = "sizes")
@@ -126,12 +126,12 @@ plot.larva_analysis <- function(x, type = c("image", "sizes"), image = 1, zoom =
   lv_draw(x, i, zoom, labels); invisible(x)
 }
 
-lv_draw <- function(x, i, zoom = NULL, labels = TRUE) {
+lv_draw <- function(x, i, zoom = NULL, labels = TRUE, pixels = 1600) {
   im <- x$images[i, ]; r <- x$results[x$results$image == im$image, , drop = FALSE]; xl <- c(0, im$width); yl <- c(im$height, 0)
   if (!is.null(zoom)) { b <- r[r$larva_id == zoom, ]; h <- .75 * max(b$x1 - b$x0, b$y1 - b$y0); cx <- (b$x0 + b$x1) / 2; cy <- (b$y0 + b$y1) / 2
     xl <- c(max(0, cx - h), min(im$width, cx + h)); yl <- c(min(im$height, cy + h), max(0, cy - h)) }
   p <- magick::image_orient(magick::image_read(im$path)[1]); g <- sprintf("%dx%d+%d+%d", ceiling(xl[2] - xl[1]), ceiling(yl[1] - yl[2]), floor(xl[1]), floor(yl[2]))
-  p <- magick::image_resize(magick::image_crop(p, g, repage = TRUE), "1600x1600>"); op <- graphics::par(mar = c(0, 0, 0, 0), xpd = NA); on.exit(graphics::par(op), add = TRUE)
+  p <- magick::image_resize(magick::image_crop(p, g, repage = TRUE), sprintf("%dx%d>", pixels, pixels)); op <- graphics::par(mar = c(0, 0, 0, 0), xpd = NA); on.exit(graphics::par(op), add = TRUE)
   graphics::plot(NA, xlim = xl, ylim = yl, asp = 1, axes = FALSE, xlab = "", ylab = "", xaxs = "i", yaxs = "i"); graphics::rasterImage(grDevices::as.raster(p), xl[1], yl[1], xl[2], yl[2])
   small <- if (is.null(zoom)) max(im$width, im$height) / 45 else 0
   for (k in seq_len(nrow(r))) { s <- x$shapes[[r$larva_id[k]]]; if (is.null(s)) next; q <- s$contour

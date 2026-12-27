@@ -25,12 +25,12 @@ test_that("calibration propagates height and uncertainty", {
   expect_error(calibrate_image(c(0, 0, 100, 0), 10, height_mm = 50)); expect_error(calibrate_image(c(1, 2, 3), 10))
 })
 test_that("the full workflow runs on the example image", {
-  f <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR"); r <- analyze_larvae(f, calibration = 10, quiet = TRUE)
-  tr <- utils::read.csv(system.file("extdata", "example_truth.csv", package = "LepiVisionR"))
+  f <- test_path("synthetic", "example_larvae.jpg"); r <- analyze_larvae(f, calibration = 10, model = "forest", quiet = TRUE)
+  tr <- utils::read.csv(test_path("synthetic", "example_truth.csv"))
   expect_equal(nrow(r$results), nrow(tr)); o <- order(r$results$x0); e <- r$results$length_mm[o] / tr$length_mm[order(tr$x0)] - 1
   expect_lt(max(abs(e)), 0.1); expect_true(all(r$results$length_mm_low < r$results$length_mm))
-  p <- analyze_larvae(f, quiet = TRUE); expect_true(all(is.na(p$results$length_mm))); expect_true(all(p$results$size_class == "not calibrated"))
-  b <- data.frame(image = basename(f), r$results[1, c("x0", "y0", "x1", "y1")]); m <- analyze_larvae(f, 10, boxes = b, quiet = TRUE)
+  p <- analyze_larvae(f, model = "forest", quiet = TRUE); expect_true(all(is.na(p$results$length_mm))); expect_true(all(p$results$size_class == "not calibrated"))
+  b <- data.frame(image = basename(f), r$results[1, c("x0", "y0", "x1", "y1")]); m <- analyze_larvae(f, 10, boxes = b, model = "forest", quiet = TRUE)
   expect_equal(nrow(m$results), 1); expect_equal(m$results$source, "manual"); expect_equal(m$results$length_px, r$results$length_px[1])
   d <- file.path(tempdir(), "out"); fs <- export_results(r, d, c("csv", "images", "masks", "crops", "report"), "pt", list(title = "A & B")); expect_true(all(file.exists(fs)))
   h <- paste(readLines(file.path(d, "report.html"), encoding = "UTF-8"), collapse = ""); expect_match(h, "A &amp; B", fixed = TRUE); expect_match(h, "data:image/jpeg", fixed = TRUE); expect_match(h, "<svg", fixed = TRUE)
@@ -52,7 +52,7 @@ test_that("image operations give known results", {
   expect_equal(ns$lv_base64(charToRaw("caterpillar")), "Y2F0ZXJwaWxsYXI=")
 })
 test_that("a batch is merged and written to Excel", {
-  f <- list.files(system.file("extdata", "batch", package = "LepiVisionR"), "jpg$", full.names = TRUE); expect_length(f, 6); r <- lapply(f[1:2], analyze_larvae, calibration = 10, quiet = TRUE)
-  tr <- utils::read.csv(system.file("extdata", "batch", "truth.csv", package = "LepiVisionR")); d <- file.path(tempdir(), "batch"); m <- asNamespace("LepiVisionR")$lv_merge(r); expect_equal(nrow(m$images), 2); expect_equal(nrow(m$results), sum(tr$image %in% basename(f[1:2])))
+  f <- list.files(test_path("synthetic", "batch"), "jpg$", full.names = TRUE); expect_length(f, 6); r <- lapply(f[1:2], analyze_larvae, calibration = 10, model = "forest", quiet = TRUE)
+  tr <- utils::read.csv(test_path("synthetic", "batch", "truth.csv")); d <- file.path(tempdir(), "batch"); m <- asNamespace("LepiVisionR")$lv_merge(r); expect_equal(nrow(m$images), 2); expect_equal(nrow(m$results), sum(tr$image %in% basename(f[1:2])))
   skip_if_not_installed("zip"); export_results(r, d, "xlsx"); n <- zip::zip_list(file.path(d, "larvae.xlsx"))$filename; expect_true(all(c("xl/workbook.xml", "xl/worksheets/sheet3.xml", "[Content_Types].xml") %in% n)); expect_error(export_results(1, d)); unlink(d, recursive = TRUE)
 })

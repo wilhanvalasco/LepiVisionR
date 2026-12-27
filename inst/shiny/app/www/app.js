@@ -54,9 +54,11 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 document.addEventListener('click',e=>{const t=e.target.closest('tr[data-id]');if(t)focus(t.dataset.id);const c=e.target.closest('[data-open]');if(c){Shiny.setInputValue('open',{k:c.dataset.open,n:Date.now()});tab('analyse')}});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('tr[data-id]');if(t&&e.key==='Enter')focus(t.dataset.id)});
 const what=()=>Shiny.setInputValue('what',[...document.querySelectorAll('#what input:checked')].map(i=>i.value));$('what').addEventListener('change',what);
-$('r_pdf').onclick=()=>{const f=$('doc');if(f){f.contentWindow.focus();f.contentWindow.print()}};
+const ticks=()=>Shiny.setInputValue('ticked',[...document.querySelectorAll('[data-tick]:checked')].map(i=>i.dataset.tick));document.addEventListener('change',e=>{if(e.target.matches('[data-tick]'))ticks()});
+const fd=$('asfolder'),bf=$('bfiles');fd.onchange=()=>{bf.webkitdirectory=fd.checked;bf.accept=fd.checked?'':'image/*,.heic,.tif,.tiff'};
 new ResizeObserver(()=>im?fit():draw()).observe(V);let done=false;
 function init(){if(done)return;if(!window.Shiny||!Shiny.addCustomMessageHandler||!Shiny.setInputValue){setTimeout(init,60);return}done=true;what();
+ Shiny.addCustomMessageHandler('untick',m=>{document.querySelectorAll('[data-tick]').forEach(i=>i.checked=false);ticks()});
  Shiny.addCustomMessageHandler('image',m=>{const n=new Image();n.onload=()=>{const same=m.key===key&&im;im=n;W=m.w;H=m.h;key=m.key;$('blank').style.display='none';if(!same){rule=[];cut=.5;fit()}build();draw()};n.src=m.url});
  Shiny.addCustomMessageHandler('shapes',m=>{items=m.items||[];if(!items.some(s=>s.id===sel))sel=null;build();rows();draw()})}
 setTimeout(init,0);

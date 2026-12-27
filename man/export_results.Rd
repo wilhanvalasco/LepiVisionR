@@ -18,7 +18,7 @@ export_results(
 \item{dir}{Output folder, created if needed.}
 
 \item{what}{What to write: \code{"csv"} and \code{"xlsx"} tables, annotated \code{"images"}, binary \code{"masks"}, one \code{"crops"} image per
-caterpillar, and the HTML \code{"report"}. \code{"xlsx"} needs the \pkg{zip} package.}
+caterpillar, the HTML \code{"report"} and the same report as \code{"pdf"}. \code{"xlsx"} needs the \pkg{zip} package.}
 
 \item{lang}{Language of the report, \code{"en"} or \code{"pt"}.}
 
@@ -31,7 +31,7 @@ Paths of the files written, invisibly.
 Export measurements, images and a report
 }
 \examples{
-f <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
+f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
 res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
 export_results(res, file.path(tempdir(), "larvae"), what = c("csv", "report"))
 }
