@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.DS_Store
+__pycache__/
+docs/
+*.tar.gz
+*.Rcheck/
+# research photographs are not distributed
+*.HEIC
+*.heic
+*.MOV
+*.jpg

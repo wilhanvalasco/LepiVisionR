@@ -1,0 +1,45 @@
+Package: LepiVisionR
+Type: Package
+Title: Detection and Size Measurement of Caterpillars from Photographs
+Version: 0.1.0
+Date: 2026-12-27
+Authors@R:
+    person(given = c("Wilhan", "Valasco"), family = "dos Santos",
+           email = "wilhanvalasco@hotmail.com", role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0002-6533-2407"))
+Description: Locates caterpillars on photographs of plants, outlines each one,
+    measures the body along its curved midline and assigns a size class with
+    limits taken from published scouting guides or set by the user. Candidate
+    regions come from colour and lightness contrast in the CIELAB space and are
+    screened by a random forest evaluated in base R, so no external runtime is
+    needed. Lengths are given in pixels and, when the image is calibrated, in
+    millimetres with an uncertainty interval. A bilingual 'shiny' application
+    allows inspection and manual correction. The package does not identify
+    species, estimate instars or recommend control measures.
+License: GPL (>= 3)
+Encoding: UTF-8
+Language: en-US
+Depends:
+    R (>= 4.1.0)
+Imports:
+    graphics,
+    grDevices,
+    imager,
+    magick,
+    stats,
+    tools,
+    utils
+Suggests:
+    knitr,
+    rmarkdown,
+    shiny (>= 1.7.0),
+    testthat (>= 3.0.0),
+    zip
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+URL: https://wilhanvalasco.github.io/LepiVisionR/,
+    https://github.com/wilhanvalasco/LepiVisionR
+BugReports: https://github.com/wilhanvalasco/LepiVisionR/issues
+NeedsCompilation: no
+Config/roxygen2/version: 8.1.0

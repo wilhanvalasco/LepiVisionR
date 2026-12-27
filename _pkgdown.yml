@@ -1,0 +1,8 @@
+url: https://wilhanvalasco.github.io/LepiVisionR/
+template:
+  bootstrap: 5
+  bslib: {primary: "#2563EB", fg: "#111827", bg: "#FFFFFF", base_font: {google: "Inter"}, heading_font: {google: "Inter"}, code_font: {google: "IBM Plex Mono"}}
+articles:
+- title: Guides
+  navbar: ~
+  contents: [getting-started, guia-em-portugues]

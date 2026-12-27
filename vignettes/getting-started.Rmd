@@ -1,0 +1,73 @@
+---
+title: "Getting started"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5, dpi = 96)
+```
+
+## Measure a photograph
+
+The package ships a synthetic image with bodies of known size, so every line below can be run as it is.
+
+```{r}
+library(LepiVisionR)
+photo <- system.file("extdata", "example_larvae.png", package = "LepiVisionR")
+res <- analyze_larvae(photo, calibration = 10, quiet = TRUE)
+res
+plot(res)
+```
+
+Length follows the curved midline of the body, not the straight distance between its ends.
+
+## Set the scale
+
+Without a scale, lengths stay in pixels. Mark two points on an object of known size placed **beside the caterpillar**, at the same height:
+
+```{r}
+calibrate_image(c(100, 100, 600, 100), length_mm = 50)
+```
+
+An object below the leaf, such as the pot rim, makes the caterpillar look too big. Give the height difference to correct it:
+
+```{r}
+calibrate_image(c(0, 0, 2000, 0), length_mm = 200, length_sd_mm = 7,
+                height_mm = 90, height_sd_mm = 20, focal_px = 3270)
+```
+
+## Choose the size classes
+
+```{r}
+size_scheme("embrapa")$source
+size_scheme("grdc")$source
+size_scheme(c(10, 20))$source
+```
+
+A length too close to a limit is reported as `undetermined`.
+
+## Correct the result
+
+Pass your own boxes to measure regions that were missed, or leave out false ones. In the application (`run_app()`) you do this with the mouse.
+
+```{r}
+b <- data.frame(image = basename(photo), res$results[1, c("x0", "y0", "x1", "y1")])
+analyze_larvae(photo, calibration = 10, boxes = b, quiet = TRUE)$results$length_mm
+```
+
+## Many photographs
+
+```r
+res <- analyze_larvae("my_photos/")
+export_results(res, "results/")
+```
+
+## Limits
+
+- Automatic detection was developed on 60 photographs of potted soybean, one camera and one morning. Review every image.
+- A region without a detection is not proof that there is no caterpillar.
+- Size is not an instar estimate, a species identification or a control recommendation.
