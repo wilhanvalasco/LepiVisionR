@@ -5,6 +5,7 @@
 * No scale is given, and the reason is reported, when the file lost its camera data, was cropped or was focused outside the calibrated range.
 * `images` now records `scale_cv` and `scale_source`. `reprocess_larvae()` keeps the uncertainty of the scale, which was lost before.
 * The application and the website set the scale on their own when the file allows it.
+* Corrected field performance in the documentation: 93 of 106 caterpillars found (88%) and 86% of the marks correct. Three correct marks lay entirely inside loose reference boxes and had been counted as errors.
 
 # LepiVisionR 0.3.0
 

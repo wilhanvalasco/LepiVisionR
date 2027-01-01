@@ -48,7 +48,7 @@ Results on photographs kept out of training. A mark is correct when it overlaps 
 |---|---|---|---|
 | Potted soybean, each series left out (60) | 62 | 84% (95% CI 70 to 95%) | 90% (83 to 96%) |
 | Several crops, six groups (41) | 42 | 67% (51 to 81%) | 100% |
-| Soybean field, public set (300) | 106 | 85% (74 to 94%) | 83% (72 to 92%) |
+| Soybean field, public set (300) | 106 | 88% (78 to 96%) | 86% (77 to 93%) |
 
 The random forest of version 0.2.0 found 56% on potted soybean and 16% in the field. It is still available with `model = "forest"`.
 
@@ -62,7 +62,7 @@ The network was trained with 60 photographs by the author, 41 images from severa
 
 ## Português
 
-Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e classifica por tamanho. Use `LepiVisionR::run_app()` e escolha PT. O aplicativo tem as abas Analisar, Lote, Relatório e Exportar, com fotografias reais de exemplo. Em fotos fora do treino, encontrou 84% das lagartas em soja em vaso (90% das marcações corretas) e 85% em lavoura (83% corretas). Para fotos sem vaso nem régua, `calibration = "photo"` estima a escala pelo foco da câmera (iPhone 8 já calibrado, outros celulares com `calibrate_phone()`), com diferença média de 6,3% em relação ao vaso. O arquivo precisa ser o original, sem recorte. Revise cada imagem no aplicativo. Guia completo em `vignette("guia-em-portugues")` e no [manual ilustrado](https://wilhanvalasco.github.io/LepiVisionR/manual.html).
+Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e classifica por tamanho. Use `LepiVisionR::run_app()` e escolha PT. O aplicativo tem as abas Analisar, Lote, Relatório e Exportar, com fotografias reais de exemplo. Em fotos fora do treino, encontrou 84% das lagartas em soja em vaso (90% das marcações corretas) e 88% em lavoura (86% corretas). Para fotos sem vaso nem régua, `calibration = "photo"` estima a escala pelo foco da câmera (iPhone 8 já calibrado, outros celulares com `calibrate_phone()`), com diferença média de 6,3% em relação ao vaso. O arquivo precisa ser o original, sem recorte. Revise cada imagem no aplicativo. Guia completo em `vignette("guia-em-portugues")` e no [manual ilustrado](https://wilhanvalasco.github.io/LepiVisionR/manual.html).
 
 ## Author
 

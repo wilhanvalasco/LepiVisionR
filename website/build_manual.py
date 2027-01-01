@@ -27,7 +27,7 @@ V['method']=(h3('Como funciona','How it works')
  +table(['Conjunto','Encontradas','Marcas corretas','F1'],['Set','Found','Correct marks','F1'],[
   [('Soja em vaso, 60 fotos, 62 lagartas','Potted soybean, 60 photos, 62 caterpillars'),('84% (70 a 95%)','84% (70 to 95%)'),('90% (83 a 96%)','90% (83 to 96%)'),('0,87','0.87')],
   [('Várias culturas, 41 imagens, 42 lagartas','Several crops, 41 images, 42 caterpillars'),('67% (51 a 81%)','67% (51 to 81%)'),'100%',('0,80','0.80')],
-  [('Lavoura de soja, 300 fotos, 106 lagartas','Soybean field, 300 photos, 106 caterpillars'),('85% (74 a 94%)','85% (74 to 94%)'),('83% (72 a 92%)','83% (72 to 92%)'),('0,84','0.84')]])
+  [('Lavoura de soja, 300 fotos, 106 lagartas','Soybean field, 300 photos, 106 caterpillars'),('88% (78 a 96%)','88% (78 to 96%)'),('86% (77 a 93%)','86% (77 to 93%)'),('0,87','0.87')]])
  +p('Entre parênteses, intervalos de 95% por reamostragem de grupos de fotos. O teste em lavoura não foi totalmente cego: os erros de uma versão anterior orientaram o treino.','In parentheses, 95% intervals from resampling groups of photos. The field test was not fully blind: the errors of an earlier version guided training.')
  +h3('Onde falha','Where it fails')
  +fig('man-fig3','Lagartas encontradas e perdidas, por tamanho e contraste de cor.','Caterpillars found and missed, by size and colour contrast.',True)

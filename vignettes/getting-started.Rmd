@@ -87,7 +87,7 @@ export_results(batch, "results", what = c("xlsx", "images", "report", "pdf"), la
 
 ## Limits
 
-The network was tested only on photographs left out of its training: 84% of the caterpillars found and 90% of the marks correct on potted soybean (62 caterpillars, one camera, one morning), 67% and 100% on 41 images from several crops, 85% and 83% on 300 field photographs of soybean from a public set. Very small and pale green caterpillars are the ones most often missed. The six photographs shipped with the package were part of the training of the final model, so they show how it works and not how well it performs.
+The network was tested only on photographs left out of its training: 84% of the caterpillars found and 90% of the marks correct on potted soybean (62 caterpillars, one camera, one morning), 67% and 100% on 41 images from several crops, 88% and 86% on 300 field photographs of soybean from a public set. Very small and pale green caterpillars are the ones most often missed. The six photographs shipped with the package were part of the training of the final model, so they show how it works and not how well it performs.
 
 Given the right region, length differed from the reference by 1.8% on average (54 outlines accepted by the package). The reference was traced on the image with artificial intelligence assistance, not with callipers. In millimetres, the scale is the largest source of error.
 
