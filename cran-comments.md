@@ -1,22 +1,35 @@
 ## New submission
 
-This is the first submission of lepiVisionR to CRAN.
+This is the first submission of lepiVisionR to CRAN. On 2027-01-02 the name was not used by any current or archived CRAN package, nor by any Bioconductor package (release and devel), irrespective of case.
 
 ## Test environments
 
-* Linux (Ubuntu 24.04 based container), R 4.6.2, local, `R CMD check --as-cran`
-* GitHub Actions: ubuntu-latest, macos-latest and windows-latest, R release
+GitHub Actions, `R CMD check --as-cran` with the CRAN incoming checks on, https://github.com/wilhanvalasco/LepiVisionR/actions/runs/53318743734
+
+* Ubuntu 26.04.1, R-devel (2026-12-30 r91200)
+* Ubuntu 26.04.1, R 4.6.2, PDF manual included
+* Ubuntu 26.04.1, R 4.5.3
+* macOS 26.7.3 (arm64), R 4.6.2
+* Windows Server 2022, R-devel (2027-01-01 r91210)
+* Windows Server 2022, R 4.6.2
+
+Local: Ubuntu 24.04.5, R 4.6.2
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 1 note in all environments
 
-* New submission. Words flagged as possibly misspelled in DESCRIPTION, if any, are proper names (Lin, Sandler, et al.) and technical terms (midline).
+* New submission.
+
+Two messages depend on the machine and not on the package:
+
+* Ubuntu, R 4.5.3: https://orcid.org/0000-0002-6533-2407 answered 403 to the automated request. The address is valid and opens in a browser.
+* Ubuntu, R 4.6.2: HTML validation of the manual was skipped because 'tidy' was not installed.
 
 ## Notes for the reviewer
 
-* The network weights (1.85 million parameters, 8-bit) are stored in `R/sysdata.rda`, about 2 MB. They are evaluated in base R, so no external runtime, download or compiled code is used.
-* Example photographs are by the author. The package contains no third-party image.
-* `calibrate_phone()` has an example in `\dontrun{}` because it needs original files taken by the camera of the user.
-* The package writes only where the user asks (`export_results()`) or in `tempdir()`.
-* `cores` is 1 by default.
+* The network weights (1.85 million parameters, 8-bit) are in `R/sysdata.rda`, about 2 MB. They are evaluated in base R, with no external runtime, download or compiled code. The encoder was started from weights of the Python library 'timm' (Ross Wightman, Apache License 2.0), credited in `Authors@R` and `inst/COPYRIGHTS`.
+* The example photographs are by the maintainer.
+* `calibrate_phone()` has its example in `\dontrun{}` because it needs original files from the camera of the user.
+* Files are written only where the user asks (`export_results()`) or in `tempdir()`.
+* One core is used by default (`cores = 1`).
