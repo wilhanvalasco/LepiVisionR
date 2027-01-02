@@ -9,7 +9,7 @@
 #' @return Paths of the files written, invisibly.
 #' @examples
 #' f <- system.file("extdata", "leaf.jpg", package = "lepiVisionR")
-#' res <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
+#' res <- analyze_larvae(f, calibration = 2.88, quiet = TRUE)
 #' export_results(res, file.path(tempdir(), "larvae"), what = c("csv", "report"))
 #' @export
 export_results <- function(x, dir, what = c("csv", "images", "report"), lang = c("en", "pt"), info = list()) {

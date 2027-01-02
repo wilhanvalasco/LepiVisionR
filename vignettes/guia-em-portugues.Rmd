@@ -70,7 +70,7 @@ Informe uma pasta ou uma lista de arquivos. Uma fotografia que não abre não in
 
 ```{r, fig.width = 8, fig.height = 4.2}
 f <- c(system.file("extdata", "leaf.jpg", package = "lepiVisionR"), "ausente.jpg")
-lote <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
+lote <- analyze_larvae(f, calibration = 2.88, quiet = TRUE)
 lote$images[, c("image", "n_larvae", "status")]
 ```
 

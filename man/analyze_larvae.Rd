@@ -62,6 +62,6 @@ does not stop the others: its message is kept in \code{images$message}, and
 }
 \examples{
 f <- system.file("extdata", "leaf.jpg", package = "lepiVisionR")
-res <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
+res <- analyze_larvae(f, calibration = 2.88, quiet = TRUE)
 res$results[, c("larva_id", "length_mm", "size_class")]
 }

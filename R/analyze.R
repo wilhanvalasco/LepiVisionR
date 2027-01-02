@@ -62,7 +62,7 @@ lv_model <- function(model = NULL) {
 #'   `settings`.
 #' @examples
 #' f <- system.file("extdata", "leaf.jpg", package = "lepiVisionR")
-#' res <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
+#' res <- analyze_larvae(f, calibration = 2.88, quiet = TRUE)
 #' res$results[, c("larva_id", "length_mm", "size_class")]
 #' @export
 analyze_larvae <- function(images, calibration = NULL, scheme = "grdc", threshold = NULL, boxes = NULL,

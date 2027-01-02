@@ -8,7 +8,7 @@ test_that("the network layers do what they should", {
   m <- ns$lv_model(); expect_equal(m$type, "network"); p <- ns$lv_probability(m$net, array(120, c(64, 96, 3))); expect_equal(dim(p), c(32L, 48L)); expect_true(all(p >= 0 & p <= 1))
 })
 test_that("the network finds and measures the caterpillar of a small image", {
-  r <- analyze_larvae(system.file("extdata", "leaf.jpg", package = "lepiVisionR"), calibration = 2.09, quiet = TRUE); expect_equal(nrow(r$results), 1)
+  r <- analyze_larvae(system.file("extdata", "leaf.jpg", package = "lepiVisionR"), calibration = 2.88, quiet = TRUE); expect_equal(nrow(r$results), 1)
   # the same caterpillar measures 33.1 mm in the full photograph
   expect_equal(r$results$quality, "ok"); expect_lt(abs(r$results$length_mm / 33.1 - 1), 0.05)
 })
