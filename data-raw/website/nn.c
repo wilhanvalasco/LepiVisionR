@@ -1,4 +1,4 @@
-// Convolution kernels for LepiVisionR in the browser. Layout: pixel by pixel, channels contiguous (float32).
+// Convolution kernels for lepiVisionR in the browser. Layout: pixel by pixel, channels contiguous (float32).
 #include <wasm_simd128.h>
 #define wasm_f32x4_relaxed_madd(a,b,c) wasm_f32x4_add(wasm_f32x4_mul(a,b),c)
 #define E(n) __attribute__((export_name(#n)))

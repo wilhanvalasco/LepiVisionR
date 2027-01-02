@@ -61,7 +61,7 @@ does not stop the others: its message is kept in \code{images$message}, and
 \code{\link[=reprocess_larvae]{reprocess_larvae()}} tries it again.
 }
 \examples{
-f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
-res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
+f <- system.file("extdata", "leaf.jpg", package = "lepiVisionR")
+res <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
 res$results[, c("larva_id", "length_mm", "size_class")]
 }

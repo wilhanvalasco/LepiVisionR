@@ -10,3 +10,5 @@
 ^pkgdown$
 ^website$
 ^\.git$
+^cran-comments\.md$
+^CRAN-SUBMISSION$

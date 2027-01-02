@@ -4,10 +4,10 @@ arc <- function(R, r, a, n = 320) { x <- row(matrix(0, n, n)) - n / 2; y <- col(
   ifelse(abs(th) <= a, abs(sqrt(x^2 + y^2) - R), d) <= r }
 
 test_that("midline recovers the length of straight bodies", {
-  for (L in c(60, 120, 180)) { m <- LepiVisionR:::lv_midline(capsule(L, 9)); expect_lt(abs(m$length - L) / L, 0.05); expect_lt(abs(m$width - 18), 3) }
+  for (L in c(60, 120, 180)) { m <- lepiVisionR:::lv_midline(capsule(L, 9)); expect_lt(abs(m$length - L) / L, 0.05); expect_lt(abs(m$width - 18), 3) }
 })
 test_that("midline follows curvature where the chord does not", {
-  R <- 80; a <- 1.6; r <- 9; m <- LepiVisionR:::lv_midline(arc(R, r, a)); true <- 2 * a * R + 2 * r
+  R <- 80; a <- 1.6; r <- 9; m <- lepiVisionR:::lv_midline(arc(R, r, a)); true <- 2 * a * R + 2 * r
   expect_lt(abs(m$length - true) / true, 0.06); expect_lt(m$chord, 0.75 * true)
 })
 test_that("size schemes keep their origin", {
@@ -15,7 +15,7 @@ test_that("size schemes keep their origin", {
   expect_equal(size_scheme(c(5, 9))$origin, "user"); expect_error(size_scheme(c(9, 5))); expect_error(size_scheme(-1))
 })
 test_that("classes near a limit are undetermined", {
-  k <- LepiVisionR:::lv_classify(c(5, 15.1, 30, NA), rep(1, 4), size_scheme("embrapa"))
+  k <- lepiVisionR:::lv_classify(c(5, 15.1, 30, NA), rep(1, 4), size_scheme("embrapa"))
   expect_equal(k$size_class, c("small", "undetermined", "large", "not calibrated"))
 })
 test_that("calibration propagates height and uncertainty", {
@@ -44,7 +44,7 @@ test_that("empty scenes and bad input are handled", {
 })
 
 test_that("image operations give known results", {
-  ns <- asNamespace("LepiVisionR"); m <- matrix(FALSE, 12, 10); m[2:4, 2:3] <- TRUE; m[5, 4] <- TRUE; m[9:11, 8] <- TRUE
+  ns <- asNamespace("lepiVisionR"); m <- matrix(FALSE, 12, 10); m[2:4, 2:3] <- TRUE; m[5, 4] <- TRUE; m[9:11, 8] <- TRUE
   l <- ns$lv_label(m); expect_equal(max(l), 2); expect_equal(l[2, 2], l[5, 4]); expect_false(l[2, 2] == l[9, 8])
   z <- matrix(FALSE, 21, 21); z[6:16, 6:16] <- TRUE; expect_equal(ns$lv_dist(z)[11, 11], 6); expect_equal(sum(ns$lv_grow(z, 3)), 169); expect_equal(sum(ns$lv_shrink(z, 3)), 81)
   x <- array(rep(c(10, 30), each = 8), c(8, 8, 3)); expect_equal(dim(ns$lv_resize(x, .5)), c(4L, 4L, 3L)); expect_equal(mean(ns$lv_resize(x, .5)), mean(x))
@@ -53,6 +53,6 @@ test_that("image operations give known results", {
 })
 test_that("a batch is merged and written to Excel", {
   f <- list.files(test_path("synthetic", "batch"), "jpg$", full.names = TRUE); expect_length(f, 6); r <- lapply(f[1:2], analyze_larvae, calibration = 10, model = "forest", quiet = TRUE)
-  tr <- utils::read.csv(test_path("synthetic", "batch", "truth.csv")); d <- file.path(tempdir(), "batch"); m <- asNamespace("LepiVisionR")$lv_merge(r); expect_equal(nrow(m$images), 2); expect_equal(nrow(m$results), sum(tr$image %in% basename(f[1:2])))
+  tr <- utils::read.csv(test_path("synthetic", "batch", "truth.csv")); d <- file.path(tempdir(), "batch"); m <- asNamespace("lepiVisionR")$lv_merge(r); expect_equal(nrow(m$images), 2); expect_equal(nrow(m$results), sum(tr$image %in% basename(f[1:2])))
   skip_if_not_installed("zip"); export_results(r, d, "xlsx"); n <- zip::zip_list(file.path(d, "larvae.xlsx"))$filename; expect_true(all(c("xl/workbook.xml", "xl/worksheets/sheet3.xml", "[Content_Types].xml") %in% n)); expect_error(export_results(1, d)); unlink(d, recursive = TRUE)
 })

@@ -1,3 +1,3 @@
 library(testthat)
-library(LepiVisionR)
-test_check("LepiVisionR")
+library(lepiVisionR)
+test_check("lepiVisionR")

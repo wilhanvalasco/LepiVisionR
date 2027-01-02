@@ -1,6 +1,6 @@
 library(shiny)
-library(LepiVisionR)
-ns <- asNamespace("LepiVisionR")
+library(lepiVisionR)
+ns <- asNamespace("lepiVisionR")
 
 tr <- list(
   tab1 = c("Analyse", "Analisar"), tab2 = c("Batch", "Lote"), tab3 = c("Report", "Relat\u00f3rio"), tab4 = c("Export", "Exportar"),
@@ -37,9 +37,9 @@ ui <- function(req) {
   up <- function(id, multi) fileInput(id, t("upload"), multiple = multi, accept = c("image/*", ".heic", ".tif", ".tiff"), buttonLabel = t("browse"), placeholder = t("none"))
   tabs <- c("analyse", "batch", "report", "export")
   pick <- function(k, on) tags$label(class = "choice", tags$input(type = "checkbox", name = "what", value = k, checked = if (on) NA), span(tags$b(t(paste0("e_", k))), tags$small(t(paste0("e_", k, "2")))))
-  tags$html(lang = l, tags$head(tags$meta(name = "viewport", content = "width=device-width, initial-scale=1"), tags$title("LepiVisionR"), tags$link(rel = "icon", href = "data:,"), tags$link(rel = "stylesheet", href = "app.css")),
+  tags$html(lang = l, tags$head(tags$meta(name = "viewport", content = "width=device-width, initial-scale=1"), tags$title("lepiVisionR"), tags$link(rel = "icon", href = "data:,"), tags$link(rel = "stylesheet", href = "app.css")),
     tags$body(`data-lang` = l, bootstrapLib(),
-      tags$header(class = "top", div(class = "brand", logo, "LepiVisionR"), tags$nav(role = "tablist", lapply(1:4, function(i) tags$button(type = "button", role = "tab", class = if (i == 1) "tab on" else "tab", `data-tab` = tabs[i], `aria-selected` = if (i == 1) "true" else "false", t(paste0("tab", i))))),
+      tags$header(class = "top", div(class = "brand", logo, "lepiVisionR"), tags$nav(role = "tablist", lapply(1:4, function(i) tags$button(type = "button", role = "tab", class = if (i == 1) "tab on" else "tab", `data-tab` = tabs[i], `aria-selected` = if (i == 1) "true" else "false", t(paste0("tab", i))))),
         div(class = "lang", tags$a(href = "?lang=en", class = if (l == "en") "on", "EN"), tags$a(href = "?lang=pt", class = if (l == "pt") "on", "PT"))),
       tags$main(id = "p_analyse", class = "pane split",
         tags$aside(up("files", TRUE), div(class = "examples", span(t("example")), lapply(1:3, function(i) actionButton(paste0("ex", i), t(paste0("ex", i))))), selectInput("scheme", t("scheme"), stats::setNames(c("grdc", "embrapa", "custom"), c(t("grdc"), t("embrapa"), t("custom"))), selectize = FALSE), conditionalPanel("input.scheme=='custom'", textInput("limits", t("lim"), "10; 20")),
@@ -64,14 +64,16 @@ server <- function(input, output, session) {
   lang <- isolate(if (identical(parseQueryString(session$clientData$url_search)$lang, "pt")) "pt" else "en"); t <- function(k) T_(k, lang); num <- function(v, d = 1) ns$lv_num(v, lang, d); word <- function(k) unname(ns$lv_words[[lang]][k])
   qual <- function(s) if (lang == "pt") unname(ns$lv_quality_pt[s]) else s; dot <- function(k) tags$i(class = "dot", style = paste0("background:", ns$lv_pal$class[[k]]))
   S <- reactiveValues(meta = list(), learn = NULL, files = NULL, res = list(), bad = list(), cal = list(), cur = NULL, pts = NULL)
+  # names of the open files: basename() stops on NULL, which is the state before any file is chosen
+  fn <- function() if (length(S$files)) basename(S$files) else character()
   dir <- tempfile("lepi"); dir.create(dir); session$onSessionEnded(function() unlink(dir, recursive = TRUE)); pre <- paste0("img", session$token); addResourcePath(pre, dir)
   safe <- function(expr) tryCatch(expr, error = function(e) { showNotification(paste0(t("err"), conditionMessage(e)), type = "error", duration = 8); NULL })
   put <- function(from, names) { p <- file.path(dir, make.unique(gsub("[^[:alnum:]._-]", "_", names))); file.copy(from, p, overwrite = TRUE); S$files <- p; S$res <- list(); S$bad <- list(); S$cal <- list(); S$pts <- NULL; S$cur <- basename(p[1]); auto(p); p }
   # scale from the camera, when the file keeps its data; photographs with a ruler teach the scale of an unknown phone
   taught <- function(lens) { d <- S$learn; d <- d[!is.na(d$lens) & d$lens %in% lens & is.finite(d$focus), , drop = FALSE]; if (is.null(d) || nrow(d) < 2) NULL else ns$lv_fit_phone(lens, d$focus, d$s) }
   auto <- function(p) for (f in p) { k <- basename(f); m <- tryCatch(ns$lv_meta(f), error = function(e) NULL); S$meta[[k]] <- m; if (is.null(m)) next; z <- ns$lv_auto(f, taught(m$lens)); if (is.finite(z$px_per_mm)) S$cal[[k]] <- z }
-  learn <- function(k, px) { m <- S$meta[[k]]; if (is.null(m) || is.na(m$lens) || !is.finite(m$focus)) return(); i <- magick::image_info(magick::image_read(S$files[basename(S$files) == k])[1]); d <- S$learn; if (!is.null(d)) d <- d[d$key != k, , drop = FALSE]
-    S$learn <- rbind(d, data.frame(key = k, lens = m$lens, focus = m$focus, s = px / (max(i$width, i$height) / 4032 * m$zoom))); o <- S$files[vapply(basename(S$files), function(n) { q <- S$cal[[n]]; n != k && (is.null(q) || (is.list(q) && !is.null(q$source))) && identical(S$meta[[n]]$lens, m$lens) }, TRUE)]; if (length(o)) { auto(o); recal(basename(o)) } }
+  learn <- function(k, px) { m <- S$meta[[k]]; if (is.null(m) || is.na(m$lens) || !is.finite(m$focus)) return(); i <- magick::image_info(magick::image_read(S$files[fn() == k])[1]); d <- S$learn; if (!is.null(d)) d <- d[d$key != k, , drop = FALSE]
+    S$learn <- rbind(d, data.frame(key = k, lens = m$lens, focus = m$focus, s = px / (max(i$width, i$height) / 4032 * m$zoom))); o <- S$files[vapply(fn(), function(n) { q <- S$cal[[n]]; n != k && (is.null(q) || (is.list(q) && !is.null(q$source))) && identical(S$meta[[n]]$lens, m$lens) }, TRUE)]; if (length(o)) { auto(o); recal(basename(o)) } }
   scheme <- function() if (input$scheme != "custom") size_scheme(input$scheme) else size_scheme(suppressWarnings(as.numeric(gsub(",", ".", strsplit(input$limits, ";")[[1]], fixed = TRUE))))
   thr <- function(v = input$sens) { m <- ns$lv_model()$threshold; s <- v / 100; if (s >= .5) m * (1 - s) * 2 + .02 * (s - .5) * 2 else m + (.98 - m) * (.5 - s) * 2 }
   measure <- function(f, boxes = NULL, th = thr()) analyze_larvae(f, calibration = list(S$cal[[basename(f)]]), scheme = scheme(), threshold = th, boxes = boxes, quiet = TRUE)
@@ -79,31 +81,31 @@ server <- function(input, output, session) {
       r <- tryCatch(measure(files[i], th = th), error = function(e) conditionMessage(e)); if (is.character(r)) { S$bad[[k]] <- r; S$res[[k]] <- NULL } else S$res[[k]] <- r; incProgress(1 / n) })
     if (length(S$bad) && n == 1) showNotification(paste0(t("err"), S$bad[[1]]), type = "error", duration = 8) }
   observeEvent(input$files, put(input$files$datapath, input$files$name)); observeEvent(input$bfiles, { k <- grepl("\\.(jpe?g|png|tiff?|heic|webp)$", input$bfiles$name, ignore.case = TRUE); req(any(k)); put(input$bfiles$datapath[k], input$bfiles$name[k]) })
-  photos <- function() list.files(system.file("extdata", "photos", package = "LepiVisionR"), "jpg$", full.names = TRUE)
-  known <- utils::read.csv(system.file("extdata", "photos", "scale.csv", package = "LepiVisionR"))
+  photos <- function() list.files(system.file("extdata", "photos", package = "lepiVisionR"), "jpg$", full.names = TRUE)
+  known <- utils::read.csv(system.file("extdata", "photos", "scale.csv", package = "lepiVisionR"))
   scales <- function(k) for (i in intersect(k, known$image)) { j <- known$image == i; S$cal[[i]] <- structure(list(px_per_mm = known$px_per_mm[j], cv = known$cv[j]), class = "larva_calibration") }
   lapply(1:3, function(i) observeEvent(input[[paste0("ex", i)]], { f <- photos()[grepl(c("^1_", "^2_", "^3_")[i], basename(photos()))][1]; p <- put(f, basename(f)); scales(basename(p)); process(p) }))
   observeEvent(input$exbatch, { p <- put(photos(), basename(photos())); scales(basename(p)) })
-  observeEvent(input$run, { req(S$files, S$cur); process(S$files[basename(S$files) == S$cur]) })
-  observeEvent(input$brun, { req(S$files); if (isTRUE(input$bscale > 0)) for (k in basename(S$files)) S$cal[[k]] <- input$bscale; process(S$files, thr(input$bsens)) })
+  observeEvent(input$run, { req(S$files, S$cur); process(S$files[fn() == S$cur]) })
+  observeEvent(input$brun, { req(S$files); if (isTRUE(input$bscale > 0)) for (k in fn()) S$cal[[k]] <- input$bscale; process(S$files, thr(input$bsens)) })
   # only the ticked photographs, or the ones that failed or were not processed yet
-  observeEvent(input$bagain, { req(S$files); k <- basename(S$files); w <- intersect(unlist(input$ticked), k); if (!length(w)) w <- setdiff(k, names(S$res)); req(length(w)); if (isTRUE(input$bscale > 0)) for (i in w) S$cal[[i]] <- input$bscale; process(S$files[k %in% w], thr(input$bsens)); session$sendCustomMessage("untick", list()) })
-  all <- reactive({ k <- intersect(basename(S$files), names(S$res)); if (!length(k)) NULL else ns$lv_merge(S$res[k]) })
+  observeEvent(input$bagain, { req(S$files); k <- fn(); w <- intersect(unlist(input$ticked), k); if (!length(w)) w <- setdiff(k, names(S$res)); req(length(w)); if (isTRUE(input$bscale > 0)) for (i in w) S$cal[[i]] <- input$bscale; process(S$files[k %in% w], thr(input$bsens)); session$sendCustomMessage("untick", list()) })
+  all <- reactive({ k <- intersect(fn(), names(S$res)); if (!length(k)) NULL else ns$lv_merge(S$res[k]) })
 
   # corrections: measure one photograph again from its boxes
-  redo <- function(k, b) { f <- S$files[basename(S$files) == k]; old <- S$res[[k]]$results; r <- safe(measure(f, b)); if (is.null(r)) return(); q <- c("x0", "y0", "x1", "y1")
+  redo <- function(k, b) { f <- S$files[fn() == k]; old <- S$res[[k]]$results; r <- safe(measure(f, b)); if (is.null(r)) return(); q <- c("x0", "y0", "x1", "y1")
     m <- if (is.null(old)) rep(NA, nrow(r$results)) else match(do.call(paste, r$results[q]), do.call(paste, old[q])); if (!is.null(old)) { r$results$score <- old$score[m]; r$results$source <- ifelse(is.na(m), "manual", old$source[m]) }; S$res[[k]] <- r }
   bx <- function(k) { r <- S$res[[k]]$results; data.frame(image = rep(k, nrow(r)), r[, c("x0", "y0", "x1", "y1")]) }
   observeEvent(input$add_box, { req(S$files, S$cur); b <- as.numeric(unlist(input$add_box[c("x0", "y0", "x1", "y1")])); n <- data.frame(image = S$cur, x0 = b[1], y0 = b[2], x1 = b[3], y1 = b[4]); redo(S$cur, if (is.null(S$res[[S$cur]])) n else rbind(bx(S$cur), n)) })
   observeEvent(input$del_id, { req(S$res[[S$cur]]); redo(S$cur, bx(S$cur)[S$res[[S$cur]]$results$larva_id != input$del_id$id, , drop = FALSE]) })
   observeEvent(input$ruler, S$pts <- as.numeric(unlist(input$ruler[c("x0", "y0", "x1", "y1")])))
   recal <- function(k = names(S$res)) for (n in intersect(k, names(S$res))) redo(n, bx(n))
-  observeEvent(input$cal_apply, { req(S$pts, isTRUE(input$ref_mm > 0)); k <- safe(calibrate_image(S$pts, input$ref_mm, input$ref_mm * .01)); req(k); to <- if (isTRUE(input$cal_all)) basename(S$files) else S$cur; for (n in to) S$cal[[n]] <- k; recal(to); learn(S$cur, k$px_per_mm) })
+  observeEvent(input$cal_apply, { req(S$pts, isTRUE(input$ref_mm > 0)); k <- safe(calibrate_image(S$pts, input$ref_mm, input$ref_mm * .01)); req(k); to <- if (isTRUE(input$cal_all)) fn() else S$cur; for (n in to) S$cal[[n]] <- k; recal(to); learn(S$cur, k$px_per_mm) })
   observeEvent(input$cal_clear, { S$cal <- list(); S$pts <- NULL; recal() }); observeEvent(input$scheme, recal(), ignoreInit = TRUE); observeEvent(input$limits, if (input$scheme == "custom") recal(), ignoreInit = TRUE)
 
-  output$pick <- renderUI({ req(length(S$files) > 1); selectInput("img", NULL, basename(S$files), selected = S$cur, selectize = FALSE) })
-  observeEvent(input$img, S$cur <- input$img); observeEvent(input$open, { req(input$open$k %in% basename(S$files)); S$cur <- input$open$k })
-  observe({ req(S$files, S$cur); f <- S$files[basename(S$files) == S$cur]; im <- safe(magick::image_orient(magick::image_read(f)[1])); if (is.null(im)) return(); i <- magick::image_info(im); v <- paste0("view_", tools::file_path_sans_ext(S$cur), ".jpg")
+  output$pick <- renderUI({ req(length(S$files) > 1); selectInput("img", NULL, fn(), selected = S$cur, selectize = FALSE) })
+  observeEvent(input$img, S$cur <- input$img); observeEvent(input$open, { req(input$open$k %in% fn()); S$cur <- input$open$k })
+  observe({ req(S$files, S$cur); f <- S$files[fn() == S$cur]; im <- safe(magick::image_orient(magick::image_read(f)[1])); if (is.null(im)) return(); i <- magick::image_info(im); v <- paste0("view_", tools::file_path_sans_ext(S$cur), ".jpg")
     magick::image_write(magick::image_resize(im, "2400x2400>"), file.path(dir, v), format = "jpeg", quality = 90); session$sendCustomMessage("image", list(url = paste0(pre, "/", utils::URLencode(v), "?", as.integer(Sys.time())), w = i$width, h = i$height, key = S$cur)) })
   observe({ req(S$cur); r <- S$res[[S$cur]]; if (is.null(r)) { session$sendCustomMessage("shapes", list(key = S$cur, items = list())); return() }
     d <- r$results; u <- function(px, mm) if (is.na(px)) "-" else if (is.na(mm)) paste(round(px), "px") else paste(num(mm), "mm")

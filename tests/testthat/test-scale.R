@@ -17,8 +17,8 @@ test_that("a phone is learned from photographs with a ruler", {
   p <- calibrate_phone(c(meta, meta), c(1.8, 1.8)); expect_s3_class(p, "larva_phone")
   expect_equal(photo_scale(meta, p)$px_per_mm, 1.8, tolerance = 1e-6); expect_output(print(p), "focus position")
   expect_error(calibrate_phone(meta, 1.8), "at least two"); expect_error(calibrate_phone(c(meta, meta), c(1, -1)), "positive")
-  q <- LepiVisionR:::lv_fit_phone("other lens", c(60, 80), c(14, 18)); expect_true(is.na(photo_scale(meta, q)$px_per_mm))
-  r <- LepiVisionR:::lv_fit_phone("iPhone 8 back camera 3.99mm f/1.8", c(100, 110), c(20, 22)); z <- photo_scale(meta, r); expect_equal(z$source, "typical distance"); expect_gte(z$cv, 0.14)
+  q <- lepiVisionR:::lv_fit_phone("other lens", c(60, 80), c(14, 18)); expect_true(is.na(photo_scale(meta, q)$px_per_mm))
+  r <- lepiVisionR:::lv_fit_phone("iPhone 8 back camera 3.99mm f/1.8", c(100, 110), c(20, 22)); z <- photo_scale(meta, r); expect_equal(z$source, "typical distance"); expect_gte(z$cv, 0.14)
 })
 
 test_that("analysis uses the photo scale and records where it came from", {

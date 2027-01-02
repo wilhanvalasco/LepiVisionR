@@ -1,17 +1,18 @@
-# LepiVisionR <img src="man/figures/logo.png" align="right" height="150" alt="LepiVisionR logo" />
+# lepiVisionR <img src="man/figures/logo.png" align="right" height="150" alt="lepiVisionR logo" />
 
-[![R-CMD-check](https://github.com/wilhanvalasco/LepiVisionR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/wilhanvalasco/LepiVisionR/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/wilhanvalasco/lepiVisionR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/wilhanvalasco/lepiVisionR/actions/workflows/R-CMD-check.yaml)
 
 Detection and size measurement of caterpillars from photographs. *[Português abaixo](#português)*
 
 ```r
+# after acceptance on CRAN: install.packages("lepiVisionR")
 install.packages(c("remotes", "shiny", "zip"))
-remotes::install_github("wilhanvalasco/LepiVisionR")
-LepiVisionR::run_app()
+remotes::install_github("wilhanvalasco/lepiVisionR")
+lepiVisionR::run_app()
 ```
 
 ```r
-library(LepiVisionR)
+library(lepiVisionR)
 res <- analyze_larvae("photo.jpg", calibration = 12)   # 12 pixels per mm
 plot(res)
 export_results(res, "results")
@@ -20,7 +21,7 @@ export_results(res, "results")
 res <- analyze_larvae("field_photos/", calibration = "photo")
 ```
 
-![Original and processed photograph in the application](man/figures/app-compare.png)
+![Original and processed photograph in the application](man/figures/app-compare.jpg)
 
 The application has four areas: **Analyse** (original and processed photograph under a sliding bar, three real examples, correction by hand), **Batch** (files or a whole folder, with failures listed and ticked photographs processed again), **Report** and **Export**.
 
@@ -42,7 +43,7 @@ The application has four areas: **Analyse** (original and processed photograph u
 
 ## Validation
 
-Results on photographs kept out of training. A mark is correct when it overlaps the reference box by at least 0.30.
+Results on photographs kept out of training. A mark is correct when its intersection over union with the reference box reaches 0.30. In the two public sets (last rows), whose boxes can be larger than the body, a mark with at least 70% of its area inside the box also counts.
 
 | Photographs | Caterpillars | Found | Marks correct |
 |---|---|---|---|
@@ -65,7 +66,7 @@ The network was trained with the public sets of [Tetila et al. (2024)](https://d
 
 ## Português
 
-Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e classifica por tamanho. Use `LepiVisionR::run_app()` e escolha PT. O aplicativo tem as abas Analisar, Lote, Relatório e Exportar, com fotografias reais de exemplo. Em fotos fora do treino, encontrou 84% das lagartas em soja em vaso (88% das marcações corretas), 90% em lavoura (89% corretas) e 83% em 219 fotos abertas sobre solo, piso, tecido, mão e planta (88% corretas). Em fotos sem lagarta, 47 de 130 tiveram marca falsa, a maioria em mariposas adultas, lesmas e minhocas. Para fotos sem vaso nem régua, `calibration = "photo"` estima a escala pelo foco da câmera (iPhone 8 já calibrado, outros celulares com `calibrate_phone()`), com diferença média de 6,3% em relação ao vaso. O arquivo precisa ser o original, sem recorte. Revise cada imagem no aplicativo. Guia completo em `vignette("guia-em-portugues")` e no [manual ilustrado](https://wilhanvalasco.github.io/LepiVisionR/manual.html).
+Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e classifica por tamanho. Use `lepiVisionR::run_app()` e escolha PT. O aplicativo tem as abas Analisar, Lote, Relatório e Exportar, com fotografias reais de exemplo. Em fotos fora do treino, encontrou 84% das lagartas em soja em vaso (88% das marcações corretas), 90% em lavoura (89% corretas) e 83% em 219 fotos abertas sobre solo, piso, tecido, mão e planta (88% corretas). Em fotos sem lagarta, 47 de 130 tiveram marca falsa, a maioria em mariposas adultas, lesmas e minhocas. Para fotos sem vaso nem régua, `calibration = "photo"` estima a escala pelo foco da câmera (iPhone 8 já calibrado, outros celulares com `calibrate_phone()`), com diferença média de 6,3% em relação ao vaso. O arquivo precisa ser o original, sem recorte. Revise cada imagem no aplicativo. Guia completo em `vignette("guia-em-portugues")` e no [manual ilustrado](https://wilhanvalasco.github.io/LepiVisionR/manual.html).
 
 ## Author
 

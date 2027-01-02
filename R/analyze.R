@@ -61,8 +61,8 @@ lv_model <- function(model = NULL) {
 #'   per caterpillar), `images`, `shapes` (contours and midlines), `scheme` and
 #'   `settings`.
 #' @examples
-#' f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
-#' res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
+#' f <- system.file("extdata", "leaf.jpg", package = "lepiVisionR")
+#' res <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
 #' res$results[, c("larva_id", "length_mm", "size_class")]
 #' @export
 analyze_larvae <- function(images, calibration = NULL, scheme = "grdc", threshold = NULL, boxes = NULL,
@@ -84,7 +84,7 @@ analyze_larvae <- function(images, calibration = NULL, scheme = "grdc", threshol
   out <- lv_finish(out, scheme, min_probability)
   structure(list(results = out, images = do.call(rbind, info), shapes = if (is.null(shapes)) list() else shapes, scheme = scheme,
                  settings = list(threshold = threshold, min_probability = min_probability, model = model$version,
-                                 package = as.character(utils::packageVersion("LepiVisionR")), date = format(Sys.time(), "%Y-%m-%d %H:%M:%S"))),
+                                 package = as.character(utils::packageVersion("lepiVisionR")), date = format(Sys.time(), "%Y-%m-%d %H:%M:%S"))),
             class = "larva_analysis")
 }
 
@@ -137,7 +137,8 @@ lv_confidence <- function(p, model) if (is.null(model$calibration)) p else stats
 #' @param ... Arguments of [analyze_larvae()], such as `threshold`, `calibration` or `boxes`.
 #' @return The updated `larva_analysis` object.
 #' @examples
-#' f <- list.files(system.file("extdata", "photos", package = "LepiVisionR"), "jpg$", full.names = TRUE)
+#' f <- list.files(system.file("extdata", "photos", package = "lepiVisionR"),
+#'                 "jpg$", full.names = TRUE)
 #' \donttest{
 #' res <- analyze_larvae(f[1:2], quiet = TRUE)
 #' res <- reprocess_larvae(res, basename(f[1]), threshold = 0.4, quiet = TRUE)

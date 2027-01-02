@@ -20,4 +20,4 @@ S[-(1:2)] <- round(S[-(1:2)], 1); print(S); write.csv(S, "../../../04_Tables/S7_
 ok <- !is.na(z$mm_foco) & !is.na(z$mm_vaso); cat("mesma classe em 15 mm:", sum((z$mm_vaso >= 15)[ok] == (z$mm_foco >= 15)[ok]), "de", sum(ok), "\n")
 
 # conferência opcional: relê o foco nas fotografias originais com o pacote
-a <- commandArgs(TRUE); if (length(a)) { f <- list.files(a[1], "[.]heic$", ignore.case = TRUE, full.names = TRUE); print(LepiVisionR::photo_scale(f)) }
+a <- commandArgs(TRUE); if (length(a)) { f <- list.files(a[1], "[.]heic$", ignore.case = TRUE, full.names = TRUE); print(lepiVisionR::photo_scale(f)) }

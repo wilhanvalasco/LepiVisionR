@@ -36,7 +36,7 @@ by 6.3\%. The interval reported (\code{cv} of 10\%) also covers the uncertainty 
 pot itself. A ruler beside the caterpillar is still more accurate.
 }
 \examples{
-f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
+f <- system.file("extdata", "photos", "1_easy.jpg", package = "lepiVisionR")
 photo_scale(f) # the examples were stripped of camera data
 }
 \seealso{

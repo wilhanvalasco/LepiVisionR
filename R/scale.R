@@ -55,7 +55,7 @@ lv_meta <- function(path) {
 #'   distance"` or `"none"`) and `reason`.
 #' @seealso [analyze_larvae()], which accepts `calibration = "photo"`.
 #' @examples
-#' f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
+#' f <- system.file("extdata", "photos", "1_easy.jpg", package = "lepiVisionR")
 #' photo_scale(f) # the examples were stripped of camera data
 #' @export
 photo_scale <- function(images, phone = NULL) {

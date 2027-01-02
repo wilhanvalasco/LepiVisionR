@@ -1,4 +1,4 @@
-P<-"/home/claude/pkg/LepiVisionR/R";for(f in list.files(P,"R$",full.names=TRUE)) source(f);lp<-new.env();load(file.path(P,"sysdata.rda"));C<-"/root/claude-science-work/claude-042486f3/.cache"
+P<-"/home/claude/pkg/lepiVisionR/R";for(f in list.files(P,"R$",full.names=TRUE)) source(f);lp<-new.env();load(file.path(P,"sysdata.rda"));C<-"/root/claude-science-work/claude-042486f3/.cache"
 rd<-function(b){j<-jsonlite::fromJSON(paste0(b,".json"),simplifyVector=FALSE);lv_expand_network(list(raw=readBin(paste0(b,".bin"),"raw",1e8),layers=lapply(j$layers,function(l)list(name=l$name,shape=as.integer(unlist(l$shape)),stride=l$stride,at=l$at)),blocks=j$blocks))}
 lv_outline<-function(x,b,model){n<-lv_segment_net(x,b,model);o<-lv_segment(x,b);if(is.null(n))return(o);if(is.null(o))return(n)
  e<-which(o$mask,arr.ind=TRUE);i<-round((e[,1]-.5)/o$scale+o$origin[1]-.5);j<-round((e[,2]-.5)/o$scale+o$origin[2]-.5);u<-(i-n$origin[1]+.5)*n$scale+.5;v<-(j-n$origin[2]+.5)*n$scale+.5

@@ -1,0 +1,99 @@
+            chave   n  TP  FP      R    Ri     Rs      P      Pi     Ps     F1
+       own_rf_iou  62  35  20 0.5645 0.406 0.7258 0.6364 0.53704 0.7500 0.5983
+      own_cnn_iou  62  29  24 0.4677 0.333 0.6129 0.5472 0.44262 0.6667 0.5043
+       own_st_iou  62  48   6 0.7742 0.627 0.9016 0.8889 0.81818 0.9600 0.8276
+       own_v3_iou  62  52   6 0.8387 0.698 0.9508 0.8966 0.83076 0.9630 0.8667
+    own_final_iou  62  52   7 0.8387 0.701 0.9500 0.8814 0.79710 0.9630 0.8595
+       web_rf_iou  42   1  30 0.0238 0.000 0.0769 0.0323 0.00000 0.1304 0.0274
+       web_st_iou  42  24   0 0.5714 0.415 0.7073 1.0000 1.00000 1.0000 0.7273
+       web_v3_iou  42  28   0 0.6667 0.512 0.8095 1.0000 1.00000 1.0000 0.8000
+    web_final_iou  42  34   1 0.8095 0.690 0.9231 0.9714 0.90625 1.0000 0.8831
+      ufgd_rf_iou 106  17 789 0.1604 0.090 0.2243 0.0211 0.00991 0.0334 0.0373
+    ufgd_rf_final 106  23 783 0.2170 0.134 0.2885 0.0285 0.01500 0.0435 0.0504
+      ufgd_st_iou 106  89  26 0.8396 0.755 0.9121 0.7739 0.66667 0.8655 0.8054
+    ufgd_st_final 106  93  22 0.8774 0.805 0.9418 0.8087 0.70909 0.8908 0.8416
+      ufgd_v3_iou 106  90  18 0.8491 0.732 0.9421 0.8333 0.72549 0.9196 0.8411
+    ufgd_v3_final 106  93  15 0.8774 0.775 0.9600 0.8611 0.77272 0.9314 0.8692
+   ufgd_final_iou 106  92  15 0.8679 0.796 0.9327 0.8598 0.79091 0.9180 0.8638
+ ufgd_final_final 106  95  12 0.8962 0.827 0.9545 0.8879 0.82499 0.9412 0.8920
+    inat_anterior 219 100  26 0.4566 0.387 0.5283 0.7937 0.70149 0.8772 0.5797
+       inat_final 219 182  26 0.8311 0.778 0.8824 0.8750 0.82439 0.9242 0.8525
+     Fi     Fs      AP     Ai     As
+ 0.4808 0.7059 0.66338 0.5236 0.8021
+ 0.3925 0.6055 0.55187 0.4433 0.6724
+ 0.7304 0.9076 0.87547 0.7445 0.9720
+ 0.7797 0.9355 0.89003 0.7576 0.9815
+ 0.7619 0.9381 0.88871 0.7412 0.9855
+ 0.0000 0.0952 0.00483 0.0000 0.0456
+ 0.5862 0.8286 0.75793 0.6291 0.8770
+ 0.6769 0.8947 0.81841 0.6995 0.9267
+ 0.7895 0.9512 0.85055 0.7347 0.9494
+ 0.0179 0.0577 0.04128 0.0139 0.0900
+ 0.0273 0.0747      NA     NA     NA
+ 0.7251 0.8692 0.86712 0.7842 0.9338
+ 0.7766 0.8906      NA     NA     NA
+ 0.7413 0.9182 0.89713 0.8072 0.9612
+ 0.7919 0.9296      NA     NA     NA
+ 0.8090 0.9117 0.89230 0.8256 0.9482
+ 0.8473 0.9307      NA     NA     NA
+ 0.5109 0.6471      NA     NA     NA
+ 0.8095 0.8930      NA     NA     NA
+dif F1 own_final_iou - own_rf_iou: 0.261 (0.151 a 0.390)
+dif F1 own_final_iou - own_v3_iou: -0.007 (-0.061 a 0.050)
+dif F1 own_v3_iou - own_rf_iou: 0.268 (0.141 a 0.404)
+dif F1 web_final_iou - web_rf_iou: 0.856 (0.750 a 0.938)
+dif F1 web_final_iou - web_v3_iou: 0.083 (-0.043 a 0.215)
+dif F1 web_v3_iou - web_rf_iou: 0.773 (0.644 a 0.873)
+dif F1 ufgd_final_iou - ufgd_rf_iou: 0.827 (0.776 a 0.872)
+dif F1 ufgd_final_iou - ufgd_v3_iou: 0.023 (-0.041 a 0.094)
+dif F1 ufgd_v3_iou - ufgd_rf_iou: 0.804 (0.710 a 0.878)
+dif R inat_final - inat_anterior: 0.374 (0.301 a 0.449)
+dif F1 inat_final - inat_anterior: 0.273 (0.203 a 0.345)
+sem lagarta com marca: 33 47 130 
+         fundo  n tp_anterior tp_final        li        ls
+1        fruto  8           2        6 0.3491442 0.9681460
+2      madeira  9           3        7 0.3999064 0.9718550
+3          mao 35          15       35 0.8999676 1.0000000
+4 papel_parede 12           7       12 0.7353515 1.0000000
+5         piso 37          17       32 0.7122522 0.9546280
+6       planta 70          33       50 0.5937822 0.8159544
+7   recipiente 14           9       14 0.7683642 1.0000000
+8         solo 14           3        7 0.2303605 0.7696395
+9       tecido 20          11       19 0.7512672 0.9987349
+McNemar vaso final x floresta: 20 x 3, P = 0.00049
+McNemar vaso ajustada x floresta: 21 x 4, P = 0.00091
+McNemar ambientes final x anterior: 84 x 2, P = 9.7e-23
+rf por tamanho:    (0,100]   (100,200] (200,2e+03] 
+     "7 15"     "11 15"     "17 32" 
+rf por cor:  FALSE    TRUE 
+"23 31" "12 31" 
+v3 por tamanho:    (0,100]   (100,200] (200,2e+03] 
+     "8 15"     "12 15"     "32 32" 
+v3 por cor:  FALSE    TRUE 
+"30 31" "22 31" 
+final por tamanho:    (0,100]   (100,200] (200,2e+03] 
+     "7 15"     "13 15"     "32 32" 
+final por cor:  FALSE    TRUE 
+"30 31" "22 31" 
+Modelo hierarquico, floresta (1) x rede final (2), pontos percentuais
+   efeito media    li   ls  rhat
+1  metodo  25.2  11.9 39.2 1.001
+2   tam_1  -5.6 -16.1  5.4 1.000
+3 contr_1  -1.6 -13.5 10.2 1.000
+4 verde_1 -22.5 -48.5  4.7 1.000
+5   tam_2  13.1   5.6 21.1 1.003
+6 contr_2   8.1  -0.3 17.7 1.000
+7 verde_2 -13.0 -28.2  2.1 1.004
+1 dp de log2 comprimento = fator 2.282826 
+calibracao na lavoura: n 206, previsto 0.468, observado 0.476, Brier 0.066
+final: n 54, vies -0.50% (-1.18 a 0.20), limites -5.5 a 4.8%, EAM 1.74%, max 8.5%, >10%: 0 de 54, Deming 0.9858 (0.973 a 0.993), intercepto 0.964, CCC 0.9994
+hyb: n 54, vies -0.10% (-0.84 a 0.73), limites -5.9 a 6.1%, EAM 1.84%, max 14.8%, >10%: 2 de 54, Deming 0.9831 (0.969 a 0.991), intercepto 2.107, CCC 0.9994
+otsu: n 49, vies -1.55% (-2.56 a -0.76), limites -7.8 a 5.2%, EAM 1.88%, max 16.0%, >10%: 5 de 54, Deming 0.9776 (0.937 a 0.994), intercepto 0.960, CCC 0.9975
+net: n 53, vies 0.16% (-0.69 a 1.09), limites -6.4 a 7.2%, EAM 2.44%, max 14.8%, >10%: 3 de 54, Deming 0.9742 (0.960 a 0.990), intercepto 4.022, CCC 0.9990
+Spearman 0.8342067 n 57 
+ (Intercept) posicao_foco 
+   2.0144212    0.2045056 
+dif media da escala 4.223767 % n 55 
+mm sem vaso: n 52, vies 1.2%, EAM 6.3% (4.4 a 8.5), max 41%, classe igual 51
+R version 4.6.2 (2026-10-29) MASS 7.3.66 
+

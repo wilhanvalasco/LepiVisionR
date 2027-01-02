@@ -8,8 +8,8 @@
 #' @param info Optional named list for the report header: `title`, `author`, `site`, `notes`.
 #' @return Paths of the files written, invisibly.
 #' @examples
-#' f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
-#' res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
+#' f <- system.file("extdata", "leaf.jpg", package = "lepiVisionR")
+#' res <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
 #' export_results(res, file.path(tempdir(), "larvae"), what = c("csv", "report"))
 #' @export
 export_results <- function(x, dir, what = c("csv", "images", "report"), lang = c("en", "pt"), info = list()) {
@@ -71,10 +71,10 @@ lv_report <- function(x, lang = "en", info = list()) {
   figs <- paste0(vapply(which(x$images$status != "failed"), function(i) sprintf("<figure><img alt='' src='%s'><figcaption>%s<b>%d</b></figcaption></figure>", lv_thumb(x, i), lv_esc(x$images$image[i]), x$images$n_larvae[i]), ""), collapse = "")
   meta <- c(if (!is.null(e("author"))) sprintf("<span>%s <b>%s</b></span>", w[["by"]], e("author")), if (!is.null(e("site"))) sprintf("<span>%s <b>%s</b></span>", w[["place"]], e("site")), sprintf("<span>%s</span>", if (lang == "pt") format(Sys.Date(), "%d/%m/%Y") else format(Sys.Date(), "%Y-%m-%d")))
   sec <- function(t, s) if (nzchar(s)) sprintf("<section><h2>%s</h2>%s</section>", w[[t]], s) else ""
-  paste0("<!doctype html><html lang='", if (lang == "pt") "pt-BR" else "en", "'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>", if (is.null(e("title"))) w[["title"]] else e("title"), "</title><style>", lv_report_css, "</style></head><body><header><p>LepiVisionR</p><h1>", if (is.null(e("title"))) w[["title"]] else e("title"), "</h1><div class='meta'>", paste(meta, collapse = ""), "</div></header><main><div class='kpis'>",
+  paste0("<!doctype html><html lang='", if (lang == "pt") "pt-BR" else "en", "'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>", if (is.null(e("title"))) w[["title"]] else e("title"), "</title><style>", lv_report_css, "</style></head><body><header><p>lepiVisionR</p><h1>", if (is.null(e("title"))) w[["title"]] else e("title"), "</h1><div class='meta'>", paste(meta, collapse = ""), "</div></header><main><div class='kpis'>",
     kpi("count", nrow(r)), kpi("photos", nrow(x$images)), if (length(z$v)) paste0(kpi("med", u(stats::median(z$v))), kpi("range", paste(lv_num(min(z$v), lang), if (lang == "pt") "a" else "to", u(max(z$v))))) else "", kpi("review", sum(r$quality != "ok")), "</div>",
     if (length(z$v) && !z$mm) sprintf("<p class='note'>%s</p>", w[["nomm"]]) else "", sec("dist", lv_svg_sizes(r, x$scheme, lang)), sec("comp", lv_html_classes(r, x$scheme, lang)), sec("byimg", lv_svg_images(x, lang)), sprintf("<section><div class='figs%s'>%s</div></section>", if (nrow(x$images) == 1) " one" else "", figs), sec("table", body),
-    if (!is.null(e("notes"))) sec("notes", sprintf("<p>%s</p>", e("notes"))) else "", sprintf("<section class='method'><h2>%s</h2><p>%s</p><p>%s</p><p>%s: %s.%s</p><p>LepiVisionR %s, %s %s.</p></section></main></body></html>", w[["method"]], w[["m1"]], w[["m2"]], w[["src"]], lv_esc(x$scheme$source), if (is.na(x$scheme$url)) "" else sprintf(" <a href='%s'>%s</a>", x$scheme$url, "link"), x$settings$package, if (lang == "pt") "modelo" else "model", x$settings$model))
+    if (!is.null(e("notes"))) sec("notes", sprintf("<p>%s</p>", e("notes"))) else "", sprintf("<section class='method'><h2>%s</h2><p>%s</p><p>%s</p><p>%s: %s.%s</p><p>lepiVisionR %s, %s %s.</p></section></main></body></html>", w[["method"]], w[["m1"]], w[["m2"]], w[["src"]], lv_esc(x$scheme$source), if (is.na(x$scheme$url)) "" else sprintf(" <a href='%s'>%s</a>", x$scheme$url, "link"), x$settings$package, if (lang == "pt") "modelo" else "model", x$settings$model))
 }
 lv_report_css <- paste0("*{box-sizing:border-box}body{margin:0;background:#fff;color:#24302B;font:15px/1.6 Inter,'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}",
   "header{background:#0B1512;color:#fff;padding:44px max(28px,calc(50vw - 440px)) 36px}header p{margin:0 0 14px;color:#8FB5A5;font-size:13px}h1{font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}.meta{display:flex;flex-wrap:wrap;gap:4px 26px;color:#A9BDB4;font-size:13px}.meta b{color:#fff;font-weight:500}",
@@ -89,7 +89,7 @@ lv_pdf <- function(x, file, lang = "en", info = list()) {
   grDevices::pdf(file, W, H, title = if (has("title")) info$title else w[["title"]], pointsize = 10, useDingbats = FALSE); on.exit(grDevices::dev.off()); page <- 0L
   op <- graphics::par(no.readonly = TRUE); font <- function(...) graphics::text(..., family = "Helvetica", adj = c(0, 1))
   fresh <- function() { page <<- page + 1L; graphics::par(fig = c(0, 1, 0, 1), mar = rep(0, 4), new = FALSE, xpd = NA); graphics::plot(NA, xlim = c(0, W), ylim = c(H, 0), axes = FALSE, xlab = "", ylab = "", xaxs = "i", yaxs = "i")
-    graphics::text(M, H - .45, paste0("LepiVisionR ", x$settings$package), adj = c(0, .5), cex = .75, col = lv_pal$muted); graphics::text(W - M, H - .45, page, adj = c(1, .5), cex = .75, col = lv_pal$muted) }
+    graphics::text(M, H - .45, paste0("lepiVisionR ", x$settings$package), adj = c(0, .5), cex = .75, col = lv_pal$muted); graphics::text(W - M, H - .45, page, adj = c(1, .5), cex = .75, col = lv_pal$muted) }
   back <- function() { graphics::par(fig = c(0, 1, 0, 1), mar = rep(0, 4), new = TRUE); graphics::plot(NA, xlim = c(0, W), ylim = c(H, 0), axes = FALSE, xlab = "", ylab = "", xaxs = "i", yaxs = "i") }
   box <- function(x0, y0, x1, y1) { graphics::par(fig = c(x0 / W, x1 / W, 1 - y1 / H, 1 - y0 / H), new = TRUE) }
   head <- function(y, k) { font(M, y, w[[k]], cex = 1.25, font = 2, col = lv_pal$green); y + .34 }

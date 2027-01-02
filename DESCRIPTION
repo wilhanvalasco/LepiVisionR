@@ -1,7 +1,7 @@
-Package: LepiVisionR
+Package: lepiVisionR
 Type: Package
 Title: Detection and Size Measurement of Caterpillars from Photographs
-Version: 0.5.0
+Version: 0.6.0
 Date: 2027-01-02
 Authors@R:
     person(given = c("Wilhan", "Valasco"), family = "dos Santos",
@@ -11,7 +11,10 @@ Description: Locates caterpillars on photographs of plants, outlines each one,
     measures the body along its curved midline and assigns a size class with
     limits taken from published scouting guides or set by the user. Detection
     and segmentation use a compact convolutional network, trained by transfer
-    learning and evaluated in base R, so no external runtime is needed. Lengths
+    learning and evaluated in base R, so no external runtime is needed. The
+    network joins the encoder of Sandler et al. (2018)
+    <doi:10.1109/CVPR.2018.00474> with the decoder of Lin et al. (2017)
+    <doi:10.1109/CVPR.2017.106>. Lengths
     are given in pixels and, when the image is calibrated, in millimetres with
     an uncertainty interval. Folders are processed in batch, with tolerance to
     unreadable files, selective reprocessing and reports. A bilingual 'shiny'
@@ -40,7 +43,7 @@ VignetteBuilder: knitr
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 URL: https://wilhanvalasco.github.io/LepiVisionR/,
-    https://github.com/wilhanvalasco/LepiVisionR
-BugReports: https://github.com/wilhanvalasco/LepiVisionR/issues
+    https://github.com/wilhanvalasco/lepiVisionR
+BugReports: https://github.com/wilhanvalasco/lepiVisionR/issues
 NeedsCompilation: no
 Config/roxygen2/version: 8.1.0

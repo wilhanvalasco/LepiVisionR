@@ -31,7 +31,7 @@ Paths of the files written, invisibly.
 Export measurements, images and a report
 }
 \examples{
-f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
-res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
+f <- system.file("extdata", "leaf.jpg", package = "lepiVisionR")
+res <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
 export_results(res, file.path(tempdir(), "larvae"), what = c("csv", "report"))
 }

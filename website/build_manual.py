@@ -1,6 +1,6 @@
 # Gera manual.html (português e inglês) a partir deste texto. Rode depois de qualquer mudança.
 import re,html,json,os
-V={'version':'0.5.0'}
+V={'version':'0.6.0'}
 def b(pt,en):return f'<i lang="pt">{pt}</i><i lang="en">{en}</i>'
 def p(pt,en):return f'<p>{b(pt,en)}</p>'
 def h3(pt,en):return f'<h3>{b(pt,en)}</h3>'
@@ -39,17 +39,17 @@ V['method']=(h3('Como funciona','How it works')
  +h3('Dados de treino','Training data')
  +p('Fotos do autor, 41 imagens de várias culturas e dois conjuntos públicos: <a href="https://doi.org/10.1016/j.atech.2024.100405">Tetila et al. (2024)</a> e <a href="https://doi.org/10.3390/s23063147">Obasekore et al. (2023)</a>. As fotos de terceiros não são distribuídas com o pacote.','Photos by the author, 41 images from several crops and two public sets: <a href="https://doi.org/10.1016/j.atech.2024.100405">Tetila et al. (2024)</a> and <a href="https://doi.org/10.3390/s23063147">Obasekore et al. (2023)</a>. Third-party photos are not distributed with the package.')
  +p('O programa não identifica espécie, não estima ínstar, não mede resistência e não recomenda controle.','The program does not identify species, estimate instar, measure resistance or recommend control.'))
-V['news']=(h3('0.5.0','0.5.0')+ul(('Rede treinada de novo com 256 fotos abertas em solo, piso, tecido, recipiente, mão, madeira e planta.','Network trained again with 256 open photos on soil, pavement, cloth, containers, hands, wood and plants.'),('Em 219 fotos abertas fora do treino, encontrou 182 lagartas. A versão 0.4.0 encontrava 100.','In 219 open photos out of training, it found 182 caterpillars. Version 0.4.0 found 100.'),('A probabilidade foi recalibrada e não se compara com a de versões anteriores.','The probability was calibrated again and is not comparable with that of earlier versions.'))+h3('0.4.0','0.4.0')+ul(('Escala em milímetros para fotos sem vaso nem régua, pelo foco da câmera.','Scale in millimetres for photos without a pot or ruler, from the focus of the camera.'),('Calibração de outros celulares com duas ou mais fotos de uma régua.','Calibration of other phones with two or more photos of a ruler.'),('Origem e incerteza da escala gravadas no resultado.','Origin and uncertainty of the scale recorded in the result.'))+h3('0.3.0','0.3.0')+ul(('Detector novo, uma rede neural que roda no próprio R.','New detector, a neural network that runs in R itself.'),('Contorno que combina rede e cor.','Outline that combines network and colour.'),('Lote com pasta inteira, falhas listadas e reprocessamento seletivo.','Batch with whole folders, listed failures and selective reprocessing.'),('Relatório em PDF.','PDF report.'),('Exemplos com fotos reais.','Examples with real photos.')))
+V['news']=(h3('0.6.0','0.6.0')+ul(('O pacote passa a se chamar lepiVisionR, com a primeira letra minúscula.','The package is now called lepiVisionR, with a lowercase first letter.'),('Corrigido o aviso que aparecia no aplicativo antes de escolher uma foto, no R 4.4 e anteriores.','Fixed the warning shown by the application before a photograph was chosen, in R 4.4 and earlier.'),('Pacote menor, preparado para o CRAN.','Smaller package, prepared for CRAN.'))+h3('0.5.0','0.5.0')+ul(('Rede treinada de novo com 256 fotos abertas em solo, piso, tecido, recipiente, mão, madeira e planta.','Network trained again with 256 open photos on soil, pavement, cloth, containers, hands, wood and plants.'),('Em 219 fotos abertas fora do treino, encontrou 182 lagartas. A versão 0.4.0 encontrava 100.','In 219 open photos out of training, it found 182 caterpillars. Version 0.4.0 found 100.'),('A probabilidade foi recalibrada e não se compara com a de versões anteriores.','The probability was calibrated again and is not comparable with that of earlier versions.'))+h3('0.4.0','0.4.0')+ul(('Escala em milímetros para fotos sem vaso nem régua, pelo foco da câmera.','Scale in millimetres for photos without a pot or ruler, from the focus of the camera.'),('Calibração de outros celulares com duas ou mais fotos de uma régua.','Calibration of other phones with two or more photos of a ruler.'),('Origem e incerteza da escala gravadas no resultado.','Origin and uncertainty of the scale recorded in the result.'))+h3('0.3.0','0.3.0')+ul(('Detector novo, uma rede neural que roda no próprio R.','New detector, a neural network that runs in R itself.'),('Contorno que combina rede e cor.','Outline that combines network and colour.'),('Lote com pasta inteira, falhas listadas e reprocessamento seletivo.','Batch with whole folders, listed failures and selective reprocessing.'),('Relatório em PDF.','PDF report.'),('Exemplos com fotos reais.','Examples with real photos.')))
 S=[]
 S.append(('instalacao','Instalação','Installation',
- p('O LepiVisionR funciona em Windows, macOS e Linux, com R 4.1 ou mais recente. Não precisa de Python nem de placa de vídeo.','LepiVisionR runs on Windows, macOS and Linux with R 4.1 or later. It needs neither Python nor a graphics card.')
- +code('install.packages("remotes")\nremotes::install_github("wilhanvalasco/LepiVisionR", dependencies = TRUE)')
+ p('O lepiVisionR funciona em Windows, macOS e Linux, com R 4.1 ou mais recente. Não precisa de Python nem de placa de vídeo.','lepiVisionR runs on Windows, macOS and Linux with R 4.1 or later. It needs neither Python nor a graphics card.')
+ +code('install.packages("remotes")\nremotes::install_github("wilhanvalasco/lepiVisionR", dependencies = TRUE)')
  +p('<code>dependencies = TRUE</code> traz também os pacotes do aplicativo e da planilha Excel. Para conferir a instalação:','<code>dependencies = TRUE</code> also brings the packages used by the application and the Excel workbook. To check the installation:')
- +code('library(LepiVisionR)\nrun_app()')))
+ +code('library(lepiVisionR)\nrun_app()')))
 S.append(('primeiros-passos','Primeiros passos','Getting started',
  p('O pacote traz fotografias reais do estudo, com três níveis de dificuldade. O comprimento sai em pixels até que você informe a escala.','The package ships real photographs from the study, at three levels of difficulty. Length is given in pixels until you provide the scale.')
- +code('''library(LepiVisionR)
-photos <- list.files(system.file("extdata", "photos", package = "LepiVisionR"), full.names = TRUE)
+ +code('''library(lepiVisionR)
+photos <- list.files(system.file("extdata", "photos", package = "lepiVisionR"), full.names = TRUE)
 res <- analyze_larvae(photos[1])
 res$results[, c("larva_id", "length_px", "quality", "score")]
 plot(res)''')
@@ -76,7 +76,7 @@ S.append(('guia','Guia de uso','User guide',
  +h3('Exportar','Export')
  +code('export_results(res, "results", what = c("xlsx", "csv", "images", "crops", "masks", "report", "pdf"), lang = "en")')))
 S.append(('aplicativo','Aplicativo Shiny','Shiny app',
- code('LepiVisionR::run_app()')
+ code('lepiVisionR::run_app()')
  +fig('man-app','Aba Analisar: a barra compara a fotografia com o resultado, e o cartão mostra as medidas da lagarta sob o cursor.','Analyse tab: the bar compares the photograph with the result, and the card shows the measurements of the caterpillar under the cursor.',True)
  +ul(('<b>Comparar.</b> Arraste a barra vertical. Use a roda do mouse para ampliar.','<b>Compare.</b> Drag the vertical bar. Use the mouse wheel to zoom.'),
      ('<b>Consultar.</b> Passe o mouse sobre uma lagarta para ver comprimento, largura, classe, probabilidade e qualidade do contorno. Clique para selecionar.','<b>Inspect.</b> Move the mouse over a caterpillar to see length, width, class, probability and outline quality. Click to select.'),
@@ -110,14 +110,14 @@ S.append(('funcoes','Referência das funções','Function reference',
   ['<a href="reference/run_app.html"><code>run_app()</code></a>',('Abre o aplicativo','Opens the application')]])
  +p('A documentação de cada função traz argumentos, valores e exemplos.','The page of each function gives arguments, values and examples.')))
 S.append(('citacao','Citação','Citation',
- f'<p class="cite">Valasco dos Santos, W. (2026). <em>LepiVisionR: Detection and size measurement of caterpillars from photographs</em> (R package version {V["version"]}). https://github.com/wilhanvalasco/LepiVisionR</p>'+code('citation("LepiVisionR")')))
+ f'<p class="cite">Valasco dos Santos, W. (2026). <em>lepiVisionR: Detection and size measurement of caterpillars from photographs</em> (R package version {V["version"]}). https://github.com/wilhanvalasco/lepiVisionR</p>'+code('citation("lepiVisionR")')))
 S.append(('novidades','Novidades','Changelog',V['news']+'<p><a href="news/index.html">'+b('Histórico completo','Full history')+'</a></p>'))
 nav=''.join(f'<a href="#{i}">{b(a,c)}</a>' for i,a,c,_ in S);sec=''.join(f'<section id="{i}"><h2>{b(a,c)}</h2>{t}</section>' for i,a,c,t in S)
 idx=open(os.path.join(os.path.dirname(__file__),'index.html')).read();mark=re.search(r'<a class="mark".*?</a>',idx,re.S).group(0).replace('href="#inicio"','href="index.html"');boot=re.search(r'<script>try\{.*?</script>',idx,re.S).group(0)
 open(os.path.join(os.path.dirname(__file__),'manual.html'),'w').write(f'''<!doctype html>
-<html lang="pt-BR" data-l="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LepiVisionR: manual</title>
-<meta name="description" content="Manual do LepiVisionR em português e inglês: instalação, uso, aplicativo, lote e metodologia."><link rel="icon" type="image/svg+xml" href="assets/mark.svg">{boot}<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/manual.css"></head>
-<body class="man"><header class="on">{mark}<nav aria-label="Principal"><a href="index.html">{b("Início","Home")}</a><a href="index.html#testar">{b("Testar","Try it")}</a><a href="https://github.com/wilhanvalasco/LepiVisionR">GitHub</a></nav>
+<html lang="pt-BR" data-l="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>lepiVisionR: manual</title>
+<meta name="description" content="Manual do lepiVisionR em português e inglês: instalação, uso, aplicativo, lote e metodologia."><link rel="icon" type="image/svg+xml" href="assets/mark.svg">{boot}<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/manual.css"></head>
+<body class="man"><header class="on">{mark}<nav aria-label="Principal"><a href="index.html">{b("Início","Home")}</a><a href="index.html#testar">{b("Testar","Try it")}</a><a href="https://github.com/wilhanvalasco/lepiVisionR">GitHub</a></nav>
 <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set="pt" aria-label="Português">PT</button><button type="button" data-set="en" aria-label="English">EN</button></div></header>
 <div class="book"><aside><details open><summary>{b("Conteúdo","Contents")}</summary><div class="toc">{nav}</div></details></aside><main>{sec}</main></div>
 <script src="assets/manual.js" defer></script></body></html>''')

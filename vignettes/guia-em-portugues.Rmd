@@ -13,11 +13,11 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 5.2, fig.heig
 
 ## Medir uma fotografia
 
-O pacote traz seis fotografias reais do estudo, de fácil a muito difícil. Todas as linhas abaixo podem ser executadas.
+O pacote traz cinco fotografias reais do estudo, de fácil a difícil. Todas as linhas abaixo podem ser executadas.
 
 ```{r}
-library(LepiVisionR)
-fotos <- system.file("extdata", "photos", package = "LepiVisionR")
+library(lepiVisionR)
+fotos <- system.file("extdata", "photos", package = "lepiVisionR")
 escala <- read.csv(file.path(fotos, "scale.csv"))
 res <- analyze_larvae(file.path(fotos, "1_easy.jpg"), calibration = escala$px_per_mm[1], quiet = TRUE)
 res
@@ -69,8 +69,8 @@ Em 52 lagartas do estudo, com cada série fora do ajuste, o comprimento em milí
 Informe uma pasta ou uma lista de arquivos. Uma fotografia que não abre não interrompe as outras.
 
 ```{r, fig.width = 8, fig.height = 4.2}
-f <- file.path(fotos, c("2_intermediate.jpg", "5_brown.jpg", "ausente.jpg"))
-lote <- analyze_larvae(f, calibration = 10, quiet = TRUE)
+f <- c(system.file("extdata", "leaf.jpg", package = "lepiVisionR"), "ausente.jpg")
+lote <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
 lote$images[, c("image", "n_larvae", "status")]
 ```
 
@@ -89,6 +89,6 @@ export_results(lote, "resultados", what = c("xlsx", "images", "report", "pdf"), 
 
 A rede foi testada só em fotos que nunca viu no treino: 84% das lagartas encontradas e 88% das marcações corretas em soja em vaso (62 lagartas, uma câmera, uma manhã), 81% e 97% em 41 imagens de várias culturas, 90% e 89% em 300 fotos de lavoura de soja de um conjunto público, 83% e 88% em 219 fotos abertas de 164 pessoas, sobre solo, piso, tecido, recipiente, mão, madeira e planta. As lagartas muito pequenas e as que estão sobre solo nu são as que mais passam sem marca. Em fotos sem lagarta, 47 de 130 tiveram marca falsa, a maioria em mariposas adultas, lesmas, minhocas e piolhos-de-cobra.
 
-Com a região certa, o comprimento diferiu da referência em 1,8% na média (54 contornos aceitos pelo pacote). A referência foi traçada na imagem com assistência de inteligência artificial, sem paquímetro. Em milímetros, a escala é a maior fonte de erro.
+Com a região certa, o comprimento diferiu da referência em 1,7% na média (54 contornos aceitos pelo pacote). A referência foi traçada na imagem com assistência de inteligência artificial, sem paquímetro. Em milímetros, a escala é a maior fonte de erro.
 
 Uma área sem marca não prova que não há lagartas. O pacote não identifica espécie, não estima ínstar e não recomenda controle.
