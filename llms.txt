@@ -1,6 +1,6 @@
 # lepiVisionR
 
-[![R-CMD-check](https://github.com/wilhanvalasco/lepiVisionR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/wilhanvalasco/lepiVisionR/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/wilhanvalasco/LepiVisionR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/wilhanvalasco/LepiVisionR/actions/workflows/R-CMD-check.yaml)
 
 Detection and size measurement of caterpillars from photographs.
 *[Português abaixo](#portugu%C3%AAs)*
@@ -9,7 +9,7 @@ Detection and size measurement of caterpillars from photographs.
 
 # after acceptance on CRAN: install.packages("lepiVisionR")
 install.packages(c("remotes", "shiny", "zip"))
-remotes::install_github("wilhanvalasco/lepiVisionR")
+remotes::install_github("wilhanvalasco/LepiVisionR")
 lepiVisionR::run_app()
 ```
 
@@ -130,7 +130,6 @@ ilustrado](https://wilhanvalasco.github.io/LepiVisionR/manual.html).
 M.Sc. in Plant Protection, PhD candidate in Biotechnology and
 Biodiversity.
 
-[LinkedIn](https://www.linkedin.com/in/wilhan-valasco/) ·
 [GitHub](https://github.com/wilhanvalasco) ·
 [ORCID](https://orcid.org/0000-0002-6533-2407) ·
 [Email](mailto:wilhanvalasco@hotmail.com)

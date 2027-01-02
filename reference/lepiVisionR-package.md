@@ -18,16 +18,16 @@ Useful links:
 
 - <https://wilhanvalasco.github.io/LepiVisionR/>
 
-- <https://github.com/wilhanvalasco/lepiVisionR>
+- <https://github.com/wilhanvalasco/LepiVisionR>
 
-- Report bugs at <https://github.com/wilhanvalasco/lepiVisionR/issues>
+- Report bugs at <https://github.com/wilhanvalasco/LepiVisionR/issues>
 
 ## Author
 
 **Maintainer**: Wilhan Valasco dos Santos <wilhanvalasco@hotmail.com>
 ([ORCID](https://orcid.org/0000-0002-6533-2407)) \[copyright holder\]
 
-Authors:
+Other contributors:
 
-- Wilhan Valasco dos Santos <wilhanvalasco@hotmail.com>
-  ([ORCID](https://orcid.org/0000-0002-6533-2407)) \[copyright holder\]
+- Ross Wightman (initial encoder weights, from the Python library
+  'timm') \[contributor, copyright holder\]
