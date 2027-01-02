@@ -27,8 +27,9 @@ export_results(
 - what:
 
   What to write: `"csv"` and `"xlsx"` tables, annotated `"images"`,
-  binary `"masks"`, one `"crops"` image per caterpillar, and the HTML
-  `"report"`. `"xlsx"` needs the zip package.
+  binary `"masks"`, one `"crops"` image per caterpillar, the HTML
+  `"report"` and the same report as `"pdf"`. `"xlsx"` needs the zip
+  package.
 
 - lang:
 
@@ -46,7 +47,7 @@ Paths of the files written, invisibly.
 ## Examples
 
 ``` r
-f <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
+f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
 res <- analyze_larvae(f, calibration = 10, quiet = TRUE)
 export_results(res, file.path(tempdir(), "larvae"), what = c("csv", "report"))
 ```

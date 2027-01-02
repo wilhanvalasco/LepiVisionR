@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">LepiVisionR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +66,7 @@
 
 <dt id="arg-what">what<a class="anchor" aria-label="anchor" href="#arg-what"></a></dt>
 <dd><p>What to write: <code>"csv"</code> and <code>"xlsx"</code> tables, annotated <code>"images"</code>, binary <code>"masks"</code>, one <code>"crops"</code> image per
-caterpillar, and the HTML <code>"report"</code>. <code>"xlsx"</code> needs the <span class="pkg">zip</span> package.</p></dd>
+caterpillar, the HTML <code>"report"</code> and the same report as <code>"pdf"</code>. <code>"xlsx"</code> needs the <span class="pkg">zip</span> package.</p></dd>
 
 
 <dt id="arg-lang">lang<a class="anchor" aria-label="anchor" href="#arg-lang"></a></dt>
@@ -84,7 +84,7 @@ caterpillar, and the HTML <code>"report"</code>. <code>"xlsx"</code> needs the <
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"example_larvae.jpg"</span>, package <span class="op">=</span> <span class="st">"LepiVisionR"</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"photos"</span>, <span class="st">"1_easy.jpg"</span>, package <span class="op">=</span> <span class="st">"LepiVisionR"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="analyze_larvae.html">analyze_larvae</a></span><span class="op">(</span><span class="va">f</span>, calibration <span class="op">=</span> <span class="fl">10</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">export_results</span><span class="op">(</span><span class="va">res</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"larvae"</span><span class="op">)</span>, what <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"csv"</span>, <span class="st">"report"</span><span class="op">)</span><span class="op">)</span></span></span>
 </code></pre></div>

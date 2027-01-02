@@ -2,20 +2,19 @@
 
 ## Medir uma fotografia
 
-O pacote traz uma imagem sintética com corpos de tamanho conhecido.
-Todas as linhas abaixo podem ser executadas.
+O pacote traz seis fotografias reais do estudo, de fácil a muito
+difícil. Todas as linhas abaixo podem ser executadas.
 
 ``` r
 
 library(LepiVisionR)
-foto <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
-res <- analyze_larvae(foto, calibration = 10, quiet = TRUE)
+fotos <- system.file("extdata", "photos", package = "LepiVisionR")
+escala <- read.csv(file.path(fotos, "scale.csv"))
+res <- analyze_larvae(file.path(fotos, "1_easy.jpg"), calibration = escala$px_per_mm[1], quiet = TRUE)
 res
-#> 3 caterpillar(s) in 1 image(s)
-#>            larva_id score length_px length_mm size_class quality
-#>  example_larvae_L01 0.705     299.1     29.91      large      ok
-#>  example_larvae_L02 0.582      62.2      6.22      small      ok
-#>  example_larvae_L03 0.418     129.7     12.97     medium      ok
+#> 1 caterpillar(s) in 1 image(s)
+#>    larva_id score length_px length_mm size_class quality
+#>  1_easy_L01 0.973     298.1     33.12      large      ok
 #> Size classes: GRDC GrowNotes, Helicoverpa size categories (small up to 7 mm; medium 8-23 mm; large 24 mm or more) 
 #> Areas without a detection are not proof of absence.
 plot(res)
@@ -24,7 +23,7 @@ plot(res)
 ![](guia-em-portugues_files/figure-html/unnamed-chunk-1-1.png)
 
 O comprimento segue a linha central do corpo, e não a reta entre as
-pontas.
+pontas. `score` é a probabilidade estimada de a marca ser uma lagarta.
 
 ## Definir a escala
 
@@ -47,6 +46,36 @@ calibrate_image(c(0, 0, 2000, 0), length_mm = 200, length_sd_mm = 7,
 #> Calibration: 13.80 px/mm (CV 9.7%)
 ```
 
+### Fotografias sem nenhuma referência
+
+Quando a foto não tem vaso, régua nem objeto conhecido, a própria câmera
+serve de referência. O celular grava no arquivo a posição em que a lente
+parou ao focar, e ela depende da distância até a folha:
+
+``` r
+
+res <- analyze_larvae("fotos_campo/", calibration = "photo")
+photo_scale("fotos_campo/IMG_0001.HEIC")   # escala de uma foto, ou o motivo de não haver
+```
+
+A câmera traseira do iPhone 8 já vem calibrada. Para outro celular,
+fotografe uma régua em duas ou mais distâncias, uma única vez:
+
+``` r
+
+celular <- calibrate_phone(c("regua_perto.jpg", "regua_longe.jpg"), c(24.1, 14.8))
+saveRDS(celular, "meu_celular.rds")
+res <- analyze_larvae("fotos_campo/", calibration = celular)
+```
+
+Em 52 lagartas do estudo, com cada série fora do ajuste, o comprimento
+em milímetros diferiu em 6,3% na média do obtido com o vaso (maior
+diferença, 41%). Há três condições. O arquivo precisa ser o original,
+pois aplicativos de mensagem apagam os dados da câmera. Ele não pode
+estar recortado. E o foco precisa estar na lagarta, por isso toque nela
+na tela antes de fotografar. Uma régua ao lado da lagarta continua mais
+exata.
+
 ## Classes de tamanho
 
 `size_scheme("embrapa")` separa em 15 mm. `size_scheme("grdc")` separa
@@ -56,31 +85,55 @@ como `undetermined` (indeterminado).
 
 ## Muitas fotografias
 
+Informe uma pasta ou uma lista de arquivos. Uma fotografia que não abre
+não interrompe as outras.
+
 ``` r
 
-f <- system.file("extdata", "batch", c("plant_02.jpg", "plant_04.jpg"), package = "LepiVisionR")
+f <- file.path(fotos, c("2_intermediate.jpg", "5_brown.jpg", "ausente.jpg"))
 lote <- analyze_larvae(f, calibration = 10, quiet = TRUE)
-plot(lote, "sizes", lang = "pt")
+lote$images[, c("image", "n_larvae", "status")]
+#>                image n_larvae status
+#> 1 2_intermediate.jpg        1     ok
+#> 2        5_brown.jpg        1     ok
+#> 3        ausente.jpg       NA failed
 ```
 
-![](guia-em-portugues_files/figure-html/unnamed-chunk-4-1.png)
+[`reprocess_larvae()`](https://wilhanvalasco.github.io/LepiVisionR/reference/reprocess_larvae.md)
+tenta de novo as que falharam, ou as que você indicar:
 
-`export_results(lote, "resultados", lang = "pt")` grava planilha Excel,
-CSV, fotografias anotadas e relatório.
+``` r
+
+lote <- reprocess_larvae(lote)
+export_results(lote, "resultados", what = c("xlsx", "images", "report", "pdf"), lang = "pt")
+```
 
 ## Aplicativo
 
 [`run_app()`](https://wilhanvalasco.github.io/LepiVisionR/reference/run_app.md)
-abre a interface. Escolha PT no topo. Em **Analisar**, arraste a barra
-vertical para comparar a fotografia original com a processada. Em
-**Lote**, processe várias fotos de uma vez ou carregue o lote de
-exemplo. **Relatório** e **Exportar** reúnem os resultados. Passe o
-mouse sobre a lagarta para ver as medidas, arraste uma caixa para
-incluir uma lagarta que faltou e exclua as falsas.
+abre a interface em português ou inglês. Em **Analisar**, arraste a
+barra vertical para comparar a fotografia original com a processada,
+passe o mouse sobre a lagarta para ver as medidas, arraste uma caixa
+para incluir a que faltou e exclua as falsas. **Lote** recebe arquivos
+ou uma pasta inteira, e as fotografias marcadas podem ser processadas de
+novo. **Relatório** e **Exportar** reúnem os resultados.
 
 ## Limitações
 
-- A detecção automática foi desenvolvida com 60 fotografias de soja em
-  vaso, uma câmera e uma manhã. Revise todas as imagens.
-- Região sem detecção não garante ausência de lagarta.
-- Tamanho não é ínstar, nem espécie, nem recomendação de controle.
+A rede foi testada só em fotos que nunca viu no treino: 84% das lagartas
+encontradas e 88% das marcações corretas em soja em vaso (62 lagartas,
+uma câmera, uma manhã), 81% e 97% em 41 imagens de várias culturas, 90%
+e 89% em 300 fotos de lavoura de soja de um conjunto público, 83% e 88%
+em 219 fotos abertas de 164 pessoas, sobre solo, piso, tecido,
+recipiente, mão, madeira e planta. As lagartas muito pequenas e as que
+estão sobre solo nu são as que mais passam sem marca. Em fotos sem
+lagarta, 47 de 130 tiveram marca falsa, a maioria em mariposas adultas,
+lesmas, minhocas e piolhos-de-cobra.
+
+Com a região certa, o comprimento diferiu da referência em 1,8% na média
+(54 contornos aceitos pelo pacote). A referência foi traçada na imagem
+com assistência de inteligência artificial, sem paquímetro. Em
+milímetros, a escala é a maior fonte de erro.
+
+Uma área sem marca não prova que não há lagartas. O pacote não
+identifica espécie, não estima ínstar e não recomenda controle.

@@ -1,21 +1,20 @@
 # Getting started
 
-## Measure a photograph
+## Measure one photograph
 
-The package ships a synthetic image with bodies of known size, so every
-line below can be run as it is.
+The package ships six real photographs from the study, from easy to very
+difficult. Every line below can be run.
 
 ``` r
 
 library(LepiVisionR)
-photo <- system.file("extdata", "example_larvae.jpg", package = "LepiVisionR")
-res <- analyze_larvae(photo, calibration = 10, quiet = TRUE)
+photos <- system.file("extdata", "photos", package = "LepiVisionR")
+scale <- read.csv(file.path(photos, "scale.csv"))
+res <- analyze_larvae(file.path(photos, "1_easy.jpg"), calibration = scale$px_per_mm[1], quiet = TRUE)
 res
-#> 3 caterpillar(s) in 1 image(s)
-#>            larva_id score length_px length_mm size_class quality
-#>  example_larvae_L01 0.705     299.1     29.91      large      ok
-#>  example_larvae_L02 0.582      62.2      6.22      small      ok
-#>  example_larvae_L03 0.418     129.7     12.97     medium      ok
+#> 1 caterpillar(s) in 1 image(s)
+#>    larva_id score length_px length_mm size_class quality
+#>  1_easy_L01 0.973     298.1     33.12      large      ok
 #> Size classes: GRDC GrowNotes, Helicoverpa size categories (small up to 7 mm; medium 8-23 mm; large 24 mm or more) 
 #> Areas without a detection are not proof of absence.
 plot(res)
@@ -23,13 +22,14 @@ plot(res)
 
 ![](getting-started_files/figure-html/unnamed-chunk-1-1.png)
 
-Length follows the curved midline of the body, not the straight distance
-between its ends.
+Length follows the midline of the body, not the straight line between
+its ends. `score` is the estimated probability that the mark is a
+caterpillar.
 
 ## Set the scale
 
-Without a scale, lengths stay in pixels. Mark two points on an object of
-known size placed **beside the caterpillar**, at the same height:
+Without a scale the result is in pixels. Mark two points on an object of
+known size **beside the caterpillar**, at the same height:
 
 ``` r
 
@@ -38,7 +38,7 @@ calibrate_image(c(100, 100, 600, 100), length_mm = 50)
 ```
 
 An object below the leaf, such as the pot rim, makes the caterpillar
-look too big. Give the height difference to correct it:
+look larger than it is. Give the height difference to correct it:
 
 ``` r
 
@@ -47,58 +47,95 @@ calibrate_image(c(0, 0, 2000, 0), length_mm = 200, length_sd_mm = 7,
 #> Calibration: 13.80 px/mm (CV 9.7%)
 ```
 
-## Choose the size classes
+### Photographs without any reference
+
+When the photograph has no pot, ruler or known object, use the camera
+itself. The phone writes in the file where the lens stopped to focus,
+which depends on the distance to the leaf:
 
 ``` r
 
-size_scheme("embrapa")$source
-#> [1] "Embrapa Soja, MIP-Soja (small: up to 1.5 cm; large: above 1.5 cm)"
-size_scheme("grdc")$source
-#> [1] "GRDC GrowNotes, Helicoverpa size categories (small up to 7 mm; medium 8-23 mm; large 24 mm or more)"
-size_scheme(c(10, 20))$source
-#> [1] "User-defined limits, not from the literature"
+res <- analyze_larvae("field_photos/", calibration = "photo")
+photo_scale("field_photos/IMG_0001.HEIC")   # scale of one photograph, or the reason for having none
 ```
 
-A length too close to a limit is reported as `undetermined`.
-
-## Correct the result
-
-Pass your own boxes to measure regions that were missed, or leave out
-false ones. In the application
-([`run_app()`](https://wilhanvalasco.github.io/LepiVisionR/reference/run_app.md))
-you do this with the mouse.
+The rear camera of the iPhone 8 is built in. For another phone,
+photograph a ruler at two or more distances, once:
 
 ``` r
 
-b <- data.frame(image = basename(photo), res$results[1, c("x0", "y0", "x1", "y1")])
-analyze_larvae(photo, calibration = 10, boxes = b, quiet = TRUE)$results$length_mm
-#> [1] 29.91
+phone <- calibrate_phone(c("ruler_near.jpg", "ruler_far.jpg"), c(24.1, 14.8))
+saveRDS(phone, "my_phone.rds")
+res <- analyze_larvae("field_photos/", calibration = phone)
 ```
+
+In 52 caterpillars of the study, with each series left out, length in
+millimetres differed by 6.3% on average from the one obtained with the
+pot (largest difference, 41%). Three conditions apply. The file must be
+the original one, since messaging apps remove the camera data. It cannot
+be cropped. And the focus must be on the caterpillar, so touch it on the
+screen before taking the photograph. A ruler beside the caterpillar is
+still more accurate.
+
+## Size classes
+
+`size_scheme("embrapa")` splits at 15 mm. `size_scheme("grdc")` gives
+small, medium and large. `size_scheme(c(10, 20))` uses your own limits
+and records that they are yours. A length very close to a limit is
+reported as `undetermined`.
 
 ## Many photographs
 
-``` r
-
-res <- analyze_larvae("my_photos/", calibration = 10)
-export_results(res, "results/")
-```
-
-The package ships six synthetic photographs. Two of them are used here:
+Give a folder or a list of files. A photograph that cannot be read does
+not stop the others.
 
 ``` r
 
-f <- system.file("extdata", "batch", c("plant_02.jpg", "plant_04.jpg"), package = "LepiVisionR")
+f <- file.path(photos, c("2_intermediate.jpg", "5_brown.jpg", "missing.jpg"))
 batch <- analyze_larvae(f, calibration = 10, quiet = TRUE)
-plot(batch, "sizes")
+batch$images[, c("image", "n_larvae", "status")]
+#>                image n_larvae status
+#> 1 2_intermediate.jpg        1     ok
+#> 2        5_brown.jpg        1     ok
+#> 3        missing.jpg       NA failed
 ```
 
-![](getting-started_files/figure-html/unnamed-chunk-6-1.png)
+[`reprocess_larvae()`](https://wilhanvalasco.github.io/LepiVisionR/reference/reprocess_larvae.md)
+tries the failed ones again, or the ones you name:
+
+``` r
+
+batch <- reprocess_larvae(batch)
+export_results(batch, "results", what = c("xlsx", "images", "report", "pdf"), lang = "en")
+```
+
+## Application
+
+[`run_app()`](https://wilhanvalasco.github.io/LepiVisionR/reference/run_app.md)
+opens the interface in English or Portuguese. In **Analyse**, drag the
+vertical bar to compare the original with the processed photograph, move
+the mouse over a caterpillar to see its measurements, drag a box to add
+one that was missed and delete the false ones. **Batch** handles files
+or a whole folder, and ticked photographs can be processed again.
+**Report** and **Export** gather the results.
 
 ## Limits
 
-- Automatic detection was developed on 60 photographs of potted soybean,
-  one camera and one morning. Review every image.
-- A region without a detection is not proof that there is no
-  caterpillar.
-- Size is not an instar estimate, a species identification or a control
-  recommendation.
+The network was tested only on photographs it never saw in training: 84%
+of the caterpillars found and 88% of the marks correct on potted soybean
+(62 caterpillars, one camera, one morning), 81% and 97% on 41 images
+from several crops, 90% and 89% on 300 field photographs of soybean from
+a public set, 83% and 88% on 219 open photographs by 164 people, on
+soil, pavement, cloth, containers, hands, wood and plants. Very small
+caterpillars and those on bare soil are the ones most often missed. In
+photographs without caterpillars, 47 of 130 had a false mark, mostly
+adult moths, slugs, earthworms and millipedes.
+
+Given the right region, length differed from the reference by 1.8% on
+average (54 outlines accepted by the package). The reference was traced
+on the image with artificial intelligence assistance, not with
+callipers. In millimetres, the scale is the largest source of error.
+
+An area without a mark is not proof that there are no caterpillars. The
+package does not identify species, estimate instars or recommend
+control.

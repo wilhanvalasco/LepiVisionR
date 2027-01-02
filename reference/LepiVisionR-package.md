@@ -3,13 +3,14 @@
 Locates caterpillars on photographs of plants, outlines each one,
 measures the body along its curved midline and assigns a size class with
 limits taken from published scouting guides or set by the user.
-Candidate regions come from colour and lightness contrast in the CIELAB
-space and are screened by a random forest evaluated in base R, so no
-external runtime is needed. Lengths are given in pixels and, when the
-image is calibrated, in millimetres with an uncertainty interval. A
-bilingual 'shiny' application allows inspection and manual correction.
-The package does not identify species, estimate instars or recommend
-control measures.
+Detection and segmentation use a compact convolutional network, trained
+by transfer learning and evaluated in base R, so no external runtime is
+needed. Lengths are given in pixels and, when the image is calibrated,
+in millimetres with an uncertainty interval. Folders are processed in
+batch, with tolerance to unreadable files, selective reprocessing and
+reports. A bilingual 'shiny' application allows inspection and manual
+correction. The package does not identify species, estimate instars or
+recommend control measures.
 
 ## See also
 

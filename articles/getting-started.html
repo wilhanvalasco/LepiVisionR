@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">LepiVisionR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,92 +67,125 @@
     
     
 <div class="section level2">
-<h2 id="measure-a-photograph">Measure a photograph<a class="anchor" aria-label="anchor" href="#measure-a-photograph"></a>
+<h2 id="measure-one-photograph">Measure one photograph<a class="anchor" aria-label="anchor" href="#measure-one-photograph"></a>
 </h2>
-<p>The package ships a synthetic image with bodies of known size, so
-every line below can be run as it is.</p>
+<p>The package ships six real photographs from the study, from easy to
+very difficult. Every line below can be run.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wilhanvalasco.github.io/LepiVisionR/">LepiVisionR</a></span><span class="op">)</span></span>
-<span><span class="va">photo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"example_larvae.jpg"</span>, package <span class="op">=</span> <span class="st">"LepiVisionR"</span><span class="op">)</span></span>
-<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/analyze_larvae.html">analyze_larvae</a></span><span class="op">(</span><span class="va">photo</span>, calibration <span class="op">=</span> <span class="fl">10</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">photos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"photos"</span>, package <span class="op">=</span> <span class="st">"LepiVisionR"</span><span class="op">)</span></span>
+<span><span class="va">scale</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">photos</span>, <span class="st">"scale.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/analyze_larvae.html">analyze_larvae</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">photos</span>, <span class="st">"1_easy.jpg"</span><span class="op">)</span>, calibration <span class="op">=</span> <span class="va">scale</span><span class="op">$</span><span class="va">px_per_mm</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">res</span></span>
-<span><span class="co">#&gt; 3 caterpillar(s) in 1 image(s)</span></span>
-<span><span class="co">#&gt;            larva_id score length_px length_mm size_class quality</span></span>
-<span><span class="co">#&gt;  example_larvae_L01 0.705     299.1     29.91      large      ok</span></span>
-<span><span class="co">#&gt;  example_larvae_L02 0.582      62.2      6.22      small      ok</span></span>
-<span><span class="co">#&gt;  example_larvae_L03 0.418     129.7     12.97     medium      ok</span></span>
+<span><span class="co">#&gt; 1 caterpillar(s) in 1 image(s)</span></span>
+<span><span class="co">#&gt;    larva_id score length_px length_mm size_class quality</span></span>
+<span><span class="co">#&gt;  1_easy_L01 0.973     298.1     33.12      large      ok</span></span>
 <span><span class="co">#&gt; Size classes: GRDC GrowNotes, Helicoverpa size categories (small up to 7 mm; medium 8-23 mm; large 24 mm or more) </span></span>
 <span><span class="co">#&gt; Areas without a detection are not proof of absence.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></code></pre></div>
-<p><img src="getting-started_files/figure-html/unnamed-chunk-1-1.png" class="r-plt" alt="" width="672"></p>
-<p>Length follows the curved midline of the body, not the straight
-distance between its ends.</p>
+<p><img src="getting-started_files/figure-html/unnamed-chunk-1-1.png" class="r-plt" alt="" width="499.2"></p>
+<p>Length follows the midline of the body, not the straight line between
+its ends. <code>score</code> is the estimated probability that the mark
+is a caterpillar.</p>
 </div>
 <div class="section level2">
 <h2 id="set-the-scale">Set the scale<a class="anchor" aria-label="anchor" href="#set-the-scale"></a>
 </h2>
-<p>Without a scale, lengths stay in pixels. Mark two points on an object
-of known size placed <strong>beside the caterpillar</strong>, at the
-same height:</p>
+<p>Without a scale the result is in pixels. Mark two points on an object
+of known size <strong>beside the caterpillar</strong>, at the same
+height:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calibrate_image.html">calibrate_image</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">100</span>, <span class="fl">600</span>, <span class="fl">100</span><span class="op">)</span>, length_mm <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Calibration: 10.00 px/mm (CV 0.4%)</span></span></code></pre></div>
 <p>An object below the leaf, such as the pot rim, makes the caterpillar
-look too big. Give the height difference to correct it:</p>
+look larger than it is. Give the height difference to correct it:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calibrate_image.html">calibrate_image</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">2000</span>, <span class="fl">0</span><span class="op">)</span>, length_mm <span class="op">=</span> <span class="fl">200</span>, length_sd_mm <span class="op">=</span> <span class="fl">7</span>,</span>
 <span>                height_mm <span class="op">=</span> <span class="fl">90</span>, height_sd_mm <span class="op">=</span> <span class="fl">20</span>, focal_px <span class="op">=</span> <span class="fl">3270</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Calibration: 13.80 px/mm (CV 9.7%)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="choose-the-size-classes">Choose the size classes<a class="anchor" aria-label="anchor" href="#choose-the-size-classes"></a>
-</h2>
+<div class="section level3">
+<h3 id="photographs-without-any-reference">Photographs without any reference<a class="anchor" aria-label="anchor" href="#photographs-without-any-reference"></a>
+</h3>
+<p>When the photograph has no pot, ruler or known object, use the camera
+itself. The phone writes in the file where the lens stopped to focus,
+which depends on the distance to the leaf:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/size_scheme.html">size_scheme</a></span><span class="op">(</span><span class="st">"embrapa"</span><span class="op">)</span><span class="op">$</span><span class="va">source</span></span>
-<span><span class="co">#&gt; [1] "Embrapa Soja, MIP-Soja (small: up to 1.5 cm; large: above 1.5 cm)"</span></span>
-<span><span class="fu"><a href="../reference/size_scheme.html">size_scheme</a></span><span class="op">(</span><span class="st">"grdc"</span><span class="op">)</span><span class="op">$</span><span class="va">source</span></span>
-<span><span class="co">#&gt; [1] "GRDC GrowNotes, Helicoverpa size categories (small up to 7 mm; medium 8-23 mm; large 24 mm or more)"</span></span>
-<span><span class="fu"><a href="../reference/size_scheme.html">size_scheme</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">20</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">source</span></span>
-<span><span class="co">#&gt; [1] "User-defined limits, not from the literature"</span></span></code></pre></div>
-<p>A length too close to a limit is reported as
-<code>undetermined</code>.</p>
+<code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/analyze_larvae.html">analyze_larvae</a></span><span class="op">(</span><span class="st">"field_photos/"</span>, calibration <span class="op">=</span> <span class="st">"photo"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/photo_scale.html">photo_scale</a></span><span class="op">(</span><span class="st">"field_photos/IMG_0001.HEIC"</span><span class="op">)</span>   <span class="co"># scale of one photograph, or the reason for having none</span></span></code></pre></div>
+<p>The rear camera of the iPhone 8 is built in. For another phone,
+photograph a ruler at two or more distances, once:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">phone</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calibrate_phone.html">calibrate_phone</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ruler_near.jpg"</span>, <span class="st">"ruler_far.jpg"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">24.1</span>, <span class="fl">14.8</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS</a></span><span class="op">(</span><span class="va">phone</span>, <span class="st">"my_phone.rds"</span><span class="op">)</span></span>
+<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/analyze_larvae.html">analyze_larvae</a></span><span class="op">(</span><span class="st">"field_photos/"</span>, calibration <span class="op">=</span> <span class="va">phone</span><span class="op">)</span></span></code></pre></div>
+<p>In 52 caterpillars of the study, with each series left out, length in
+millimetres differed by 6.3% on average from the one obtained with the
+pot (largest difference, 41%). Three conditions apply. The file must be
+the original one, since messaging apps remove the camera data. It cannot
+be cropped. And the focus must be on the caterpillar, so touch it on the
+screen before taking the photograph. A ruler beside the caterpillar is
+still more accurate.</p>
+</div>
 </div>
 <div class="section level2">
-<h2 id="correct-the-result">Correct the result<a class="anchor" aria-label="anchor" href="#correct-the-result"></a>
+<h2 id="size-classes">Size classes<a class="anchor" aria-label="anchor" href="#size-classes"></a>
 </h2>
-<p>Pass your own boxes to measure regions that were missed, or leave out
-false ones. In the application (<code><a href="../reference/run_app.html">run_app()</a></code>) you do this with
-the mouse.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>image <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/basename.html" class="external-link">basename</a></span><span class="op">(</span><span class="va">photo</span><span class="op">)</span>, <span class="va">res</span><span class="op">$</span><span class="va">results</span><span class="op">[</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x0"</span>, <span class="st">"y0"</span>, <span class="st">"x1"</span>, <span class="st">"y1"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/analyze_larvae.html">analyze_larvae</a></span><span class="op">(</span><span class="va">photo</span>, calibration <span class="op">=</span> <span class="fl">10</span>, boxes <span class="op">=</span> <span class="va">b</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">results</span><span class="op">$</span><span class="va">length_mm</span></span>
-<span><span class="co">#&gt; [1] 29.91</span></span></code></pre></div>
+<p><code>size_scheme("embrapa")</code> splits at 15 mm.
+<code>size_scheme("grdc")</code> gives small, medium and large.
+<code>size_scheme(c(10, 20))</code> uses your own limits and records
+that they are yours. A length very close to a limit is reported as
+<code>undetermined</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="many-photographs">Many photographs<a class="anchor" aria-label="anchor" href="#many-photographs"></a>
 </h2>
+<p>Give a folder or a list of files. A photograph that cannot be read
+does not stop the others.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/analyze_larvae.html">analyze_larvae</a></span><span class="op">(</span><span class="st">"my_photos/"</span>, calibration <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/export_results.html">export_results</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"results/"</span><span class="op">)</span></span></code></pre></div>
-<p>The package ships six synthetic photographs. Two of them are used
-here:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"batch"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"plant_02.jpg"</span>, <span class="st">"plant_04.jpg"</span><span class="op">)</span>, package <span class="op">=</span> <span class="st">"LepiVisionR"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">photos</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2_intermediate.jpg"</span>, <span class="st">"5_brown.jpg"</span>, <span class="st">"missing.jpg"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/analyze_larvae.html">analyze_larvae</a></span><span class="op">(</span><span class="va">f</span>, calibration <span class="op">=</span> <span class="fl">10</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">batch</span>, <span class="st">"sizes"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="getting-started_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="768"></p>
+<span><span class="va">batch</span><span class="op">$</span><span class="va">images</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"image"</span>, <span class="st">"n_larvae"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;                image n_larvae status</span></span>
+<span><span class="co">#&gt; 1 2_intermediate.jpg        1     ok</span></span>
+<span><span class="co">#&gt; 2        5_brown.jpg        1     ok</span></span>
+<span><span class="co">#&gt; 3        missing.jpg       NA failed</span></span></code></pre></div>
+<p><code><a href="../reference/reprocess_larvae.html">reprocess_larvae()</a></code> tries the failed ones again, or the
+ones you name:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reprocess_larvae.html">reprocess_larvae</a></span><span class="op">(</span><span class="va">batch</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/export_results.html">export_results</a></span><span class="op">(</span><span class="va">batch</span>, <span class="st">"results"</span>, what <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"xlsx"</span>, <span class="st">"images"</span>, <span class="st">"report"</span>, <span class="st">"pdf"</span><span class="op">)</span>, lang <span class="op">=</span> <span class="st">"en"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="application">Application<a class="anchor" aria-label="anchor" href="#application"></a>
+</h2>
+<p><code><a href="../reference/run_app.html">run_app()</a></code> opens the interface in English or Portuguese.
+In <strong>Analyse</strong>, drag the vertical bar to compare the
+original with the processed photograph, move the mouse over a
+caterpillar to see its measurements, drag a box to add one that was
+missed and delete the false ones. <strong>Batch</strong> handles files
+or a whole folder, and ticked photographs can be processed again.
+<strong>Report</strong> and <strong>Export</strong> gather the
+results.</p>
 </div>
 <div class="section level2">
 <h2 id="limits">Limits<a class="anchor" aria-label="anchor" href="#limits"></a>
 </h2>
-<ul>
-<li>Automatic detection was developed on 60 photographs of potted
-soybean, one camera and one morning. Review every image.</li>
-<li>A region without a detection is not proof that there is no
-caterpillar.</li>
-<li>Size is not an instar estimate, a species identification or a
-control recommendation.</li>
-</ul>
+<p>The network was tested only on photographs it never saw in training:
+84% of the caterpillars found and 88% of the marks correct on potted
+soybean (62 caterpillars, one camera, one morning), 81% and 97% on 41
+images from several crops, 90% and 89% on 300 field photographs of
+soybean from a public set, 83% and 88% on 219 open photographs by 164
+people, on soil, pavement, cloth, containers, hands, wood and plants.
+Very small caterpillars and those on bare soil are the ones most often
+missed. In photographs without caterpillars, 47 of 130 had a false mark,
+mostly adult moths, slugs, earthworms and millipedes.</p>
+<p>Given the right region, length differed from the reference by 1.8% on
+average (54 outlines accepted by the package). The reference was traced
+on the image with artificial intelligence assistance, not with
+callipers. In millimetres, the scale is the largest source of error.</p>
+<p>An area without a mark is not proof that there are no caterpillars.
+The package does not identify species, estimate instars or recommend
+control.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

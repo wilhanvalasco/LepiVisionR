@@ -10,14 +10,14 @@
 Source:
 [`inst/CITATION`](https://github.com/wilhanvalasco/LepiVisionR/blob/main/inst/CITATION)
 
-Valasco dos Santos W (2026). *LepiVisionR: Detection and Size
-Measurement of Caterpillars from Photographs*. R package version 0.2.0,
+Valasco dos Santos W (2027). *LepiVisionR: Detection and Size
+Measurement of Caterpillars from Photographs*. R package version 0.5.0,
 <https://github.com/wilhanvalasco/LepiVisionR>.
 
     @Manual{,
       title = {LepiVisionR: Detection and Size Measurement of Caterpillars from Photographs},
       author = {Wilhan {Valasco dos Santos}},
-      year = {2026},
-      note = {R package version 0.2.0},
+      year = {2027},
+      note = {R package version 0.5.0},
       url = {https://github.com/wilhanvalasco/LepiVisionR},
     }
