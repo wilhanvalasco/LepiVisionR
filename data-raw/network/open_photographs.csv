@@ -1,0 +1,667 @@
+photo_id,observation,author,attribution,licence,taxon,background,caterpillar,set
+65479206,https://www.inaturalist.org/observations/41283779,johnsteel,"(c) John Steel, some rights reserved (CC BY)",CC-BY,Lepidoptera,soil,True,training
+109527369,https://www.inaturalist.org/observations/67741684,dannali,no rights reserved,CC0,Lepidoptera,soil,True,training
+53324691,https://www.inaturalist.org/observations/33919521,louiseinva,"(c) Louise Woodrich, some rights reserved (CC BY)",CC-BY,Cossoidea,soil,True,threshold
+71266051,https://www.inaturalist.org/observations/44952254,codystricker,"(c) Cody Stricker, some rights reserved (CC BY)",CC-BY,Amorpha juglandis,soil,True,training
+71266023,https://www.inaturalist.org/observations/44952254,codystricker,"(c) Cody Stricker, some rights reserved (CC BY)",CC-BY,Amorpha juglandis,soil,True,training
+211991063,https://www.inaturalist.org/observations/125029601,nana10,no rights reserved,CC0,Noctuoidea,soil,True,training
+237447034,https://www.inaturalist.org/observations/138888412,chris_and_pamela_pipes,no rights reserved,CC0,Proserpinus vega,soil,True,training
+281394710,https://www.inaturalist.org/observations/162729956,amberenergy,"(c) Amber M. King, some rights reserved (CC BY)",CC-BY,Lepidoptera,soil,True,test
+311750250,https://www.inaturalist.org/observations/179093616,pinnaclesnp,"(c) Pinnacles National Park, some rights reserved (CC BY)",CC-BY,Proserpinus lucidus,soil,True,training
+357822997,https://www.inaturalist.org/observations/202592011,jtkindt,"(c) James Kindt, some rights reserved (CC BY)",CC-BY,Lepidoptera,soil,True,test
+432794248,https://www.inaturalist.org/observations/242756648,kiwialli,"(c) kiwialli, some rights reserved (CC BY)",CC-BY,Hepialidae,soil,True,threshold
+460405315,https://www.inaturalist.org/observations/256745652,galpinmd,no rights reserved,CC0,Latoia,soil,True,training
+503157211,https://www.inaturalist.org/observations/280161280,drfishva,no rights reserved,CC0,Spodoptera frugiperda,soil,True,training
+522149027,https://www.inaturalist.org/observations/290264263,jacobbuchanan2,no rights reserved,CC0,Acronicta interrupta,soil,True,training
+528229123,https://www.inaturalist.org/observations/293482464,wilhar,no rights reserved,CC0,Papilio polyxenes,soil,True,test
+541319554,https://www.inaturalist.org/observations/300435117,naturengers,"(c) Engers, some rights reserved (CC BY)",CC-BY,Nephelodes minians,soil,True,test
+548359665,https://www.inaturalist.org/observations/304195333,truthseqr,no rights reserved,CC0,Noctuinae,soil,True,training
+554307682,https://www.inaturalist.org/observations/307323838,truthseqr,no rights reserved,CC0,Noctuinae,soil,True,training
+565696482,https://www.inaturalist.org/observations/313263310,bihnz,"(c) BIHNZ, some rights reserved (CC BY)",CC-BY,Hepialidae,soil,True,test
+567447730,https://www.inaturalist.org/observations/314185894,lonenriqueta,"(c) Lon Brehmer, some rights reserved (CC BY)",CC-BY,Hyles lineata,soil,True,test
+620934419,https://www.inaturalist.org/observations/341133053,olmagon,"(c) olmagon, some rights reserved (CC BY)",CC-BY,Xestia,soil,True,test
+636372441,https://www.inaturalist.org/observations/348889354,slaven_kljucanin,"(c) Slaven Kljucanin, some rights reserved (CC BY)",CC-BY,Lepidoptera,soil,True,test
+649374879,https://www.inaturalist.org/observations/356093800,c_pryor,"(c) c_pryor, some rights reserved (CC BY)",CC-BY,Lepidoptera,soil,True,threshold
+730691383,https://www.inaturalist.org/observations/398326465,bee30914,"(c) Bee, some rights reserved (CC BY)",CC-BY,Noctuidae,soil,True,training
+748785736,https://www.inaturalist.org/observations/407459177,hemo_noises,no rights reserved,CC0,Noctuidae,soil,True,test
+474406263,https://www.inaturalist.org/observations/264020816,curia,"(c) marius, some rights reserved (CC BY)",CC-BY,Noctua pronuba,soil,True,test
+624175098,https://www.inaturalist.org/observations/342731287,ff24,"(c) Felix Früchtl, some rights reserved (CC BY)",CC-BY,Noctua pronuba,soil,True,training
+583132887,https://www.inaturalist.org/observations/322353674,michaelbomford,no rights reserved,CC0,Noctua pronuba,soil,True,test
+606498010,https://www.inaturalist.org/observations/334026365,josscarr,"(c) Joss Carr, some rights reserved (CC BY)",CC-BY,Noctua pronuba,soil,True,training
+592824581,https://www.inaturalist.org/observations/327244281,nenp_colneis,no rights reserved,CC0,Noctua pronuba,soil,True,test
+479996164,https://www.inaturalist.org/observations/267119501,sardinemachine,no rights reserved,CC0,Noctua comes,soil,True,training
+606736453,https://www.inaturalist.org/observations/334142851,daiyadoggo,no rights reserved,CC0,Anicla infecta,soil,True,test
+600743853,https://www.inaturalist.org/observations/331187659,priyastoric,"(c) Priya Sandhu, some rights reserved (CC BY)",CC-BY,Noctua pronuba,soil,True,training
+632173619,https://www.inaturalist.org/observations/346775627,dan_project_admin,"(c) Dan Scali, some rights reserved (CC BY)",CC-BY,Peridroma saucia,soil,True,training
+96784932,https://www.inaturalist.org/observations/60519688,daxaber,"(c) Christian Oudot, some rights reserved (CC BY)",CC-BY,Chrysodeixis chalcites,soil,True,training
+99952034,https://www.inaturalist.org/observations/62387919,skazhenijandrew,"(c) Andrew Simon, some rights reserved (CC BY)",CC-BY,Helicoverpa,soil,True,training
+587429928,https://www.inaturalist.org/observations/324542250,dr_inner_fish,"(c) Евгений Рыбальченко, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,soil,True,test
+500843932,https://www.inaturalist.org/observations/278919803,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Mythimna pallens,soil,True,training
+37356400,https://www.inaturalist.org/observations/24156008,tmessick,"(c) Tim Messick, some rights reserved (CC BY)",CC-BY,Hyles lineata,pavement,True,test
+50934829,https://www.inaturalist.org/observations/32473105,jtkindt,"(c) James Kindt, some rights reserved (CC BY)",CC-BY,Acronicta immodica,pavement,True,test
+57370606,https://www.inaturalist.org/observations/36295798,fresa_diving_caves,"(c) Christine Loew, some rights reserved (CC BY)",CC-BY,Pseudosphinx tetrio,pavement,True,training
+114593306,https://www.inaturalist.org/observations/70482527,annikaml,"(c) Annika Lindqvist, some rights reserved (CC BY)",CC-BY,Lepidoptera,pavement,True,test
+139735433,https://www.inaturalist.org/observations/84975469,matteomarcandella,"(c) Matteo Marcandella, some rights reserved (CC BY)",CC-BY,Lasiocampa quercus,pavement,True,training
+144622322,https://www.inaturalist.org/observations/87701966,yawwhite,no rights reserved,CC0,Atlides halesus,pavement,True,training
+181238045,https://www.inaturalist.org/observations/107726036,alexislours,"(c) Alexis Lours, some rights reserved (CC BY)",CC-BY,Noctuidae,pavement,True,training
+227141370,https://www.inaturalist.org/observations/133358117,yawwhite,no rights reserved,CC0,Spodoptera,pavement,True,training
+245565481,https://www.inaturalist.org/observations/143200590,petaimmaca68,no rights reserved,CC0,Lepidoptera,pavement,True,test
+277989805,https://www.inaturalist.org/observations/160852544,cecildomyiidae,"(c) Cecil Smith, some rights reserved (CC BY)",CC-BY,Gelechiidae,pavement,True,training
+105014327,https://www.inaturalist.org/observations/65265671,rafael_carbonell,"(c) Rafael Carbonell Font, some rights reserved (CC BY)",CC-BY,Agrius convolvuli,pavement,True,training
+118965257,https://www.inaturalist.org/observations/72913945,phiditude,"(c) phiditude, some rights reserved (CC BY)",CC-BY,Lepidoptera,pavement,True,threshold
+161688483,https://www.inaturalist.org/observations/97243553,mostlymothy,"(c) mothy, some rights reserved (CC BY)",CC-BY,Anisota,pavement,True,test
+38522985,https://www.inaturalist.org/observations/24903817,kcelshoff,"(c) Kyle Elshoff, some rights reserved (CC BY)",CC-BY,Dargida procinctus,pavement,True,test
+143404914,https://www.inaturalist.org/observations/86992004,mgcheryl,no rights reserved,CC0,Spodoptera,pavement,True,training
+362432247,https://www.inaturalist.org/observations/205010006,znot,"(c) znot, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,training
+448070643,https://www.inaturalist.org/observations/250522901,hill_jasonm,"(c) Jason Hill, some rights reserved (CC BY)",CC-BY,Hyppa xylinoides,pavement,True,test
+638904538,https://www.inaturalist.org/observations/350184751,drfishva,no rights reserved,CC0,Catocala ilia-complex,pavement,True,training
+720016942,https://www.inaturalist.org/observations/392859459,suhassaya,"(c) Suhas Saya, some rights reserved (CC BY)",CC-BY,Polytela gloriosae,pavement,True,test
+474344763,https://www.inaturalist.org/observations/263988879,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Xestia xanthographa,pavement,True,training
+607927000,https://www.inaturalist.org/observations/334727797,highburyanne,no rights reserved,CC0,Noctua pronuba,pavement,True,training
+452569994,https://www.inaturalist.org/observations/252793694,data_nerd,"(c) Andrew Sebastian, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,test
+615943706,https://www.inaturalist.org/observations/338671854,ekaterina_kravtsova,"(c) Екатерина Кравцова, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,training
+729349318,https://www.inaturalist.org/observations/397644776,novkat,"(c) novkat, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,test
+506804885,https://www.inaturalist.org/observations/282102676,keith618,"(c) Keith Williams, some rights reserved (CC BY)",CC-BY,Noctua comes,pavement,True,threshold
+446447774,https://www.inaturalist.org/observations/249714895,liamsteele,"(c) Liam Steele, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,test
+453760613,https://www.inaturalist.org/observations/253423115,sarkany,"(c) K.P., some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,threshold
+628461859,https://www.inaturalist.org/observations/344893683,sofia044,"(c) Sofia Palini, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,training
+447375104,https://www.inaturalist.org/observations/250179907,schlenjs,"(c) schlenjs, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,training
+484069191,https://www.inaturalist.org/observations/269238643,samwbellamy,"(c) Sam Bellamy, some rights reserved (CC BY)",CC-BY,Noctua comes,pavement,True,threshold
+626335263,https://www.inaturalist.org/observations/343798999,jess_swann,no rights reserved,CC0,Noctua pronuba,pavement,True,test
+481100264,https://www.inaturalist.org/observations/267692355,zee_z,"(c) Z, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,training
+770306564,https://www.inaturalist.org/observations/418123529,fiwi_bird,"(c) Fiwi/Finn L., some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,threshold
+628015976,https://www.inaturalist.org/observations/344658381,priyastoric,"(c) Priya Sandhu, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,training
+447567131,https://www.inaturalist.org/observations/250272757,frank103,"(c) Frank Sengpiel, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,training
+400550109,https://www.inaturalist.org/observations/225893269,alexswift,"(c) Alex Press, some rights reserved (CC BY)",CC-BY,Noctua fimbriata,pavement,True,test
+660818737,https://www.inaturalist.org/observations/362072040,batbatbat,"(c) Phoenix M.S, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,threshold
+609933300,https://www.inaturalist.org/observations/335715942,rmjb,"(c) rmjb, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,test
+747495172,https://www.inaturalist.org/observations/406819686,birdnirdfoley,no rights reserved,CC0,Noctua pronuba,pavement,True,test
+483469205,https://www.inaturalist.org/observations/268932975,lna_od,"(c) Héléna Pinto-Barraud, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,threshold
+610504655,https://www.inaturalist.org/observations/335763725,nebrooks,"(c) nebrooks, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,threshold
+470343580,https://www.inaturalist.org/observations/261767684,laurenware,"(c) Lauren Ware, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,test
+626831490,https://www.inaturalist.org/observations/343360328,alanawheat,no rights reserved,CC0,Noctua pronuba,pavement,True,test
+638541248,https://www.inaturalist.org/observations/349999222,murdocksmysteries,"(c) JF, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,test
+474339905,https://www.inaturalist.org/observations/263986489,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Xestia xanthographa,pavement,True,training
+460171740,https://www.inaturalist.org/observations/256629270,carterdorscht,no rights reserved,CC0,Noctua pronuba,pavement,True,test
+688314870,https://www.inaturalist.org/observations/376457969,cenaida,"(c) Cenaida, some rights reserved (CC BY)",CC-BY,Peridroma saucia,pavement,True,test
+634811474,https://www.inaturalist.org/observations/348105257,cephalex,"(c) Alexander Pohle, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,training
+452282119,https://www.inaturalist.org/observations/252636176,carterdorscht,no rights reserved,CC0,Noctua pronuba,pavement,True,test
+481464277,https://www.inaturalist.org/observations/267883518,owentat,"(c) Owen, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,training
+474341080,https://www.inaturalist.org/observations/263986982,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Xestia xanthographa,pavement,True,training
+745337080,https://www.inaturalist.org/observations/405749283,tadpole1tail,no rights reserved,CC0,Noctua comes,pavement,True,test
+655396896,https://www.inaturalist.org/observations/359228472,zr217,"(c) zr217, some rights reserved (CC BY)",CC-BY,Peridroma saucia,pavement,True,test
+474130603,https://www.inaturalist.org/observations/263877973,frobert90,"(c) frobert90, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,training
+477714815,https://www.inaturalist.org/observations/265911438,mark935,"(c) Mark Eanes, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,test
+642896874,https://www.inaturalist.org/observations/352240532,matthewbarbour,no rights reserved,CC0,Noctua pronuba,pavement,True,training
+762817558,https://www.inaturalist.org/observations/414374556,carterdorscht,no rights reserved,CC0,Noctua pronuba,pavement,True,test
+474343593,https://www.inaturalist.org/observations/263988338,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Xestia xanthographa,pavement,True,training
+471684046,https://www.inaturalist.org/observations/262645385,phytographer,"(c) Daniel S., some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,test
+457777925,https://www.inaturalist.org/observations/255451952,teamontagna,"(c) Teá Montagna, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,test
+480880841,https://www.inaturalist.org/observations/267583086,louis_aureglia,"(c) Louis Aureglia, some rights reserved (CC BY)",CC-BY,Peridroma saucia,pavement,True,training
+467293650,https://www.inaturalist.org/observations/260231870,cynodon,"(c) Joseph Aubert, some rights reserved (CC BY)",CC-BY,Peridroma saucia,pavement,True,training
+484586539,https://www.inaturalist.org/observations/269511309,bernhard_hiller,"(c) bernhard_hiller, some rights reserved (CC BY)",CC-BY,Noctua comes,pavement,True,test
+664473282,https://www.inaturalist.org/observations/363998384,peter_gabler,no rights reserved,CC0,Noctua fimbriata,pavement,True,test
+625126995,https://www.inaturalist.org/observations/343204239,bianca53165,"(c) Bianca, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,training
+769056825,https://www.inaturalist.org/observations/417495412,zee_z,"(c) Z, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,training
+752788148,https://www.inaturalist.org/observations/409422717,entomolojosh,"(c) Josh Boe, some rights reserved (CC BY)",CC-BY,Agrotis,pavement,True,test
+622743938,https://www.inaturalist.org/observations/341997552,brenzan,"(c) Bren Zo, some rights reserved (CC BY)",CC-BY,Noctua pronuba,pavement,True,test
+617907477,https://www.inaturalist.org/observations/339646387,oscarflip,"(c) Austin Saunders, some rights reserved (CC BY)",CC-BY,Euxoa auxiliaris,pavement,True,training
+762463328,https://www.inaturalist.org/observations/414200019,knightericm,"(c) Eric Knight, some rights reserved (CC BY)",CC-BY,Chloridea virescens,pavement,True,test
+151106206,https://www.inaturalist.org/observations/91362065,nomad0101,no rights reserved,CC0,Chrysodeixis eriosoma,pavement,True,test
+754816790,https://www.inaturalist.org/observations/409756761,victorengel,"(c) Victor Engel, some rights reserved (CC BY)",CC-BY,Elasmopalpus lignosella,pavement,True,threshold
+412876525,https://www.inaturalist.org/observations/232377994,hannahtidae,"(c) Hannah Jones, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,pavement,True,threshold
+335548071,https://www.inaturalist.org/observations/191294147,kristopher48468,no rights reserved,CC0,Helicoverpa armigera,pavement,True,test
+319211017,https://www.inaturalist.org/observations/183013246,donwerth-chikamatsu,"(c) donwerth-chikamatsu, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,pavement,True,test
+101898580,https://www.inaturalist.org/observations/63489435,adriananelly,"(c) Adriana Nelly Correa Sandoval, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,pavement,True,training
+730240494,https://www.inaturalist.org/observations/398097535,ff24,"(c) Felix Früchtl, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,pavement,True,training
+157846424,https://www.inaturalist.org/observations/95104016,davidgeorge,"(c) David George, some rights reserved (CC BY)",CC-BY,Pseudaletia unipuncta,pavement,True,test
+565399088,https://www.inaturalist.org/observations/313108802,shannon_j,no rights reserved,CC0,Spodoptera ornithogalli,pavement,True,test
+79589679,https://www.inaturalist.org/observations/50125706,hill_jasonm,"(c) Jason Hill, some rights reserved (CC BY)",CC-BY,Lepidoptera,cloth,True,test
+98647487,https://www.inaturalist.org/observations/61635441,giantcicada,"(c) giantcicada, some rights reserved (CC BY)",CC-BY,Lepidoptera,cloth,True,training
+28163089,https://www.inaturalist.org/observations/18423952,portioid,"(c) portioid, some rights reserved (CC BY)",CC-BY,Sphingidae,cloth,True,training
+28163133,https://www.inaturalist.org/observations/18423953,portioid,"(c) portioid, some rights reserved (CC BY)",CC-BY,Brunia antica,cloth,True,training
+28163146,https://www.inaturalist.org/observations/18423956,portioid,"(c) portioid, some rights reserved (CC BY)",CC-BY,Noctuoidea,cloth,True,training
+28163160,https://www.inaturalist.org/observations/18423960,portioid,"(c) portioid, some rights reserved (CC BY)",CC-BY,Lepidoptera,cloth,True,training
+39726509,https://www.inaturalist.org/observations/25634827,mgedmonds,"(c) Maddie Edmonds, some rights reserved (CC BY)",CC-BY,Noctuidae,cloth,True,test
+42359830,https://www.inaturalist.org/observations/27238880,mgedmonds,"(c) Maddie Edmonds, some rights reserved (CC BY)",CC-BY,Lepidoptera,cloth,True,test
+260897589,https://www.inaturalist.org/observations/151227477,ncb1221,"(c) ncb1221, some rights reserved (CC BY)",CC-BY,Tortricidae,cloth,True,test
+277989826,https://www.inaturalist.org/observations/160852544,cecildomyiidae,"(c) Cecil Smith, some rights reserved (CC BY)",CC-BY,Gelechiidae,cloth,True,training
+344595279,https://www.inaturalist.org/observations/195818611,malts,"(c) malts, some rights reserved (CC BY)",CC-BY,Uresiphita maorialis,cloth,True,training
+380772164,https://www.inaturalist.org/observations/215375771,invertebrained,"(c) F. LaBry, some rights reserved (CC BY)",CC-BY,Lochmaeus,cloth,True,test
+390222578,https://www.inaturalist.org/observations/220404047,loricvs,no rights reserved,CC0,Spodoptera,cloth,True,training
+503645201,https://www.inaturalist.org/observations/280424100,keimwj,"(c) Bill Keim, some rights reserved (CC BY)",CC-BY,Phigalia,cloth,True,training
+615157054,https://www.inaturalist.org/observations/338287781,cwfoo,"(c) Foo Chuan Wei, some rights reserved (CC BY)",CC-BY,Lepidoptera,cloth,True,threshold
+703292946,https://www.inaturalist.org/observations/384214475,marykrieger,"(c) Mary Krieger, some rights reserved (CC BY)",CC-BY,Geometridae,cloth,True,test
+725117307,https://www.inaturalist.org/observations/395460296,ellyne,no rights reserved,CC0,Dichomeris ustalella,cloth,True,training
+745703087,https://www.inaturalist.org/observations/405931075,meaningful_name,no rights reserved,CC0,Coelodasys unicornis,cloth,True,test
+758687880,https://www.inaturalist.org/observations/412328600,jackietl,"(c) Jackie T, some rights reserved (CC BY)",CC-BY,Lepidoptera,cloth,True,training
+239099842,https://www.inaturalist.org/observations/139756978,opisska,"(c) Jan Ebr &amp; Ivana Ebrová, some rights reserved (CC BY)",CC-BY,Lepidoptera,cloth,True,training
+5637060,https://www.inaturalist.org/observations/4656844,johndh,"(c) John Harvey, some rights reserved (CC BY)",CC-BY,Lepidoptera,cloth,True,threshold
+98707037,https://www.inaturalist.org/observations/61669943,louiseinva,"(c) Louise Woodrich, some rights reserved (CC BY)",CC-BY,Acronicta afflicta,cloth,True,threshold
+348367883,https://www.inaturalist.org/observations/197749665,bungelina,"(c) bungelina, some rights reserved (CC BY)",CC-BY,Noctuidae,cloth,True,training
+393702714,https://www.inaturalist.org/observations/222268107,grrlicmustard,"(c) masami, some rights reserved (CC BY)",CC-BY,Nephelodes minians,cloth,True,test
+418680864,https://www.inaturalist.org/observations/235421312,grrlicmustard,"(c) masami, some rights reserved (CC BY)",CC-BY,Noctuidae,cloth,True,test
+462170672,https://www.inaturalist.org/observations/257620866,orobanchaceae_or_bust,"(c) Zachary M.C., some rights reserved (CC BY)",CC-BY,Noctuinae,cloth,True,threshold
+551920535,https://www.inaturalist.org/observations/306076181,truthseqr,no rights reserved,CC0,Spodoptera frugiperda,cloth,True,training
+628159855,https://www.inaturalist.org/observations/344733613,bungelina,"(c) bungelina, some rights reserved (CC BY)",CC-BY,Megalographa biloba,cloth,True,training
+748018882,https://www.inaturalist.org/observations/407082483,martin--birder,no rights reserved,CC0,Noctuidae,cloth,True,training
+152093392,https://www.inaturalist.org/observations/91906068,cecildomyiidae,"(c) Cecil Smith, some rights reserved (CC BY)",CC-BY,Darapsa myron,cloth,True,training
+626738259,https://www.inaturalist.org/observations/344003810,teamontagna,"(c) Teá Montagna, some rights reserved (CC BY)",CC-BY,Noctua pronuba,cloth,True,test
+442568163,https://www.inaturalist.org/observations/247757603,nebrooks,"(c) nebrooks, some rights reserved (CC BY)",CC-BY,Noctua pronuba,cloth,True,threshold
+611915549,https://www.inaturalist.org/observations/336700691,delilah88,"(c) delilah88, some rights reserved (CC BY)",CC-BY,Noctua pronuba,cloth,True,test
+588106291,https://www.inaturalist.org/observations/324874312,termeszet1,no rights reserved,CC0,Noctua pronuba,cloth,True,training
+622336244,https://www.inaturalist.org/observations/341814582,benkeen,no rights reserved,CC0,Noctua pronuba,cloth,True,training
+643901144,https://www.inaturalist.org/observations/352852071,zarigueyamuerta,"(c) Charlotte Way, some rights reserved (CC BY)",CC-BY,Noctua pronuba,cloth,True,test
+763927923,https://www.inaturalist.org/observations/414923040,paulround1985,no rights reserved,CC0,Noctua pronuba,cloth,True,test
+405964799,https://www.inaturalist.org/observations/228748598,vince13,no rights reserved,CC0,Anicla infecta,cloth,True,threshold
+631013662,https://www.inaturalist.org/observations/346190827,rbelshee,no rights reserved,CC0,Peridroma saucia,cloth,True,test
+445978832,https://www.inaturalist.org/observations/249480520,pearcefamily,"(c) pearcefamily, some rights reserved (CC BY)",CC-BY,Noctua pronuba,cloth,True,training
+637243847,https://www.inaturalist.org/observations/349337773,sarie_parie,no rights reserved,CC0,Noctua pronuba,cloth,True,threshold
+581199692,https://www.inaturalist.org/observations/321372997,hh525,"(c) Holly Hodges, some rights reserved (CC BY)",CC-BY,Noctua pronuba,cloth,True,threshold
+579221953,https://www.inaturalist.org/observations/320365359,jana682,"(c) Jana, some rights reserved (CC BY)",CC-BY,Noctua pronuba,cloth,True,test
+578938879,https://www.inaturalist.org/observations/320221610,meerplanten,"(c) Meer Planten, some rights reserved (CC BY)",CC-BY,Noctua pronuba,cloth,True,training
+429771114,https://www.inaturalist.org/observations/241165664,averyfaeo,"(c) Avery Fae, some rights reserved (CC BY)",CC-BY,Chloridea,cloth,True,test
+328056451,https://www.inaturalist.org/observations/187572463,s_pi_ky,"(c) Charlie Meador, some rights reserved (CC BY)",CC-BY,Chloridea virescens,cloth,True,test
+439562318,https://www.inaturalist.org/observations/246245339,erinruark,no rights reserved,CC0,Chloridea virescens,cloth,True,test
+232076468,https://www.inaturalist.org/observations/136015090,pufferchung,"(c) Michelle W. （鍾偉瑋）, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,cloth,True,training
+25494044,https://www.inaturalist.org/observations/16878472,wildhamandpetersham,"(c) Paul Cook, some rights reserved (CC BY)",CC-BY,Mythimna impura,cloth,True,test
+11752737,https://www.inaturalist.org/observations/8753552,wildhamandpetersham,"(c) Paul Cook, some rights reserved (CC BY)",CC-BY,Mythimna ferrago,cloth,True,test
+167156517,https://www.inaturalist.org/observations/100174844,hill_jasonm,"(c) Jason Hill, some rights reserved (CC BY)",CC-BY,Lepidoptera,container,True,test
+317005996,https://www.inaturalist.org/observations/181875697,grey,"(c) Grey Smith, some rights reserved (CC BY)",CC-BY,Noctuidae,container,True,test
+141451520,https://www.inaturalist.org/observations/85919560,i_c_riddell,"(c) i_c_riddell, some rights reserved (CC BY)",CC-BY,Hippotion eson,container,True,training
+158286259,https://www.inaturalist.org/observations/95352102,trickykid1,"(c) Heather Dawnstar Sabin, some rights reserved (CC BY)",CC-BY,Lepidoptera,container,True,test
+171488022,https://www.inaturalist.org/observations/102568589,elaphrornis,"(c) Dilrukshan Priyantha Wijesinghe, some rights reserved (CC BY)",CC-BY,Plodia interpunctella,container,True,test
+261401937,https://www.inaturalist.org/observations/151493210,jimeckert49,"(c) jimeckert49, some rights reserved (CC BY)",CC-BY,Automeris io,container,True,training
+295017784,https://www.inaturalist.org/observations/170120846,gardenhead,"(c) Cas Colangelo, some rights reserved (CC BY)",CC-BY,Noctuidae,container,True,test
+651436753,https://www.inaturalist.org/observations/357185763,swells,no rights reserved,CC0,Noctuinae,container,True,test
+740148495,https://www.inaturalist.org/observations/403138962,jtkindt,"(c) James Kindt, some rights reserved (CC BY)",CC-BY,Crambidae,container,True,test
+184901472,https://www.inaturalist.org/observations/109683394,garth_harwood,"(c) Garth Harwood, some rights reserved (CC BY)",CC-BY,Noctuinae,container,True,test
+220578640,https://www.inaturalist.org/observations/129769076,kevinsperay,"(c) Kevin Speray, some rights reserved (CC BY)",CC-BY,Lepidoptera,container,True,training
+357255392,https://www.inaturalist.org/observations/202296171,castieler,"(c) castieler, some rights reserved (CC BY)",CC-BY,Noctua,container,True,test
+430533916,https://www.inaturalist.org/observations/241561272,crellow,"(c) Nathan Odgers, some rights reserved (CC BY)",CC-BY,Noctuidae,container,True,training
+454625355,https://www.inaturalist.org/observations/253858083,ecoman,"(c) Mike Bowie, some rights reserved (CC BY)",CC-BY,Proteuxoa,container,True,training
+462978754,https://www.inaturalist.org/observations/258076143,josscarr,"(c) Joss Carr, some rights reserved (CC BY)",CC-BY,Noctuidae,container,True,training
+488850029,https://www.inaturalist.org/observations/271753662,swells,no rights reserved,CC0,Noctuinae,container,True,test
+498141451,https://www.inaturalist.org/observations/277425309,castieler,"(c) castieler, some rights reserved (CC BY)",CC-BY,Noctuinae,container,True,test
+634333316,https://www.inaturalist.org/observations/347868514,josscarr,"(c) Joss Carr, some rights reserved (CC BY)",CC-BY,Hepialidae,container,True,training
+711990205,https://www.inaturalist.org/observations/388730159,walter_de_lima,"(c) The Great Walter, some rights reserved (CC BY)",CC-BY,Spodoptera eridania,container,True,training
+451633760,https://www.inaturalist.org/observations/252306473,paulround1985,no rights reserved,CC0,Noctua pronuba,container,True,test
+62611263,https://www.inaturalist.org/observations/39461476,r-a-p,"(c) RAP, some rights reserved (CC BY)",CC-BY,Anticarsia gemmatalis,container,True,test
+359627061,https://www.inaturalist.org/observations/203535429,damienxw,no rights reserved,CC0,Chrysodeixis eriosoma,container,True,training
+96908871,https://www.inaturalist.org/observations/60596473,twan3253,"(c) Tim, some rights reserved (CC BY)",CC-BY,Chrysodeixis eriosoma,container,True,test
+11550564,https://www.inaturalist.org/observations/8630469,meganopteryx,"(c) Megan Kossa, some rights reserved (CC BY)",CC-BY,Pyraustinae,paper or wall,True,test
+61553071,https://www.inaturalist.org/observations/38703396,glendawalter,no rights reserved,CC0,Lepidoptera,paper or wall,True,training
+248255702,https://www.inaturalist.org/observations/144622053,hill_jasonm,"(c) Jason Hill, some rights reserved (CC BY)",CC-BY,Noctua pronuba,paper or wall,True,test
+251383994,https://www.inaturalist.org/observations/146242540,petaimmaca68,no rights reserved,CC0,Geometridae,paper or wall,True,test
+299628535,https://www.inaturalist.org/observations/172595558,grey,"(c) Grey Smith, some rights reserved (CC BY)",CC-BY,Noctuidae,paper or wall,True,test
+300911768,https://www.inaturalist.org/observations/173285118,logybayer,no rights reserved,CC0,Archips xylosteana,paper or wall,True,test
+317517787,https://www.inaturalist.org/observations/182139523,f_biguzzi,no rights reserved,CC0,Tortricidae,paper or wall,True,training
+170440893,https://www.inaturalist.org/observations/102008622,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Chloantha hyperici,paper or wall,True,training
+584327378,https://www.inaturalist.org/observations/322959683,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Xanthorhoe fluctuata,paper or wall,True,training
+590360116,https://www.inaturalist.org/observations/325569822,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Geometridae,paper or wall,True,training
+590666008,https://www.inaturalist.org/observations/326158658,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Mniotype solieri,paper or wall,True,training
+590677398,https://www.inaturalist.org/observations/326162130,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Noctua linogrisea,paper or wall,True,training
+590672702,https://www.inaturalist.org/observations/326162378,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Noctua linogrisea,paper or wall,True,training
+143719609,https://www.inaturalist.org/observations/87197265,louiseinva,"(c) Louise Woodrich, some rights reserved (CC BY)",CC-BY,Manduca sexta,paper or wall,True,threshold
+584323072,https://www.inaturalist.org/observations/322957584,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Noctua linogrisea,paper or wall,True,training
+22533522,https://www.inaturalist.org/observations/15088130,accipiter56,no rights reserved,CC0,Geometridae,paper or wall,True,training
+97246274,https://www.inaturalist.org/observations/60802204,claudiarose,no rights reserved,CC0,Neumichtis nigerrima,paper or wall,True,training
+119798787,https://www.inaturalist.org/observations/73383250,claudiarose,no rights reserved,CC0,Neumichtis nigerrima,paper or wall,True,training
+596393802,https://www.inaturalist.org/observations/329053567,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Mythimna albipuncta,paper or wall,True,training
+252303026,https://www.inaturalist.org/observations/146714696,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Loscopia velata,paper or wall,True,test
+370832904,https://www.inaturalist.org/observations/209572163,d3d,"(c) Dan Mendelowitz, some rights reserved (CC BY)",CC-BY,Lepidoptera,paper or wall,True,test
+454250527,https://www.inaturalist.org/observations/253669561,ivanovdg19,"(c) Dmitry Ivanov, some rights reserved (CC BY)",CC-BY,Diarsia brunnea,paper or wall,True,training
+608492192,https://www.inaturalist.org/observations/335013461,murderspagurder,"(c) Jonas V., some rights reserved (CC BY)",CC-BY,Noctua pronuba,paper or wall,True,training
+477775671,https://www.inaturalist.org/observations/265942204,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Xestia xanthographa,paper or wall,True,training
+397330101,https://www.inaturalist.org/observations/224200118,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Agrotis,paper or wall,True,training
+486351273,https://www.inaturalist.org/observations/270432197,aray637,no rights reserved,CC0,Peridroma saucia,paper or wall,True,test
+488192740,https://www.inaturalist.org/observations/271401794,kate_treharne,no rights reserved,CC0,Noctua pronuba,paper or wall,True,test
+610959691,https://www.inaturalist.org/observations/336230950,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Noctua comes,paper or wall,True,training
+472003122,https://www.inaturalist.org/observations/262804146,mycomutant,"(c) mycomutant, some rights reserved (CC BY)",CC-BY,Noctua pronuba,paper or wall,True,training
+608507734,https://www.inaturalist.org/observations/335013672,murderspagurder,"(c) Jonas V., some rights reserved (CC BY)",CC-BY,Xestia xanthographa,paper or wall,True,training
+450956167,https://www.inaturalist.org/observations/251968442,daveincamas,no rights reserved,CC0,Noctua pronuba,paper or wall,True,test
+96903629,https://www.inaturalist.org/observations/60593048,claudiosbaraglia,"(c) Claudio Sbaraglia, some rights reserved (CC BY)",CC-BY,Chrysodeixis chalcites,paper or wall,True,threshold
+227290304,https://www.inaturalist.org/observations/133436891,timur_kalininsky,"(c) Timur Kalininsky, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,paper or wall,True,test
+341068612,https://www.inaturalist.org/observations/194088359,ginko14,"(c) ginko14, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,paper or wall,True,training
+482706491,https://www.inaturalist.org/observations/268535070,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Mythimna vitellina,paper or wall,True,training
+574587702,https://www.inaturalist.org/observations/317950355,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Mythimna sicula,paper or wall,True,training
+698703776,https://www.inaturalist.org/observations/381830085,wendyjegla,"(c) Wendy Jegla, some rights reserved (CC BY)",CC-BY,Pseudaletia unipuncta,paper or wall,True,test
+613744581,https://www.inaturalist.org/observations/337596127,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Mythimna albipuncta,paper or wall,True,training
+574586263,https://www.inaturalist.org/observations/317949484,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Mythimna sicula,paper or wall,True,training
+691839657,https://www.inaturalist.org/observations/378282070,vince13,no rights reserved,CC0,Spodoptera,paper or wall,True,threshold
+41056171,https://www.inaturalist.org/observations/26439497,mgedmonds,"(c) Maddie Edmonds, some rights reserved (CC BY)",CC-BY,Tortricoidea,hand,True,test
+101693366,https://www.inaturalist.org/observations/63372396,johnsteel,"(c) John Steel, some rights reserved (CC BY)",CC-BY,Noctuinae,hand,True,training
+110646663,https://www.inaturalist.org/observations/68348337,good-and-weevil,no rights reserved,CC0,Ceratomia catalpae,hand,True,test
+110648989,https://www.inaturalist.org/observations/68349649,good-and-weevil,no rights reserved,CC0,Nerice bidentata,hand,True,test
+152429828,https://www.inaturalist.org/observations/92094232,aa_a1,"(c) Aa A, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,hand,True,test
+184758938,https://www.inaturalist.org/observations/109604778,good-and-weevil,no rights reserved,CC0,Spodoptera ornithogalli,hand,True,test
+263411230,https://www.inaturalist.org/observations/152577985,aalbertrebergen,"(c) Aalbert Rebergen, some rights reserved (CC BY)",CC-BY,Noctuidae,hand,True,test
+506487357,https://www.inaturalist.org/observations/281932995,frog11,"(c) Frog The Kermit, some rights reserved (CC BY)",CC-BY,Ennominae,hand,True,training
+21537602,https://www.inaturalist.org/observations/14469895,jon_sullivan,"(c) Jon Sullivan, some rights reserved (CC BY)",CC-BY,Chrysodeixis eriosoma,hand,True,threshold
+158650292,https://www.inaturalist.org/observations/95555037,trundlingwombat,"(c) trundlingwombat, some rights reserved (CC BY)",CC-BY,Plusiinae,hand,True,threshold
+2231109,https://www.inaturalist.org/observations/1837022,wbnz,"(c) Wendy Bailey, some rights reserved (CC BY)",CC-BY,Wiseana,hand,True,training
+18147653,https://www.inaturalist.org/observations/12560987,kevinliam,no rights reserved,CC0,Nephelodes minians,hand,True,test
+32284480,https://www.inaturalist.org/observations/20918701,ameeds,"(c) Andrew Meeds, some rights reserved (CC BY)",CC-BY,Trichopolia,hand,True,training
+87023818,https://www.inaturalist.org/observations/54682519,anasacuta,"(c) anasacuta, some rights reserved (CC BY)",CC-BY,Noctuidae,hand,True,test
+114327981,https://www.inaturalist.org/observations/70339795,kristennelson,no rights reserved,CC0,Lepidoptera,hand,True,test
+121689368,https://www.inaturalist.org/observations/74457480,rebecca145,"(c) Rebecca Gimenez Husted, some rights reserved (CC BY)",CC-BY,Galleria mellonella,hand,True,training
+143404896,https://www.inaturalist.org/observations/86992004,mgcheryl,no rights reserved,CC0,Spodoptera,hand,True,training
+338086451,https://www.inaturalist.org/observations/192571460,kristopher48468,no rights reserved,CC0,Lepidoptera,hand,True,test
+347609160,https://www.inaturalist.org/observations/194106739,bridleway,no rights reserved,CC0,Noctua pronuba,hand,True,training
+354392863,https://www.inaturalist.org/observations/200826811,sugarsnapdragon,"(c) sugarsnapdragon, some rights reserved (CC BY)",CC-BY,Noctuinae,hand,True,training
+358861833,https://www.inaturalist.org/observations/203139399,kathyporter,"(c) kathyporter, some rights reserved (CC BY)",CC-BY,Spodoptera litura,hand,True,test
+461581925,https://www.inaturalist.org/observations/257320620,bungelina,"(c) bungelina, some rights reserved (CC BY)",CC-BY,Noctua,hand,True,training
+487647494,https://www.inaturalist.org/observations/271117229,jacobbuchanan2,no rights reserved,CC0,Noctuinae,hand,True,training
+553864771,https://www.inaturalist.org/observations/307093951,cft,no rights reserved,CC0,Papilionoidea,hand,True,threshold
+562776383,https://www.inaturalist.org/observations/311742332,drnancyjackson,"(c) drnancyjackson, some rights reserved (CC BY)",CC-BY,Amorpha juglandis,hand,True,test
+616231513,https://www.inaturalist.org/observations/338816131,ethologist,no rights reserved,CC0,Peridroma saucia,hand,True,test
+620934503,https://www.inaturalist.org/observations/341133080,olmagon,"(c) olmagon, some rights reserved (CC BY)",CC-BY,Xestia,hand,True,test
+623417735,https://www.inaturalist.org/observations/342349504,jtkindt,"(c) James Kindt, some rights reserved (CC BY)",CC-BY,Lepidoptera,hand,True,test
+749159175,https://www.inaturalist.org/observations/407646191,notonectaneta,"(c) Richard Shillaker, some rights reserved (CC BY)",CC-BY,Noctua pronuba,hand,True,test
+228924718,https://www.inaturalist.org/observations/134316518,hr_dragonfly,"(c) hr_dragonfly, some rights reserved (CC BY)",CC-BY,Pococera robustella,hand,True,training
+656617457,https://www.inaturalist.org/observations/359868695,kh-c,"(c) Kian Hayles-Cotton, some rights reserved (CC BY)",CC-BY,Noctua comes,hand,True,test
+582411920,https://www.inaturalist.org/observations/321993824,woozytraveller,"(c) Sarah McRae, some rights reserved (CC BY)",CC-BY,Noctua pronuba,hand,True,test
+485905722,https://www.inaturalist.org/observations/270201077,termeszet1,no rights reserved,CC0,Noctua fimbriata,hand,True,training
+489732243,https://www.inaturalist.org/observations/272218878,one3u9,no rights reserved,CC0,Agrotis orthogonia,hand,True,training
+630929963,https://www.inaturalist.org/observations/346148278,tommy_andriollo,"(c) Tommy Andriollo, some rights reserved (CC BY)",CC-BY,Noctua fimbriata,hand,True,test
+435809411,https://www.inaturalist.org/observations/244326309,lisabennington,no rights reserved,CC0,Noctua pronuba,hand,True,test
+485109641,https://www.inaturalist.org/observations/269780778,stan98,no rights reserved,CC0,Noctua comes,hand,True,threshold
+629435911,https://www.inaturalist.org/observations/345388657,teamontagna,"(c) Teá Montagna, some rights reserved (CC BY)",CC-BY,Noctua pronuba,hand,True,test
+625736827,https://www.inaturalist.org/observations/343507446,kh-c,"(c) Kian Hayles-Cotton, some rights reserved (CC BY)",CC-BY,Noctua pronuba,hand,True,test
+488544231,https://www.inaturalist.org/observations/271591485,blakemross,"(c) Blake Ross, some rights reserved (CC BY)",CC-BY,Eurois occulta,hand,True,training
+491692733,https://www.inaturalist.org/observations/273378643,scottshanks,"(c) Scott Shanks, some rights reserved (CC BY)",CC-BY,Xestia agathina,hand,True,training
+675111106,https://www.inaturalist.org/observations/369585066,zachary_long,"(c) Zachary Long, some rights reserved (CC BY)",CC-BY,Anicla infecta,hand,True,training
+410435616,https://www.inaturalist.org/observations/231112246,muuushrooms,"(c) Karen Kincy, some rights reserved (CC BY)",CC-BY,Peridroma saucia,hand,True,test
+472123637,https://www.inaturalist.org/observations/262865080,sarie_parie,no rights reserved,CC0,Noctua pronuba,hand,True,threshold
+596562214,https://www.inaturalist.org/observations/329138360,brodiecasstalbott,"(c) Brodie Cass Talbott, some rights reserved (CC BY)",CC-BY,Noctua pronuba,hand,True,test
+440097378,https://www.inaturalist.org/observations/246513613,orobanchaceae_or_bust,"(c) Zachary M.C., some rights reserved (CC BY)",CC-BY,Noctua pronuba,hand,True,threshold
+500782658,https://www.inaturalist.org/observations/278888596,harrier,"(c) harrier, some rights reserved (CC BY)",CC-BY,Anicla infecta,hand,True,test
+377953910,https://www.inaturalist.org/observations/213853163,liamsteele,"(c) Liam Steele, some rights reserved (CC BY)",CC-BY,Noctua pronuba,hand,True,test
+610402941,https://www.inaturalist.org/observations/335950126,treesforbermondsey,"(c) Trees for Bermondsey, some rights reserved (CC BY)",CC-BY,Noctua fimbriata,hand,True,training
+707559445,https://www.inaturalist.org/observations/386455110,frankiedoodledandy,"(c) Frankie Simmons, some rights reserved (CC BY)",CC-BY,Anicla infecta,hand,True,test
+472161103,https://www.inaturalist.org/observations/262883856,barbarab,"(c) Barbara Banfield, some rights reserved (CC BY)",CC-BY,Noctua pronuba,hand,True,test
+379090746,https://www.inaturalist.org/observations/214470442,chaoticrystal,"(c) Fern, some rights reserved (CC BY)",CC-BY,Noctua pronuba,hand,True,training
+725271716,https://www.inaturalist.org/observations/395538042,hailjubjub,no rights reserved,CC0,Anicla infecta,hand,True,test
+157668402,https://www.inaturalist.org/observations/95005294,brodiecasstalbott,"(c) Brodie Cass Talbott, some rights reserved (CC BY)",CC-BY,Chloridea virescens,hand,True,test
+558681452,https://www.inaturalist.org/observations/309594744,pbaff,no rights reserved,CC0,Chrysodeixis includens,hand,True,threshold
+641685801,https://www.inaturalist.org/observations/351619264,damienxw,no rights reserved,CC0,Chrysodeixis eriosoma,hand,True,training
+113045572,https://www.inaturalist.org/observations/69642018,natashataylor,"(c) Natasha Taylor, some rights reserved (CC BY)",CC-BY,Chrysodeixis eriosoma,hand,True,threshold
+34918234,https://www.inaturalist.org/observations/22537847,mattmsa,"(c) mattmsa, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,hand,True,test
+627575590,https://www.inaturalist.org/observations/344431763,oscarflip,"(c) Austin Saunders, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,hand,True,training
+336824509,https://www.inaturalist.org/observations/189924788,sammccarren,"(c) Sam McCarren, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,hand,True,test
+240387290,https://www.inaturalist.org/observations/140432992,johndh,"(c) John Harvey, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,hand,True,threshold
+511125352,https://www.inaturalist.org/observations/284409924,annikaml,"(c) Annika Lindqvist, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,hand,True,test
+471515153,https://www.inaturalist.org/observations/262478447,ecoman,"(c) Mike Bowie, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera conferta,hand,True,training
+440463800,https://www.inaturalist.org/observations/246700097,arnim,"(c) Arnim Littek, some rights reserved (CC BY)",CC-BY,Pseudaletia separata,hand,True,test
+723882158,https://www.inaturalist.org/observations/394830776,andyplantbased,"(c) André Ortiz, some rights reserved (CC BY)",CC-BY,Spodoptera,hand,True,test
+85076967,https://www.inaturalist.org/observations/53489788,albertcardona,"(c) Albert Cardona, some rights reserved (CC BY)",CC-BY,Lepidoptera,wood,True,training
+31273320,https://www.inaturalist.org/observations/20260537,dhobern,"(c) Donald Hobern, some rights reserved (CC BY)",CC-BY,Geometridae,wood,True,training
+53247481,https://www.inaturalist.org/observations/33872488,dougalm,"(c) Doug Miller, some rights reserved (CC BY)",CC-BY,Spodoptera litura,wood,True,training
+76009448,https://www.inaturalist.org/observations/47916819,friesen5000,"(c) Chris Friesen, some rights reserved (CC BY)",CC-BY,Noctuinae,wood,True,training
+636025429,https://www.inaturalist.org/observations/348714150,grrlicmustard,"(c) masami, some rights reserved (CC BY)",CC-BY,Noctuinae,wood,True,test
+542418929,https://www.inaturalist.org/observations/301024523,froggymum,"(c) froggymum, some rights reserved (CC BY)",CC-BY,Ectropis crepuscularia,wood,True,training
+593080433,https://www.inaturalist.org/observations/327371512,ezatars,"(c) Eliass Tāre, some rights reserved (CC BY)",CC-BY,Noctua pronuba,wood,True,training
+752342578,https://www.inaturalist.org/observations/409204856,davidbalaban,"(c) David Balaban, some rights reserved (CC BY)",CC-BY,Noctua pronuba,wood,True,training
+764591586,https://www.inaturalist.org/observations/415247247,kate_treharne,no rights reserved,CC0,Noctua pronuba,wood,True,test
+622601853,https://www.inaturalist.org/observations/341946585,deehimes,"(c) Dee Shea Himes, some rights reserved (CC BY)",CC-BY,Noctua pronuba,wood,True,threshold
+575949411,https://www.inaturalist.org/observations/318661711,cd9115,no rights reserved,CC0,Euxoa nigricans,wood,True,test
+570558225,https://www.inaturalist.org/observations/315818818,ellendale,"(c) Elizabeth Green, some rights reserved (CC BY)",CC-BY,Chrysodeixis includens,wood,True,test
+484454496,https://www.inaturalist.org/observations/269437238,oneofthedavesiknow,"(c) Dave, some rights reserved (CC BY)",CC-BY,Chrysodeixis,wood,True,test
+629808924,https://www.inaturalist.org/observations/345578001,liamclaytonmedia,no rights reserved,CC0,Chrysodeixis eriosoma,wood,True,threshold
+606356207,https://www.inaturalist.org/observations/333955254,southernwanderer,"(c) John Davey, some rights reserved (CC BY)",CC-BY,Chrysodeixis eriosoma,wood,True,training
+764174207,https://www.inaturalist.org/observations/415044728,snsso,"(c) SNSSO, some rights reserved (CC BY)",CC-BY,Chrysodeixis,wood,True,test
+717719384,https://www.inaturalist.org/observations/391676362,jiri1,"(c) Jiri Hronik, some rights reserved (CC BY)",CC-BY,Chrysodeixis,wood,True,test
+28849395,https://www.inaturalist.org/observations/18833269,carnifex,"(c) carnifex, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,wood,True,test
+585339321,https://www.inaturalist.org/observations/323489667,adele84,"(c) Adele SL, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,wood,True,test
+74387777,https://www.inaturalist.org/observations/46906213,trickykid1,"(c) Heather Dawnstar Sabin, some rights reserved (CC BY)",CC-BY,Lepidoptera,plant,True,test
+106633166,https://www.inaturalist.org/observations/66179520,cheryl394,"(c) Cheryl Stinchcomb, some rights reserved (CC BY)",CC-BY,Trilocha varians,plant,True,test
+187140588,https://www.inaturalist.org/observations/110894494,trickykid1,"(c) Heather Dawnstar Sabin, some rights reserved (CC BY)",CC-BY,Noctuidae,plant,True,test
+281988307,https://www.inaturalist.org/observations/163058699,trickykid1,"(c) Heather Dawnstar Sabin, some rights reserved (CC BY)",CC-BY,Hyles lineata,plant,True,test
+579725370,https://www.inaturalist.org/observations/320622387,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Opisthograptis luteolata,plant,True,training
+590355037,https://www.inaturalist.org/observations/325570189,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Xanthorhoe fluctuata,plant,True,training
+614947270,https://www.inaturalist.org/observations/338183710,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Noctuidae,plant,True,training
+688455968,https://www.inaturalist.org/observations/376533305,marykrieger,"(c) Mary Krieger, some rights reserved (CC BY)",CC-BY,Lepidoptera,plant,True,test
+31700992,https://www.inaturalist.org/observations/20535840,suncana,"(c) Sunčana Bradley, some rights reserved (CC BY)",CC-BY,Geometridae,plant,True,test
+252416796,https://www.inaturalist.org/observations/146773183,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Hypena baltimoralis,plant,True,test
+98052081,https://www.inaturalist.org/observations/61284084,claudiarose,no rights reserved,CC0,Neumichtis nigerrima,plant,True,training
+220104283,https://www.inaturalist.org/observations/129512409,euqirneto,"(c) euqirneto, some rights reserved (CC BY)",CC-BY,Noctuidae,plant,True,training
+415124051,https://www.inaturalist.org/observations/233579582,christine123,"(c) christine123, some rights reserved (CC BY)",CC-BY,Elaphria,plant,True,test
+232030013,https://www.inaturalist.org/observations/135992761,nonbinary-naturalist,no rights reserved,CC0,Urbanus proteus,plant,True,test
+252409144,https://www.inaturalist.org/observations/146769468,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Argyrotaenia velutinana,plant,True,test
+313346025,https://www.inaturalist.org/observations/179934702,muir,"(c) Matt Muir, some rights reserved (CC BY)",CC-BY,Hyles gallii,plant,True,training
+321219952,https://www.inaturalist.org/observations/184059182,dan_macneal,"(c) Dan MacNeal, some rights reserved (CC BY)",CC-BY,Acrobasis,plant,True,threshold
+521911906,https://www.inaturalist.org/observations/290145128,hineroptera,"(c) Mark Hiner, some rights reserved (CC BY)",CC-BY,Herpetogramma thestealis,plant,True,test
+582159113,https://www.inaturalist.org/observations/321868130,gwheelereb,no rights reserved,CC0,Pieris brassicae,plant,True,training
+712705355,https://www.inaturalist.org/observations/389110549,sarah-culliton,"(c) Sarah Culliton, some rights reserved (CC BY)",CC-BY,Pyrausta,plant,True,test
+713722886,https://www.inaturalist.org/observations/389632526,willkuhn,"(c) Will Kuhn, some rights reserved (CC BY)",CC-BY,Hahncappsia neomarculenta,plant,True,training
+633857008,https://www.inaturalist.org/observations/347625151,naturnahe_hecke,"(c) Evelyn Gussmann, some rights reserved (CC BY)",CC-BY,Noctua pronuba,plant,True,test
+639863584,https://www.inaturalist.org/observations/350674555,geographerdave,"(c) David Anderson, some rights reserved (CC BY)",CC-BY,Noctua comes,plant,True,test
+754334160,https://www.inaturalist.org/observations/410183401,fiwi_bird,"(c) Fiwi/Finn L., some rights reserved (CC BY)",CC-BY,Noctua pronuba,plant,True,threshold
+772719262,https://www.inaturalist.org/observations/419307928,mathijsnatuur,"(c) Mathijs, some rights reserved (CC BY)",CC-BY,Noctua pronuba,plant,True,test
+483924720,https://www.inaturalist.org/observations/269303965,jackthropod,"(c) Jack Forrester, some rights reserved (CC BY)",CC-BY,Noctua pronuba,plant,True,test
+403955367,https://www.inaturalist.org/observations/227689893,dreierj,"(c) 66dodge, some rights reserved (CC BY)",CC-BY,Noctua pronuba,plant,True,threshold
+611858337,https://www.inaturalist.org/observations/336671995,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Noctua comes,plant,True,training
+571835884,https://www.inaturalist.org/observations/316498335,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Peridroma saucia,plant,True,training
+772719604,https://www.inaturalist.org/observations/419307927,mathijsnatuur,"(c) Mathijs, some rights reserved (CC BY)",CC-BY,Noctua pronuba,plant,True,test
+769173376,https://www.inaturalist.org/observations/417552211,fiwi_bird,"(c) Fiwi/Finn L., some rights reserved (CC BY)",CC-BY,Noctua pronuba,plant,True,threshold
+514714722,https://www.inaturalist.org/observations/286319828,bibblebug,"(c) Rob Drake, some rights reserved (CC BY)",CC-BY,Noctua pronuba,plant,True,training
+432182025,https://www.inaturalist.org/observations/242419675,belemqueuedelapin,"(c) José Belem Hernández Díaz, some rights reserved (CC BY)",CC-BY,Peridroma saucia,plant,True,test
+601482932,https://www.inaturalist.org/observations/331546824,jujurenoult,"(c) Julien Renoult, some rights reserved (CC BY)",CC-BY,Noctua pronuba,plant,True,training
+488658230,https://www.inaturalist.org/observations/271647772,christoph_moning,"(c) Christoph Moning, some rights reserved (CC BY)",CC-BY,Noctua comes,plant,True,test
+633858588,https://www.inaturalist.org/observations/347625802,naturnahe_hecke,"(c) Evelyn Gussmann, some rights reserved (CC BY)",CC-BY,Noctua comes,plant,True,test
+619835849,https://www.inaturalist.org/observations/340591328,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Xestia xanthographa,plant,True,training
+434472140,https://www.inaturalist.org/observations/243640188,belemqueuedelapin,"(c) José Belem Hernández Díaz, some rights reserved (CC BY)",CC-BY,Peridroma saucia,plant,True,test
+610907970,https://www.inaturalist.org/observations/336205162,david99,"(c) David Rankin, some rights reserved (CC BY)",CC-BY,Peridroma saucia,plant,True,training
+608357752,https://www.inaturalist.org/observations/334937416,wendy_h,"(c) Wendy Herniman, some rights reserved (CC BY)",CC-BY,Noctua pronuba,plant,True,training
+472734750,https://www.inaturalist.org/observations/263170584,thefungiphotographer,"(c) T, some rights reserved (CC BY)",CC-BY,Noctua pronuba,plant,True,threshold
+625945364,https://www.inaturalist.org/observations/343603283,hosquillar,"(c) Óscar Sampedro, some rights reserved (CC BY)",CC-BY,Noctua pronuba,plant,True,training
+562518010,https://www.inaturalist.org/observations/311602128,cheryl394,"(c) Cheryl Stinchcomb, some rights reserved (CC BY)",CC-BY,Anicla infecta,plant,True,test
+340158033,https://www.inaturalist.org/observations/193632019,elkinjmf,"(c) Elkin Meriño Florez, some rights reserved (CC BY)",CC-BY,Anticarsia,plant,True,test
+51302275,https://www.inaturalist.org/observations/32697415,techgrl18,"(c) Sandra H Statner, some rights reserved (CC BY)",CC-BY,Anticarsia gemmatalis,plant,True,test
+51367786,https://www.inaturalist.org/observations/32737819,techgrl18,"(c) Sandra H Statner, some rights reserved (CC BY)",CC-BY,Anticarsia gemmatalis,plant,True,test
+51367240,https://www.inaturalist.org/observations/32737579,techgrl18,"(c) Sandra H Statner, some rights reserved (CC BY)",CC-BY,Anticarsia gemmatalis,plant,True,test
+49886416,https://www.inaturalist.org/observations/31848483,diogoluiz,"(c) Diogo Luiz, some rights reserved (CC BY)",CC-BY,Anticarsia,plant,True,test
+49658494,https://www.inaturalist.org/observations/31709455,th92105,"(c) Tom and T Herman, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,training
+450004204,https://www.inaturalist.org/observations/251491730,pinch,no rights reserved,CC0,Chloridea virescens,plant,True,test
+447109293,https://www.inaturalist.org/observations/250048864,johnyochum,"(c) johnyochum, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,test
+229589824,https://www.inaturalist.org/observations/134672156,jakemccumber,"(c) Jake McCumber, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,training
+581853340,https://www.inaturalist.org/observations/321713813,mulberry23,"(c) sasha, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,training
+190057237,https://www.inaturalist.org/observations/112519683,riverahlquist,"(c) River Ahlquist, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,training
+442884005,https://www.inaturalist.org/observations/247920197,tilghman2,no rights reserved,CC0,Chloridea virescens,plant,True,test
+232602986,https://www.inaturalist.org/observations/136304082,zealouswizard,"(c) Cole Shoemaker, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,test
+625563373,https://www.inaturalist.org/observations/343416704,tidepooltales,"(c) Lisa Biasillo, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,test
+142736405,https://www.inaturalist.org/observations/86625426,johnyochum,"(c) johnyochum, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,test
+531452110,https://www.inaturalist.org/observations/295223547,belemqueuedelapin,"(c) José Belem Hernández Díaz, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,test
+96698309,https://www.inaturalist.org/observations/60471690,sawyerb,"(c) Sawyer Baran, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,training
+549947936,https://www.inaturalist.org/observations/305033821,respecttheknob,"(c) respecttheknob, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,test
+100738945,https://www.inaturalist.org/observations/62832507,hydrocycler,"(c) Hydrocycler (Elizabeth Dougherty), some rights reserved (CC BY)",CC-BY,Chloridea,plant,True,test
+231972603,https://www.inaturalist.org/observations/135961428,chrischimaera,"(c) Chris Chimaera, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,test
+151028279,https://www.inaturalist.org/observations/91318892,tracy372,"(c) Tracy Bliss Kavanaugh, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,test
+548296850,https://www.inaturalist.org/observations/302972658,americanisopodologist,"(c) Nathan T. Jones, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,training
+74285210,https://www.inaturalist.org/observations/46839648,awsalas,"(c) Antonio W. Salas, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,training
+226791565,https://www.inaturalist.org/observations/133168957,egordon88,"(c) Elliott Gordon, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,training
+734813629,https://www.inaturalist.org/observations/400428981,truthseqr,no rights reserved,CC0,Chloridea virescens,plant,True,training
+560622554,https://www.inaturalist.org/observations/310618128,aaron_morris1,"(c) Aaron Morris, some rights reserved (CC BY)",CC-BY,Chloridea virescens,plant,True,training
+28253455,https://www.inaturalist.org/observations/18477011,kenkneidel,no rights reserved,CC0,Chrysodeixis includens,plant,True,threshold
+39949914,https://www.inaturalist.org/observations/25770877,jon_sullivan,"(c) Jon Sullivan, some rights reserved (CC BY)",CC-BY,Chrysodeixis eriosoma,plant,True,threshold
+584304833,https://www.inaturalist.org/observations/322947310,erictoro,"(c) Eric Toro Delgado, some rights reserved (CC BY)",CC-BY,Chrysodeixis,plant,True,test
+429738276,https://www.inaturalist.org/observations/241147931,josip56,"(c) Gerhard Josip Majewski, some rights reserved (CC BY)",CC-BY,Chrysodeixis chalcites,plant,True,test
+523361392,https://www.inaturalist.org/observations/290904065,ff24,"(c) Felix Früchtl, some rights reserved (CC BY)",CC-BY,Chrysodeixis chalcites,plant,True,training
+609207101,https://www.inaturalist.org/observations/335356488,jai_w,"(c) Jai Walesby, some rights reserved (CC BY)",CC-BY,Chrysodeixis,plant,True,training
+258433765,https://www.inaturalist.org/observations/149930502,sdjbrown,"(c) Samuel Brown, some rights reserved (CC BY)",CC-BY,Chrysodeixis,plant,True,test
+65234481,https://www.inaturalist.org/observations/41139095,bythepark,"(c) bythepark, some rights reserved (CC BY)",CC-BY,Chrysodeixis eriosoma,plant,True,test
+471817774,https://www.inaturalist.org/observations/262714207,monics,"(c) Monics Paredes, some rights reserved (CC BY)",CC-BY,Chrysodeixis includens,plant,True,training
+562593670,https://www.inaturalist.org/observations/311640603,davidgeorge,"(c) David George, some rights reserved (CC BY)",CC-BY,Chrysodeixis includens,plant,True,test
+719465633,https://www.inaturalist.org/observations/392576953,davidgeorge,"(c) David George, some rights reserved (CC BY)",CC-BY,Chrysodeixis includens,plant,True,test
+324088968,https://www.inaturalist.org/observations/185555862,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Chrysodeixis chalcites,plant,True,training
+468713287,https://www.inaturalist.org/observations/260947914,isaac31430,"(c) Isaac, some rights reserved (CC BY)",CC-BY,Chrysodeixis eriosoma,plant,True,training
+736034829,https://www.inaturalist.org/observations/401042072,kodiakgarden,"(c) Dan Vickers, some rights reserved (CC BY)",CC-BY,Chrysodeixis includens,plant,True,training
+545801201,https://www.inaturalist.org/observations/302841256,johntann99,"(c) John Tann, some rights reserved (CC BY)",CC-BY,Chrysodeixis,plant,True,training
+433604643,https://www.inaturalist.org/observations/243186719,melaniegaddy,no rights reserved,CC0,Chrysodeixis includens,plant,True,test
+340193437,https://www.inaturalist.org/observations/193646565,norrland,no rights reserved,CC0,Chrysodeixis,plant,True,threshold
+256088343,https://www.inaturalist.org/observations/148683900,austenarmstrong,"(c) Austen Armstrong, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+238008809,https://www.inaturalist.org/observations/139182080,munenori_yamakawa,"(c) MUNENORI YAMAKAWA, some rights reserved (CC BY)",CC-BY,Helicoverpa,plant,True,training
+448582683,https://www.inaturalist.org/observations/250775812,tbc_watanabe,"(c) WATANABE Hitoshi 渡辺仁, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+339429860,https://www.inaturalist.org/observations/193241155,katuchka,"(c) katuchka, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,threshold
+583177843,https://www.inaturalist.org/observations/322375720,david_rosenthal,no rights reserved,CC0,Helicoverpa armigera,plant,True,training
+25874819,https://www.inaturalist.org/observations/17091585,donwerth-chikamatsu,"(c) donwerth-chikamatsu, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+221783796,https://www.inaturalist.org/observations/130414804,bkahly,"(c) B Kahly, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,plant,True,threshold
+449056520,https://www.inaturalist.org/observations/251015814,johannes_s,"(c) Johannes Schlagbauer, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,threshold
+731873385,https://www.inaturalist.org/observations/398932329,jessbu,"(c) Jessica Utrup, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,training
+424839062,https://www.inaturalist.org/observations/238615689,bacchusrock,"(c) Jo Roberts, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+584756063,https://www.inaturalist.org/observations/323176150,kittenpunk,"(c) kittenpunk, some rights reserved (CC BY)",CC-BY,Helicoverpa,plant,True,test
+337726808,https://www.inaturalist.org/observations/192392152,quordleoodle,no rights reserved,CC0,Helicoverpa,plant,True,training
+238008584,https://www.inaturalist.org/observations/139181938,munenori_yamakawa,"(c) MUNENORI YAMAKAWA, some rights reserved (CC BY)",CC-BY,Helicoverpa,plant,True,training
+568107914,https://www.inaturalist.org/observations/314537086,michalmanas,"(c) Michal Maňas, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,threshold
+303671138,https://www.inaturalist.org/observations/174774943,donwerth-chikamatsu,"(c) donwerth-chikamatsu, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+280945117,https://www.inaturalist.org/observations/162477856,anasacuta,"(c) anasacuta, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+264752116,https://www.inaturalist.org/observations/153296553,jeromeko,"(c) Jerome Ko, some rights reserved (CC BY)",CC-BY,Helicoverpa,plant,True,test
+322462149,https://www.inaturalist.org/observations/184709154,p_andrey,"(c) Andrey Polstianoi, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,training
+334303596,https://www.inaturalist.org/observations/190669257,olive122,"(c) Oliver S., some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,training
+257075297,https://www.inaturalist.org/observations/149208942,cygnet,"(c) Elspeth Swan, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+93198190,https://www.inaturalist.org/observations/58378449,waldgeist,"(c) Michael Knapp, some rights reserved (CC BY)",CC-BY,Helicoverpa,plant,True,test
+587393847,https://www.inaturalist.org/observations/324524430,dr_inner_fish,"(c) Евгений Рыбальченко, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+239375452,https://www.inaturalist.org/observations/139899393,albertorb,"(c) Alberto Reyes Bautista, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,plant,True,training
+89019952,https://www.inaturalist.org/observations/55886457,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,training
+330513312,https://www.inaturalist.org/observations/188779198,adele84,"(c) Adele SL, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+61855208,https://www.inaturalist.org/observations/38921179,peter_gabler,no rights reserved,CC0,Helicoverpa armigera,plant,True,test
+241709539,https://www.inaturalist.org/observations/141134037,re_nebel,"(c) りなべる, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+24592951,https://www.inaturalist.org/observations/16358789,silk128,"(c) silk128, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+439813620,https://www.inaturalist.org/observations/246371022,volpe31,"(c) Leo Cantiran, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+316524862,https://www.inaturalist.org/observations/181632227,xeniorn,"(c) Juraj Ahel, some rights reserved (CC BY)",CC-BY,Helicoverpa,plant,True,test
+231400113,https://www.inaturalist.org/observations/135651620,wangqg,"(c) Wang.QG, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+79133225,https://www.inaturalist.org/observations/49845001,milliebasden,"(c) Millie Basden, some rights reserved (CC BY)",CC-BY,Helicoverpa,plant,True,test
+445726383,https://www.inaturalist.org/observations/249354584,waldgeist,"(c) Michael Knapp, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,plant,True,test
+535958864,https://www.inaturalist.org/observations/297592363,jarronevsbaru,"(c) Jarro Nevsbaru, some rights reserved (CC BY)",CC-BY,Heliothis peltigera,plant,True,training
+693087563,https://www.inaturalist.org/observations/378932551,truthseqr,no rights reserved,CC0,Heliothis phloxiphaga,plant,True,training
+276308079,https://www.inaturalist.org/observations/159936022,mourad-harzallah,"(c) Mourad Harzallah, some rights reserved (CC BY)",CC-BY,Heliothis peltigera,plant,True,training
+395552575,https://www.inaturalist.org/observations/223255384,gaudettelaura,"(c) Laura Gaudette, some rights reserved (CC BY)",CC-BY,Heliothis phloxiphaga,plant,True,training
+196466164,https://www.inaturalist.org/observations/116390454,mourad-harzallah,"(c) Mourad Harzallah, some rights reserved (CC BY)",CC-BY,Heliothis peltigera,plant,True,training
+716518002,https://www.inaturalist.org/observations/391060858,zee_z,"(c) Z, some rights reserved (CC BY)",CC-BY,Heliothis,plant,True,training
+306166791,https://www.inaturalist.org/observations/176128246,muuushrooms,"(c) Karen Kincy, some rights reserved (CC BY)",CC-BY,Heliothis phloxiphaga,plant,True,test
+201656279,https://www.inaturalist.org/observations/119302111,mourad-harzallah,"(c) Mourad Harzallah, some rights reserved (CC BY)",CC-BY,Heliothis peltigera,plant,True,training
+706799858,https://www.inaturalist.org/observations/386049722,david99,"(c) David Rankin, some rights reserved (CC BY)",CC-BY,Heliothis,plant,True,training
+276307657,https://www.inaturalist.org/observations/159936018,mourad-harzallah,"(c) Mourad Harzallah, some rights reserved (CC BY)",CC-BY,Heliothis peltigera,plant,True,training
+435789303,https://www.inaturalist.org/observations/244315475,rangerluke,"(c) Luca Valente, some rights reserved (CC BY)",CC-BY,Pseudaletia unipuncta,plant,True,test
+345666999,https://www.inaturalist.org/observations/196351740,ingridaltmann,"(c) ingridaltmann, some rights reserved (CC BY)",CC-BY,Mythimna straminea,plant,True,test
+569135220,https://www.inaturalist.org/observations/314870563,prunhel,"(c) Céline, some rights reserved (CC BY)",CC-BY,Mythimna albipuncta,plant,True,training
+715891115,https://www.inaturalist.org/observations/390739734,javier_bucio,"(c) Javier Bucio, some rights reserved (CC BY)",CC-BY,Spodoptera,plant,True,test
+733249607,https://www.inaturalist.org/observations/399647487,ncb1221,"(c) ncb1221, some rights reserved (CC BY)",CC-BY,Spodoptera,plant,True,test
+155962380,https://www.inaturalist.org/observations/94049832,paulroots,"(c) Paul Roots, some rights reserved (CC BY)",CC-BY,Chloridea,fruit or ear,True,test
+203017193,https://www.inaturalist.org/observations/120060441,vinicius_s_domingues,"(c) vinicius_s_domingues, some rights reserved (CC BY)",CC-BY,Chloridea,fruit or ear,True,test
+59725445,https://www.inaturalist.org/observations/37647932,gustavopuente,no rights reserved,CC0,Helicoverpa,fruit or ear,True,training
+2009890,https://www.inaturalist.org/observations/1638621,sambiology,"(c) Sam Kieschnick, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,fruit or ear,True,test
+471924578,https://www.inaturalist.org/observations/262767849,ecoman,"(c) Mike Bowie, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,fruit or ear,True,training
+731659176,https://www.inaturalist.org/observations/398824935,hill_jasonm,"(c) Jason Hill, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,fruit or ear,True,test
+155520420,https://www.inaturalist.org/observations/93804529,cgmayers,no rights reserved,CC0,Helicoverpa zea,fruit or ear,True,test
+433019346,https://www.inaturalist.org/observations/242874644,michalmanas,"(c) Michal Maňas, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,fruit or ear,True,threshold
+555221204,https://www.inaturalist.org/observations/307793563,lna_od,"(c) Héléna Pinto-Barraud, some rights reserved (CC BY)",CC-BY,Helicoverpa armigera,fruit or ear,True,threshold
+129363536,https://www.inaturalist.org/observations/79008463,humbertolima,"(c) Humberto Lima, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,fruit or ear,True,training
+744979525,https://www.inaturalist.org/observations/405573934,eboenzli,no rights reserved,CC0,Helicoverpa zea,fruit or ear,True,training
+429045806,https://www.inaturalist.org/observations/240457753,wolfhowl3,"(c) wolfhowl3, some rights reserved (CC BY)",CC-BY,Helicoverpa,fruit or ear,True,test
+389309664,https://www.inaturalist.org/observations/219919546,lucaskaminski,"(c) Lucas Kaminski, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,fruit or ear,True,test
+384117258,https://www.inaturalist.org/observations/217151883,gwar,"(c) gwar, some rights reserved (CC BY)",CC-BY,Helicoverpa zea,fruit or ear,True,test
+729893387,https://www.inaturalist.org/observations/397923162,matthewrine,no rights reserved,CC0,Helicoverpa zea,fruit or ear,True,training
+135572329,https://www.inaturalist.org/observations/82594851,yawwhite,no rights reserved,CC0,Lymantriinae,"other insects, frass, pupae",False,training
+153885669,https://www.inaturalist.org/observations/92896539,luis_barreat,"(c) Luis Ángel Niño Barreat, some rights reserved (CC BY)",CC-BY,Lepidoptera,"other insects, frass, pupae",False,training
+224365016,https://www.inaturalist.org/observations/131810039,kenkneidel,no rights reserved,CC0,Stigmella saginella,"other insects, frass, pupae",False,threshold
+312411797,https://www.inaturalist.org/observations/179448360,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Telamoptilia hibiscivora,"other insects, frass, pupae",False,test
+455040555,https://www.inaturalist.org/observations/254084292,catchwords,"(c) catchwords, some rights reserved (CC BY)",CC-BY,Lepidoptera,"other insects, frass, pupae",False,training
+59123831,https://www.inaturalist.org/observations/36683120,stephen_thorpe,"(c) Stephen Thorpe, some rights reserved (CC BY)",CC-BY,Leucinodes cordalis,"other insects, frass, pupae",False,training
+133659269,https://www.inaturalist.org/observations/81485169,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Limenitis arthemis astyanax,"other insects, frass, pupae",False,test
+184927696,https://www.inaturalist.org/observations/109696541,hr_dragonfly,"(c) hr_dragonfly, some rights reserved (CC BY)",CC-BY,Anthocharis midea,"other insects, frass, pupae",False,training
+189336964,https://www.inaturalist.org/observations/112107729,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Zale helata,"other insects, frass, pupae",False,test
+236953125,https://www.inaturalist.org/observations/138613279,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Melipotis acontioides,"other insects, frass, pupae",False,test
+236953147,https://www.inaturalist.org/observations/138613279,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Melipotis acontioides,"other insects, frass, pupae",False,test
+252304055,https://www.inaturalist.org/observations/146714700,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Archips purpurana,"other insects, frass, pupae",False,test
+252307374,https://www.inaturalist.org/observations/146716692,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Macaria pustularia,"other insects, frass, pupae",False,test
+252416810,https://www.inaturalist.org/observations/146773183,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Hypena baltimoralis,"other insects, frass, pupae",False,test
+267166350,https://www.inaturalist.org/observations/154612019,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Agriphila ruricolellus,"other insects, frass, pupae",False,test
+292162373,https://www.inaturalist.org/observations/168572840,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Pieris rapae,"other insects, frass, pupae",False,test
+297225864,https://www.inaturalist.org/observations/171296584,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Stigmella villosella,"other insects, frass, pupae",False,test
+311678163,https://www.inaturalist.org/observations/179057786,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Cenopis directana,"other insects, frass, pupae",False,test
+311678148,https://www.inaturalist.org/observations/179057786,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Cenopis directana,"other insects, frass, pupae",False,test
+311680881,https://www.inaturalist.org/observations/179057799,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Ectoedemia nyssaefoliella,"other insects, frass, pupae",False,test
+311696421,https://www.inaturalist.org/observations/179066418,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Emmelina monodactyla,"other insects, frass, pupae",False,test
+364531159,https://www.inaturalist.org/observations/206121010,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Cameraria,"other insects, frass, pupae",False,test
+294812960,https://www.inaturalist.org/observations/170013655,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Iridopsis defectaria,"other insects, frass, pupae",False,test
+307067972,https://www.inaturalist.org/observations/176610758,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Acronicta hasta,"other insects, frass, pupae",False,test
+311679995,https://www.inaturalist.org/observations/179057794,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Besma quercivoraria,"other insects, frass, pupae",False,test
+311694620,https://www.inaturalist.org/observations/179066415,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Chrysoesthia sexguttella,"other insects, frass, pupae",False,test
+324603511,https://www.inaturalist.org/observations/185824764,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Chrysoesthia drurella,"other insects, frass, pupae",False,test
+364836334,https://www.inaturalist.org/observations/206283849,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Stigmella saginella,"other insects, frass, pupae",False,test
+147134787,https://www.inaturalist.org/observations/89121578,amberenergy,"(c) Amber M. King, some rights reserved (CC BY)",CC-BY,Anisota virginiensis,"other insects, frass, pupae",False,test
+169727932,https://www.inaturalist.org/observations/101623463,carnifex,"(c) carnifex, some rights reserved (CC BY)",CC-BY,Stigmella anomalella,"other insects, frass, pupae",False,test
+175205654,https://www.inaturalist.org/observations/104548730,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Phyllonorycter lucidicostella,"other insects, frass, pupae",False,test
+183767955,https://www.inaturalist.org/observations/109075115,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Stigmella saginella,"other insects, frass, pupae",False,test
+184147341,https://www.inaturalist.org/observations/109277174,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Coptotriche zelleriella,"other insects, frass, pupae",False,test
+184336128,https://www.inaturalist.org/observations/109376252,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Coptotriche purinosella,"other insects, frass, pupae",False,test
+202093150,https://www.inaturalist.org/observations/119544204,velodrome,"(c) velodrome, some rights reserved (CC BY)",CC-BY,Hyles lineata,"other insects, frass, pupae",False,test
+224623855,https://www.inaturalist.org/observations/131947492,kenkneidel,no rights reserved,CC0,Chrysaster ostensackenella,"other insects, frass, pupae",False,threshold
+224624061,https://www.inaturalist.org/observations/131947492,kenkneidel,no rights reserved,CC0,Chrysaster ostensackenella,"other insects, frass, pupae",False,threshold
+251321883,https://www.inaturalist.org/observations/146210238,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Coleophora cretaticostella,"other insects, frass, pupae",False,test
+252303030,https://www.inaturalist.org/observations/146714696,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Loscopia velata,"other insects, frass, pupae",False,test
+252307626,https://www.inaturalist.org/observations/146716696,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Acrocercops albinatella,"other insects, frass, pupae",False,test
+252308582,https://www.inaturalist.org/observations/146717272,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Caloptilia porphyretica,"other insects, frass, pupae",False,test
+252409149,https://www.inaturalist.org/observations/146769468,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Argyrotaenia velutinana,"other insects, frass, pupae",False,test
+252411194,https://www.inaturalist.org/observations/146769473,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Actrix nyssaecolella,"other insects, frass, pupae",False,test
+252417061,https://www.inaturalist.org/observations/146773185,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Stigmella saginella,"other insects, frass, pupae",False,test
+311689615,https://www.inaturalist.org/observations/179062828,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Scythris trivinctella,"other insects, frass, pupae",False,test
+311689777,https://www.inaturalist.org/observations/179062829,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Scythris trivinctella,"other insects, frass, pupae",False,test
+324604883,https://www.inaturalist.org/observations/185824769,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Acleris semiannula,"other insects, frass, pupae",False,test
+324605937,https://www.inaturalist.org/observations/185824772,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Chionodes discoocellella,"other insects, frass, pupae",False,test
+325892574,https://www.inaturalist.org/observations/186476856,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Acleris viburnana,"other insects, frass, pupae",False,test
+353720104,https://www.inaturalist.org/observations/200479970,kenkneidel,no rights reserved,CC0,Gracillariidae,"other insects, frass, pupae",False,threshold
+425306040,https://www.inaturalist.org/observations/238855935,thomasirvine,"(c) Thomas Irvine, some rights reserved (CC BY)",CC-BY,Ategumia matutinalis,"other insects, frass, pupae",False,test
+446790304,https://www.inaturalist.org/observations/249887676,dave_shenton,"(c) Dave Shenton, some rights reserved (CC BY)",CC-BY,Nephopterix angustella,"other insects, frass, pupae",False,training
+452221471,https://www.inaturalist.org/observations/252602575,dave_shenton,"(c) Dave Shenton, some rights reserved (CC BY)",CC-BY,Enarmonia formosana,"other insects, frass, pupae",False,training
+454856445,https://www.inaturalist.org/observations/253989965,dave_shenton,"(c) Dave Shenton, some rights reserved (CC BY)",CC-BY,Enarmonia formosana,"other insects, frass, pupae",False,training
+454856452,https://www.inaturalist.org/observations/253989965,dave_shenton,"(c) Dave Shenton, some rights reserved (CC BY)",CC-BY,Enarmonia formosana,"other insects, frass, pupae",False,training
+457879832,https://www.inaturalist.org/observations/255500503,dave_shenton,"(c) Dave Shenton, some rights reserved (CC BY)",CC-BY,Nemapogon clematella,"other insects, frass, pupae",False,training
+484260010,https://www.inaturalist.org/observations/269340805,swimjamie,"(c) Jamie O'Neill, some rights reserved (CC BY)",CC-BY,Enarmonia formosana,"other insects, frass, pupae",False,test
+484260034,https://www.inaturalist.org/observations/269340805,swimjamie,"(c) Jamie O'Neill, some rights reserved (CC BY)",CC-BY,Enarmonia formosana,"other insects, frass, pupae",False,test
+484908327,https://www.inaturalist.org/observations/269678216,swimjamie,"(c) Jamie O'Neill, some rights reserved (CC BY)",CC-BY,Enarmonia formosana,"other insects, frass, pupae",False,test
+484909567,https://www.inaturalist.org/observations/269678218,swimjamie,"(c) Jamie O'Neill, some rights reserved (CC BY)",CC-BY,Enarmonia formosana,"other insects, frass, pupae",False,test
+506052244,https://www.inaturalist.org/observations/281692508,dave_shenton,"(c) Dave Shenton, some rights reserved (CC BY)",CC-BY,Enarmonia formosana,"other insects, frass, pupae",False,training
+610901903,https://www.inaturalist.org/observations/336201966,damienxw,no rights reserved,CC0,Cactoblastis cactorum,"other insects, frass, pupae",False,training
+635940775,https://www.inaturalist.org/observations/348674918,swimjamie,"(c) Jamie O'Neill, some rights reserved (CC BY)",CC-BY,Enarmonia formosana,"other insects, frass, pupae",False,test
+649178341,https://www.inaturalist.org/observations/355982702,zee_z,"(c) Z, some rights reserved (CC BY)",CC-BY,Lepidoptera,"other insects, frass, pupae",False,training
+738937170,https://www.inaturalist.org/observations/402520537,swimjamie,"(c) Jamie O'Neill, some rights reserved (CC BY)",CC-BY,Cydia fagiglandana,"other insects, frass, pupae",False,test
+739853146,https://www.inaturalist.org/observations/402985973,cigazze,"(c) cigazze, some rights reserved (CC BY)",CC-BY,Cameraria,"other insects, frass, pupae",False,test
+750581753,https://www.inaturalist.org/observations/408340405,swimjamie,"(c) Jamie O'Neill, some rights reserved (CC BY)",CC-BY,Stigmella lemniscella,"other insects, frass, pupae",False,test
+776963591,https://www.inaturalist.org/observations/421385285,swabluu,no rights reserved,CC0,Chloridea virescens,"other insects, frass, pupae",False,threshold
+357061206,https://www.inaturalist.org/observations/202197188,damienxw,no rights reserved,CC0,Chrysodeixis eriosoma,"other insects, frass, pupae",False,training
+778391321,https://www.inaturalist.org/observations/422087588,vedantmhatre,"(c) vedant mhatre, some rights reserved (CC BY)",CC-BY,Glycine max,crop plants,False,training
+759107832,https://www.inaturalist.org/observations/412534762,ongzi,"(c) Ong Jyh Seng, some rights reserved (CC BY)",CC-BY,Glycine max,crop plants,False,training
+756753287,https://www.inaturalist.org/observations/411368093,tb_wildlife_photography,"(c) Troy B, some rights reserved (CC BY)",CC-BY,Glycine max,crop plants,False,threshold
+754009868,https://www.inaturalist.org/observations/410019683,abdul_hanif,"(c) Abdul Hanif Arromy, some rights reserved (CC BY)",CC-BY,Glycine max,crop plants,False,training
+747420329,https://www.inaturalist.org/observations/406786018,trscavo,"(c) Tom Scavo, some rights reserved (CC BY)",CC-BY,Glycine max,crop plants,False,training
+746998318,https://www.inaturalist.org/observations/406573765,blakesito,"(c) Carlos Domínguez-Rodríguez, some rights reserved (CC BY)",CC-BY,Glycine max,crop plants,False,training
+744042315,https://www.inaturalist.org/observations/405105459,diana1947,"(c) diana schwartz, some rights reserved (CC BY)",CC-BY,Glycine max,crop plants,False,training
+743068963,https://www.inaturalist.org/observations/404612607,nehcnaillil,no rights reserved,CC0,Glycine max,crop plants,False,test
+742209804,https://www.inaturalist.org/observations/404181346,sucker69420,"(c) sucker69420, some rights reserved (CC BY)",CC-BY,Glycine max,crop plants,False,training
+741863706,https://www.inaturalist.org/observations/404013684,trscavo,"(c) Tom Scavo, some rights reserved (CC BY)",CC-BY,Glycine max,crop plants,False,training
+737755350,https://www.inaturalist.org/observations/401929539,tbc_watanabe,"(c) WATANABE Hitoshi 渡辺仁, some rights reserved (CC BY)",CC-BY,Glycine max soja,crop plants,False,test
+737418199,https://www.inaturalist.org/observations/401742496,hildachan,"(c) Hilda Chan, some rights reserved (CC BY)",CC-BY,Glycine max soja,crop plants,False,training
+736225168,https://www.inaturalist.org/observations/401138824,kemper,no rights reserved,CC0,Glycine max,crop plants,False,test
+734156577,https://www.inaturalist.org/observations/400105835,re_nebel,"(c) りなべる, some rights reserved (CC BY)",CC-BY,Glycine max soja,crop plants,False,test
+733096291,https://www.inaturalist.org/observations/399567309,hildachan,"(c) Hilda Chan, some rights reserved (CC BY)",CC-BY,Glycine max,crop plants,False,training
+733051630,https://www.inaturalist.org/observations/399543270,mami_t_t,"(c) mami_t_t, some rights reserved (CC BY)",CC-BY,Glycine max soja,crop plants,False,training
+733036998,https://www.inaturalist.org/observations/399538956,tbc_watanabe,"(c) WATANABE Hitoshi 渡辺仁, some rights reserved (CC BY)",CC-BY,Glycine max soja,crop plants,False,test
+733035686,https://www.inaturalist.org/observations/399538926,tbc_watanabe,"(c) WATANABE Hitoshi 渡辺仁, some rights reserved (CC BY)",CC-BY,Glycine max soja,crop plants,False,test
+732859533,https://www.inaturalist.org/observations/399452684,rynxs,"(c) Ryan Sorrells, some rights reserved (CC BY)",CC-BY,Glycine max,crop plants,False,training
+732360980,https://www.inaturalist.org/observations/399184903,chiuluan,"(c) chiuluan, some rights reserved (CC BY)",CC-BY,Glycine max formosana,crop plants,False,test
+732360455,https://www.inaturalist.org/observations/399184897,chiuluan,"(c) chiuluan, some rights reserved (CC BY)",CC-BY,Glycine max formosana,crop plants,False,test
+732250611,https://www.inaturalist.org/observations/399130278,brewbooks,"(c) John Brew, some rights reserved (CC BY)",CC-BY,Glycine max,crop plants,False,training
+774110003,https://www.inaturalist.org/observations/419988541,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+773769814,https://www.inaturalist.org/observations/419822322,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+773769731,https://www.inaturalist.org/observations/419822296,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+773769518,https://www.inaturalist.org/observations/419822234,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+773769328,https://www.inaturalist.org/observations/419822100,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+773769172,https://www.inaturalist.org/observations/419822019,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+773768832,https://www.inaturalist.org/observations/419821804,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+773768616,https://www.inaturalist.org/observations/419821693,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+773768415,https://www.inaturalist.org/observations/419821566,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+773559591,https://www.inaturalist.org/observations/419717923,kaden_slone04,"(c) Kaden Slone, some rights reserved (CC BY)",CC-BY,Zea mays mays,crop plants,False,training
+771862601,https://www.inaturalist.org/observations/418893600,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+771860535,https://www.inaturalist.org/observations/418892674,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+771859984,https://www.inaturalist.org/observations/418892440,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+771858726,https://www.inaturalist.org/observations/418891901,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+770150425,https://www.inaturalist.org/observations/418045456,ongzi,"(c) Ong Jyh Seng, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,training
+769098407,https://www.inaturalist.org/observations/417523087,navin_sasikumar,"(c) Navin Sasikumar, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+760732595,https://www.inaturalist.org/observations/413356541,deerjacksonhu,"(c) 胡正恆(Jackson Hu), some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,training
+760562516,https://www.inaturalist.org/observations/413255718,bobo-x,"(c) Bożydar Sekrecki, some rights reserved (CC BY)",CC-BY,Zea mays,crop plants,False,test
+780013315,https://www.inaturalist.org/observations/422886560,maucalderon,"(c) Mauricio Calderón Cadena, some rights reserved (CC BY)",CC-BY,Gossypium hirsutum,crop plants,False,training
+777194345,https://www.inaturalist.org/observations/421498937,ablfabl,"(c) F. Bemmerlein-Lux, some rights reserved (CC BY)",CC-BY,Gossypium hirsutum,crop plants,False,test
+776882723,https://www.inaturalist.org/observations/421347936,nebrooks,"(c) nebrooks, some rights reserved (CC BY)",CC-BY,Gossypium hirsutum,crop plants,False,threshold
+776751348,https://www.inaturalist.org/observations/421284507,hare-brained,"(c) Mary, some rights reserved (CC BY)",CC-BY,Gossypium hirsutum,crop plants,False,training
+776250961,https://www.inaturalist.org/observations/421047438,stariplativky,no rights reserved,CC0,Gossypium hirsutum,crop plants,False,test
+773703621,https://www.inaturalist.org/observations/419789775,damienxw,no rights reserved,CC0,Gossypium hirsutum,crop plants,False,training
+769683373,https://www.inaturalist.org/observations/417813051,jmomydrz,"(c) Julie, some rights reserved (CC BY)",CC-BY,Gossypium hirsutum,crop plants,False,test
+768921400,https://www.inaturalist.org/observations/417429156,argonauta,"(c) Rosario Douglas, some rights reserved (CC BY)",CC-BY,Gossypium hirsutum,crop plants,False,test
+767592608,https://www.inaturalist.org/observations/416768308,sambiology,"(c) Sam Kieschnick, some rights reserved (CC BY)",CC-BY,Gossypium hirsutum,crop plants,False,test
+762011689,https://www.inaturalist.org/observations/413976034,artem_abdukakharov,"(c) Artem Abdukakharov, some rights reserved (CC BY)",CC-BY,Gossypium hirsutum,crop plants,False,test
+758872764,https://www.inaturalist.org/observations/412418659,xavi_caratachea,"(c) Xavier Alejandro Caratachea Navarro, some rights reserved (CC BY)",CC-BY,Gossypium hirsutum,crop plants,False,test
+756603244,https://www.inaturalist.org/observations/411295403,connlindajo,"(c) Linda Jo Conn, some rights reserved (CC BY)",CC-BY,Gossypium hirsutum,crop plants,False,test
+774831895,https://www.inaturalist.org/observations/420341128,mylan,"(c) My-Lan Le, some rights reserved (CC BY)",CC-BY,Phaseolus coccineus,crop plants,False,test
+774220841,https://www.inaturalist.org/observations/420043106,mylan,"(c) My-Lan Le, some rights reserved (CC BY)",CC-BY,Phaseolus coccineus,crop plants,False,test
+773500587,https://www.inaturalist.org/observations/419689018,walter_de_lima,"(c) The Great Walter, some rights reserved (CC BY)",CC-BY,Phaseolus vulgaris,crop plants,False,training
+772913760,https://www.inaturalist.org/observations/419402209,mylan,"(c) My-Lan Le, some rights reserved (CC BY)",CC-BY,Phaseolus vulgaris,crop plants,False,test
+772899934,https://www.inaturalist.org/observations/419395795,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Phaseolus vulgaris,crop plants,False,test
+772899748,https://www.inaturalist.org/observations/419395688,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Phaseolus vulgaris,crop plants,False,test
+772899008,https://www.inaturalist.org/observations/419395309,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Phaseolus vulgaris,crop plants,False,test
+772262673,https://www.inaturalist.org/observations/419086645,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Phaseolus vulgaris,crop plants,False,test
+772261629,https://www.inaturalist.org/observations/419086135,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Phaseolus vulgaris,crop plants,False,test
+772261413,https://www.inaturalist.org/observations/419086052,anderson_porto,"(c) Anderson C. Porto, some rights reserved (CC BY)",CC-BY,Phaseolus vulgaris,crop plants,False,test
+771917760,https://www.inaturalist.org/observations/418921497,walter_de_lima,"(c) The Great Walter, some rights reserved (CC BY)",CC-BY,Phaseolus vulgaris,crop plants,False,training
+769299403,https://www.inaturalist.org/observations/417616869,mitvij,"(c) Mitul and Vijul Singh, some rights reserved (CC BY)",CC-BY,Phaseolus vulgaris,crop plants,False,training
+779676069,https://www.inaturalist.org/observations/422723785,totalirus,"(c) totalirus, some rights reserved (CC BY)",CC-BY,Lumbricus terrestris,"slugs, worms, myriapods",False,test
+776881732,https://www.inaturalist.org/observations/421347561,zakqaryroy,"(c) Zakqary Roy, some rights reserved (CC BY)",CC-BY,Lumbricus terrestris,"slugs, worms, myriapods",False,test
+774507032,https://www.inaturalist.org/observations/420182091,cobrien207,no rights reserved,CC0,Lumbricus terrestris,"slugs, worms, myriapods",False,training
+774209088,https://www.inaturalist.org/observations/420037536,jdotstopclicking,"(c) JD DANIELS, some rights reserved (CC BY)",CC-BY,Lumbricus terrestris,"slugs, worms, myriapods",False,test
+773279396,https://www.inaturalist.org/observations/419579740,fredisoutside,"(c) Frédérique, some rights reserved (CC BY)",CC-BY,Lumbricus terrestris,"slugs, worms, myriapods",False,training
+772189225,https://www.inaturalist.org/observations/419058486,noskcaj55,"(c) Patrick Jackson, some rights reserved (CC BY)",CC-BY,Lumbricus terrestris,"slugs, worms, myriapods",False,test
+771403754,https://www.inaturalist.org/observations/418667559,griffin_0015,"(c) Griffin_0015, some rights reserved (CC BY)",CC-BY,Lumbricus terrestris,"slugs, worms, myriapods",False,test
+770142243,https://www.inaturalist.org/observations/418041148,fiwi_bird,"(c) Fiwi/Finn L., some rights reserved (CC BY)",CC-BY,Lumbricus terrestris,"slugs, worms, myriapods",False,threshold
+766780898,https://www.inaturalist.org/observations/416358908,sgtbird08,no rights reserved,CC0,Lumbricus terrestris,"slugs, worms, myriapods",False,test
+766713236,https://www.inaturalist.org/observations/416325419,hardy13,"(c) Bernhard Hildebrand, some rights reserved (CC BY)",CC-BY,Lumbricus terrestris,"slugs, worms, myriapods",False,test
+763887533,https://www.inaturalist.org/observations/414901390,pavelca,"(c) amy pavelchek, some rights reserved (CC BY)",CC-BY,Lumbricus terrestris,"slugs, worms, myriapods",False,test
+761898687,https://www.inaturalist.org/observations/413920464,blakemross,"(c) Blake Ross, some rights reserved (CC BY)",CC-BY,Lumbricus terrestris,"slugs, worms, myriapods",False,training
+779696441,https://www.inaturalist.org/observations/422730356,meaningful_name,no rights reserved,CC0,Ophyiulus pilosus,"slugs, worms, myriapods",False,test
+779674435,https://www.inaturalist.org/observations/422720994,charlieboult,"(c) charlieboult, some rights reserved (CC BY)",CC-BY,Cylindroiulus punctatus,"slugs, worms, myriapods",False,test
+779107264,https://www.inaturalist.org/observations/422433088,cameronfindlay,"(c) Cameron Findlay, some rights reserved (CC BY)",CC-BY,Tachypodoiulus niger,"slugs, worms, myriapods",False,training
+778309008,https://www.inaturalist.org/observations/422042118,natashataylor,"(c) Natasha Taylor, some rights reserved (CC BY)",CC-BY,Ommatoiulus moreleti,"slugs, worms, myriapods",False,threshold
+778180954,https://www.inaturalist.org/observations/421980496,nardognolo,"(c) Leonardo Rapisarda, some rights reserved (CC BY)",CC-BY,Pachyiulus flavipes,"slugs, worms, myriapods",False,test
+778087634,https://www.inaturalist.org/observations/421938215,henrymillerplants,"(c) Henry Miller, some rights reserved (CC BY)",CC-BY,Cylindroiulus punctatus,"slugs, worms, myriapods",False,test
+778087540,https://www.inaturalist.org/observations/421938213,henrymillerplants,"(c) Henry Miller, some rights reserved (CC BY)",CC-BY,Tachypodoiulus niger,"slugs, worms, myriapods",False,test
+778078421,https://www.inaturalist.org/observations/421930884,grysumi,"(c) S.R., some rights reserved (CC BY)",CC-BY,Ophyiulus pilosus,"slugs, worms, myriapods",False,training
+777991335,https://www.inaturalist.org/observations/421886849,ruseva,"(c) Vsevolod Rudyi, some rights reserved (CC BY)",CC-BY,Pachyiulus asiaeminoris,"slugs, worms, myriapods",False,training
+777764080,https://www.inaturalist.org/observations/421783199,josscarr,"(c) Joss Carr, some rights reserved (CC BY)",CC-BY,Choneiulus palmatus,"slugs, worms, myriapods",False,training
+777435924,https://www.inaturalist.org/observations/421616984,adam84316,no rights reserved,CC0,Blaniulus guttulatus,"slugs, worms, myriapods",False,test
+777294433,https://www.inaturalist.org/observations/421546544,henrymillerplants,"(c) Henry Miller, some rights reserved (CC BY)",CC-BY,Tachypodoiulus niger,"slugs, worms, myriapods",False,test
+779922312,https://www.inaturalist.org/observations/422843123,ovosapiens,"(c) Clara Veiga-Rilo, some rights reserved (CC BY)",CC-BY,Limax maximus,"slugs, worms, myriapods",False,test
+779914441,https://www.inaturalist.org/observations/422838719,ovosapiens,"(c) Clara Veiga-Rilo, some rights reserved (CC BY)",CC-BY,Limax maximus,"slugs, worms, myriapods",False,test
+779823355,https://www.inaturalist.org/observations/422793400,crellow,"(c) Nathan Odgers, some rights reserved (CC BY)",CC-BY,Limax maximus,"slugs, worms, myriapods",False,training
+779652743,https://www.inaturalist.org/observations/422708042,robin_dive_diva,"(c) Robin White, some rights reserved (CC BY)",CC-BY,Limax maximus,"slugs, worms, myriapods",False,test
+779615050,https://www.inaturalist.org/observations/422689637,nugn,"(c) Hugh Chan, some rights reserved (CC BY)",CC-BY,Limax maximus,"slugs, worms, myriapods",False,threshold
+779209482,https://www.inaturalist.org/observations/422487275,pileated,"(c) Casey H. Richart, some rights reserved (CC BY)",CC-BY,Limax maximus,"slugs, worms, myriapods",False,test
+778087132,https://www.inaturalist.org/observations/421938206,henrymillerplants,"(c) Henry Miller, some rights reserved (CC BY)",CC-BY,Limax maximus,"slugs, worms, myriapods",False,test
+778076074,https://www.inaturalist.org/observations/421931033,rudolphous,"(c) Michel Langeveld, some rights reserved (CC BY)",CC-BY,Limax maximus,"slugs, worms, myriapods",False,test
+777928753,https://www.inaturalist.org/observations/421856404,eamonn_c,"(c) Eamonn Culhane, some rights reserved (CC BY)",CC-BY,Limax maximus,"slugs, worms, myriapods",False,threshold
+777766439,https://www.inaturalist.org/observations/421778725,andrew_poad,"(c) Andrew Poad, some rights reserved (CC BY)",CC-BY,Limax maximus,"slugs, worms, myriapods",False,training
+777693299,https://www.inaturalist.org/observations/421769328,josscarr,"(c) Joss Carr, some rights reserved (CC BY)",CC-BY,Limax maximus,"slugs, worms, myriapods",False,training
+776320600,https://www.inaturalist.org/observations/421080429,bobglen,"(c) Bob, some rights reserved (CC BY)",CC-BY,Limax maximus,"slugs, worms, myriapods",False,training
+780027230,https://www.inaturalist.org/observations/422893062,acnestis,"(c) Angus Campbell, some rights reserved (CC BY)",CC-BY,Cormocephalus rubriceps,"slugs, worms, myriapods",False,training
+780013759,https://www.inaturalist.org/observations/422886493,louis_aureglia,"(c) Louis Aureglia, some rights reserved (CC BY)",CC-BY,Scolopendra cingulata,"slugs, worms, myriapods",False,training
+779994806,https://www.inaturalist.org/observations/422877058,vasco_fonseca,"(c) Vasco Henrique Oliveira Fonseca, some rights reserved (CC BY)",CC-BY,Scutigera coleoptrata,"slugs, worms, myriapods",False,training
+779819486,https://www.inaturalist.org/observations/422791334,pcaseirito,no rights reserved,CC0,Scutigera coleoptrata,"slugs, worms, myriapods",False,test
+779583099,https://www.inaturalist.org/observations/422682247,letiziaw,"(c) Letizia Weichgrebe, some rights reserved (CC BY)",CC-BY,Orphnaeus brevilabiatus,"slugs, worms, myriapods",False,training
+779533920,https://www.inaturalist.org/observations/422646142,conebread,no rights reserved,CC0,Scutigera coleoptrata,"slugs, worms, myriapods",False,test
+779163165,https://www.inaturalist.org/observations/422461447,louis_aureglia,"(c) Louis Aureglia, some rights reserved (CC BY)",CC-BY,Henia vesuviana,"slugs, worms, myriapods",False,training
+779130270,https://www.inaturalist.org/observations/422444075,cjoynson,no rights reserved,CC0,Geophilus flavus,"slugs, worms, myriapods",False,test
+779108531,https://www.inaturalist.org/observations/422433552,cameronfindlay,"(c) Cameron Findlay, some rights reserved (CC BY)",CC-BY,Lithobius melanops,"slugs, worms, myriapods",False,training
+778983562,https://www.inaturalist.org/observations/422372655,unipon,"(c) unipon, some rights reserved (CC BY)",CC-BY,Scolopendra japonica,"slugs, worms, myriapods",False,test
+778809096,https://www.inaturalist.org/observations/422287999,yolandamleon,no rights reserved,CC0,Scolopendra alternans,"slugs, worms, myriapods",False,test
+778807858,https://www.inaturalist.org/observations/422287983,unipon,"(c) unipon, some rights reserved (CC BY)",CC-BY,Scolopendra japonica,"slugs, worms, myriapods",False,test
+780144132,https://www.inaturalist.org/observations/422950458,logvbiology,no rights reserved,CC0,Ariolimax columbianus,"slugs, worms, myriapods",False,test
+779981500,https://www.inaturalist.org/observations/422870278,ac7396,no rights reserved,CC0,Ariolimax columbianus,"slugs, worms, myriapods",False,test
+779659105,https://www.inaturalist.org/observations/422712173,tim-johnson,"(c) Tim Johnson, some rights reserved (CC BY)",CC-BY,Arion intermedius,"slugs, worms, myriapods",False,training
+779611435,https://www.inaturalist.org/observations/422687529,drizard,no rights reserved,CC0,Ariolimax columbianus,"slugs, worms, myriapods",False,test
+779386371,https://www.inaturalist.org/observations/422573662,giantcicada,"(c) giantcicada, some rights reserved (CC BY)",CC-BY,Ariolimax columbianus,"slugs, worms, myriapods",False,training
+779269697,https://www.inaturalist.org/observations/422518444,henrymillerplants,"(c) Henry Miller, some rights reserved (CC BY)",CC-BY,Arion hortensis,"slugs, worms, myriapods",False,test
+779210499,https://www.inaturalist.org/observations/422487314,pileated,"(c) Casey H. Richart, some rights reserved (CC BY)",CC-BY,Ariolimax columbianus,"slugs, worms, myriapods",False,test
+779210441,https://www.inaturalist.org/observations/422487311,pileated,"(c) Casey H. Richart, some rights reserved (CC BY)",CC-BY,Ariolimax columbianus,"slugs, worms, myriapods",False,test
+779210340,https://www.inaturalist.org/observations/422487309,pileated,"(c) Casey H. Richart, some rights reserved (CC BY)",CC-BY,Ariolimax columbianus,"slugs, worms, myriapods",False,test
+779210291,https://www.inaturalist.org/observations/422487306,pileated,"(c) Casey H. Richart, some rights reserved (CC BY)",CC-BY,Ariolimax columbianus,"slugs, worms, myriapods",False,test
+779209965,https://www.inaturalist.org/observations/422487293,pileated,"(c) Casey H. Richart, some rights reserved (CC BY)",CC-BY,Ariolimax columbianus,"slugs, worms, myriapods",False,test
+779209424,https://www.inaturalist.org/observations/422487278,pileated,"(c) Casey H. Richart, some rights reserved (CC BY)",CC-BY,Prophysaon dubium,"slugs, worms, myriapods",False,test
+779738458,https://www.inaturalist.org/observations/422749698,geosesarma,"(c) geosesarma, some rights reserved (CC BY)",CC-BY,Bimastos heimburgeri,"slugs, worms, myriapods",False,training
+779738418,https://www.inaturalist.org/observations/422749684,geosesarma,"(c) geosesarma, some rights reserved (CC BY)",CC-BY,Bimastos heimburgeri,"slugs, worms, myriapods",False,training
+779634857,https://www.inaturalist.org/observations/422699073,chimpers,"(c) Hubert, some rights reserved (CC BY)",CC-BY,Eiseniella tetraedra,"slugs, worms, myriapods",False,training
+779354412,https://www.inaturalist.org/observations/422557552,pholroyd,"(c) P Holroyd, some rights reserved (CC BY)",CC-BY,Eisenia fetida,"slugs, worms, myriapods",False,training
+778561931,https://www.inaturalist.org/observations/422182309,murderspagurder,"(c) Jonas V., some rights reserved (CC BY)",CC-BY,Bimastos eiseni,"slugs, worms, myriapods",False,training
+778163624,https://www.inaturalist.org/observations/421972873,geosesarma,"(c) geosesarma, some rights reserved (CC BY)",CC-BY,Lumbricus rubellus,"slugs, worms, myriapods",False,training
+776190042,https://www.inaturalist.org/observations/421016328,underthesea,"(c) underthesea, some rights reserved (CC BY)",CC-BY,Metaphire schmardae,"slugs, worms, myriapods",False,training
+775993685,https://www.inaturalist.org/observations/420915814,arthrop0denthus1ast,"(c) krickard0505, some rights reserved (CC BY)",CC-BY,Aporrectodea longa,"slugs, worms, myriapods",False,test
+775971079,https://www.inaturalist.org/observations/420904594,griffin_0015,"(c) Griffin_0015, some rights reserved (CC BY)",CC-BY,Diplocardia,"slugs, worms, myriapods",False,test
+775475037,https://www.inaturalist.org/observations/420666343,arthrop0denthus1ast,"(c) krickard0505, some rights reserved (CC BY)",CC-BY,Aporrectodea longa,"slugs, worms, myriapods",False,test

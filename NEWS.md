@@ -1,3 +1,12 @@
+# LepiVisionR 0.5.0
+
+* The network was trained again with 194 open photographs of caterpillars on soil, pavement, cloth, containers, hands, wood and plants, and 62 without caterpillars (iNaturalist, CC0 and CC BY). Same size and same speed.
+* In 219 open photographs by 164 other people, kept out of training, it found 182 of 219 caterpillars (83%, 95% CI 78 to 88%). The network of version 0.4.0 found 100 (46%), with the same number of false marks.
+* It also matched or exceeded version 0.4.0 in the three earlier sets, without having seen any of them in training: 52 of 62 caterpillars on potted soybean, 34 of 42 in several crops (28 before) and 95 of 106 in the field (93 before).
+* Mean absolute error of length is 1.7% (1.8% before), with 54 of 54 outlines accepted.
+* Known weakness: in photographs without caterpillars, 47 of 130 had a false mark (33 before), mostly adult moths, slugs, earthworms and millipedes.
+* `score` was calibrated again. Scores are not comparable with those of earlier versions.
+
 # LepiVisionR 0.4.0
 
 * Scale without a reference in the photograph. `photo_scale()` reads the focus position that the camera writes in the file and turns it into pixels per millimetre. Use it with `analyze_larvae(calibration = "photo")`. The lens of the study (iPhone 8, rear camera) is built in. In 52 caterpillars, with each series left out, length in millimetres differed by 6.3% on average from the one obtained with the pot.

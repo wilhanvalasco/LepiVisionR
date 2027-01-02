@@ -87,7 +87,7 @@ export_results(lote, "resultados", what = c("xlsx", "images", "report", "pdf"), 
 
 ## Limitações
 
-A rede foi testada só em fotos que ficaram fora do treino: 84% das lagartas encontradas e 90% das marcações corretas em soja em vaso (62 lagartas, uma câmera, uma manhã), 67% e 100% em 41 imagens de várias culturas, 88% e 86% em 300 fotos de lavoura de soja de um conjunto público. As lagartas muito pequenas e as verde-claras são as que mais passam sem marca. As seis fotos que acompanham o pacote fizeram parte do treino do modelo final, por isso mostram como ele funciona, e não o seu desempenho.
+A rede foi testada só em fotos que nunca viu no treino: 84% das lagartas encontradas e 88% das marcações corretas em soja em vaso (62 lagartas, uma câmera, uma manhã), 81% e 97% em 41 imagens de várias culturas, 90% e 89% em 300 fotos de lavoura de soja de um conjunto público, 83% e 88% em 219 fotos abertas de 164 pessoas, sobre solo, piso, tecido, recipiente, mão, madeira e planta. As lagartas muito pequenas e as que estão sobre solo nu são as que mais passam sem marca. Em fotos sem lagarta, 47 de 130 tiveram marca falsa, a maioria em mariposas adultas, lesmas, minhocas e piolhos-de-cobra.
 
 Com a região certa, o comprimento diferiu da referência em 1,8% na média (54 contornos aceitos pelo pacote). A referência foi traçada na imagem com assistência de inteligência artificial, sem paquímetro. Em milímetros, a escala é a maior fonte de erro.
 

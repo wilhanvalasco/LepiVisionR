@@ -46,23 +46,26 @@ Results on photographs kept out of training. A mark is correct when it overlaps 
 
 | Photographs | Caterpillars | Found | Marks correct |
 |---|---|---|---|
-| Potted soybean, each series left out (60) | 62 | 84% (95% CI 70 to 95%) | 90% (83 to 96%) |
-| Several crops, six groups (41) | 42 | 67% (51 to 81%) | 100% |
-| Soybean field, public set (300) | 106 | 88% (78 to 96%) | 86% (77 to 93%) |
+| Potted soybean (60) | 62 | 84% (95% CI 70 to 95%) | 88% (80 to 96%) |
+| Several crops (41) | 42 | 81% (69 to 93%) | 97% (91 to 100%) |
+| Soybean field, public set (300) | 106 | 90% (83 to 96%) | 89% (82 to 95%) |
+| Open photographs by 164 people: soil, pavement, cloth, containers, hands, wood, plants (219) | 219 | 83% (78 to 88%) | 88% (82 to 92%) |
+
+These are results of the network shipped in the package, which saw none of these photographs in training. Soil is the hardest background (7 of 14 found). In 130 open photographs without caterpillars, 47 had at least one false mark, mostly adult moths, slugs, earthworms and millipedes.
 
 The random forest of version 0.2.0 found 56% on potted soybean and 16% in the field. It is still available with `model = "forest"`.
 
-Given the right region, length differed from the reference by 1.8% on average, with a bias of -0.1% (54 outlines). That reference was traced on the image with artificial intelligence assistance, not with callipers. **Review every image.**
+Given the right region, length differed from the reference by 1.7% on average, with a bias of -0.5% (54 outlines). That reference was traced on the image with artificial intelligence assistance, not with callipers. **Review every image.**
 
 Without a reference in the photograph, scale from the focus of the camera gave lengths in millimetres that differed by 6.3% on average (95% CI 4.4 to 8.3%) from those obtained with the pot, in 52 caterpillars with each series left out. It needs the original file, not cropped, focused on the caterpillar. The iPhone 8 rear camera is built in, and other phones need `calibrate_phone()` once. Both scales rest on an assumed pot diameter of 200 mm.
 
 The package does not identify species, estimate instars or recommend control.
 
-The network was trained with 60 photographs by the author, 41 images from several crops, and the public sets of [Tetila et al. (2024)](https://doi.org/10.1016/j.atech.2024.100405) and [Obasekore et al. (2023)](https://doi.org/10.3390/s23063147). The third-party photographs are not redistributed.
+The network was trained with the public sets of [Tetila et al. (2024)](https://doi.org/10.1016/j.atech.2024.100405) and [Obasekore et al. (2023)](https://doi.org/10.3390/s23063147). It also used 256 open photographs from iNaturalist (CC0 and CC BY), listed with author and licence in `data-raw/network/open_photographs.csv`. The third-party photographs are not redistributed.
 
 ## Português
 
-Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e classifica por tamanho. Use `LepiVisionR::run_app()` e escolha PT. O aplicativo tem as abas Analisar, Lote, Relatório e Exportar, com fotografias reais de exemplo. Em fotos fora do treino, encontrou 84% das lagartas em soja em vaso (90% das marcações corretas) e 88% em lavoura (86% corretas). Para fotos sem vaso nem régua, `calibration = "photo"` estima a escala pelo foco da câmera (iPhone 8 já calibrado, outros celulares com `calibrate_phone()`), com diferença média de 6,3% em relação ao vaso. O arquivo precisa ser o original, sem recorte. Revise cada imagem no aplicativo. Guia completo em `vignette("guia-em-portugues")` e no [manual ilustrado](https://wilhanvalasco.github.io/LepiVisionR/manual.html).
+Localiza lagartas em fotografias, contorna o corpo, mede pela linha central e classifica por tamanho. Use `LepiVisionR::run_app()` e escolha PT. O aplicativo tem as abas Analisar, Lote, Relatório e Exportar, com fotografias reais de exemplo. Em fotos fora do treino, encontrou 84% das lagartas em soja em vaso (88% das marcações corretas), 90% em lavoura (89% corretas) e 83% em 219 fotos abertas sobre solo, piso, tecido, mão e planta (88% corretas). Em fotos sem lagarta, 47 de 130 tiveram marca falsa, a maioria em mariposas adultas, lesmas e minhocas. Para fotos sem vaso nem régua, `calibration = "photo"` estima a escala pelo foco da câmera (iPhone 8 já calibrado, outros celulares com `calibrate_phone()`), com diferença média de 6,3% em relação ao vaso. O arquivo precisa ser o original, sem recorte. Revise cada imagem no aplicativo. Guia completo em `vignette("guia-em-portugues")` e no [manual ilustrado](https://wilhanvalasco.github.io/LepiVisionR/manual.html).
 
 ## Author
 

@@ -5,7 +5,7 @@ ns <- asNamespace("LepiVisionR")
 tr <- list(
   tab1 = c("Analyse", "Analisar"), tab2 = c("Batch", "Lote"), tab3 = c("Report", "Relat\u00f3rio"), tab4 = c("Export", "Exportar"),
   upload = c("Photographs", "Fotografias"), browse = c("Choose", "Escolher"), none = c("JPG, PNG, TIFF, HEIC", "JPG, PNG, TIFF, HEIC"),
-  example = c("Or open a study photograph, which was part of the training", "Ou abra uma foto do estudo, que fez parte do treino"), ex1 = c("Easy", "F\u00e1cil"), ex2 = c("Intermediate", "Intermedi\u00e1ria"), ex3 = c("Difficult", "Dif\u00edcil"), exbatch = c("Load a batch from the study", "Carregar um lote do estudo"),
+  example = c("Or open a study photograph, not used in training", "Ou abra uma foto do estudo, que não entrou no treino"), ex1 = c("Easy", "F\u00e1cil"), ex2 = c("Intermediate", "Intermedi\u00e1ria"), ex3 = c("Difficult", "Dif\u00edcil"), exbatch = c("Load a batch from the study", "Carregar um lote do estudo"),
   folder = c("Choose a whole folder", "Escolher uma pasta inteira"), again = c("Process again", "Processar de novo"), again_h = c("Tick photographs to process only those. With none ticked, it takes the ones that failed or are waiting.", "Marque fotografias para processar s\u00f3 essas. Sem nenhuma marcada, entram as que falharam ou est\u00e3o aguardando."), tick = c("Select", "Selecionar"), run = c("Find and measure", "Localizar e medir"), runall = c("Process batch", "Processar lote"),
   scheme = c("Size classes", "Classes de tamanho"), grdc = c("GRDC: 7 and 23 mm", "GRDC: 7 e 23 mm"), embrapa = c("Embrapa: 15 mm", "Embrapa: 15 mm"), custom = c("My own limits", "Meus limites"),
   lim = c("Limits in mm, separated by ;", "Limites em mm, separados por ;"), cal = c("Scale", "Escala"),
