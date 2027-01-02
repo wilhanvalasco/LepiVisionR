@@ -91,7 +91,7 @@ não interrompe as outras.
 ``` r
 
 f <- c(system.file("extdata", "leaf.jpg", package = "lepiVisionR"), "ausente.jpg")
-lote <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
+lote <- analyze_larvae(f, calibration = 2.88, quiet = TRUE)
 lote$images[, c("image", "n_larvae", "status")]
 #>         image n_larvae status
 #> 1    leaf.jpg        1     ok

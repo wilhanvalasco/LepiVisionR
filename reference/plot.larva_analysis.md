@@ -57,7 +57,7 @@ plot(
 
 ``` r
 f <- system.file("extdata", "leaf.jpg", package = "lepiVisionR")
-res <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
+res <- analyze_larvae(f, calibration = 2.88, quiet = TRUE)
 plot(res)
 
 plot(res, type = "sizes")

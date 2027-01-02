@@ -87,8 +87,8 @@ caterpillar), `images`, `shapes` (contours and midlines), `scheme` and
 
 ``` r
 f <- system.file("extdata", "leaf.jpg", package = "lepiVisionR")
-res <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
+res <- analyze_larvae(f, calibration = 2.88, quiet = TRUE)
 res$results[, c("larva_id", "length_mm", "size_class")]
 #>   larva_id length_mm size_class
-#> 1 leaf_L01     32.72      large
+#> 1 leaf_L01     32.88      large
 ```

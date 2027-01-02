@@ -92,7 +92,7 @@ not stop the others.
 ``` r
 
 f <- c(system.file("extdata", "leaf.jpg", package = "lepiVisionR"), "missing.jpg")
-batch <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
+batch <- analyze_larvae(f, calibration = 2.88, quiet = TRUE)
 batch$images[, c("image", "n_larvae", "status")]
 #>         image n_larvae status
 #> 1    leaf.jpg        1     ok
