@@ -21,10 +21,9 @@ Runs \code{\link[=analyze_larvae]{analyze_larvae()}} on chosen photographs of an
 The other photographs are not touched.
 }
 \examples{
-f <- list.files(system.file("extdata", "photos", package = "lepiVisionR"),
-                "jpg$", full.names = TRUE)
+f <- system.file("extdata", "leaf.jpg", package = "lepiVisionR")
 \donttest{
-res <- analyze_larvae(f[1:2], quiet = TRUE)
-res <- reprocess_larvae(res, basename(f[1]), threshold = 0.4, quiet = TRUE)
+res <- analyze_larvae(f, quiet = TRUE)
+res <- reprocess_larvae(res, "leaf.jpg", threshold = 0.4, quiet = TRUE)
 }
 }
