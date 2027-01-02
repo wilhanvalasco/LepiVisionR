@@ -1,0 +1,20 @@
+Components of lepiVisionR
+
+R code, application, documentation, tests and example photographs
+  Copyright Wilhan Valasco dos Santos. License: GPL (>= 3).
+
+Network weights (R/sysdata.rda)
+  Trained by Wilhan Valasco dos Santos. The encoder was started from the
+  MobileNetV2 weights 'mobilenetv2_100_ra-b33bc2c4' distributed with the Python
+  library 'timm' (https://github.com/huggingface/pytorch-image-models),
+  copyright Ross Wightman, Apache License 2.0
+  (https://www.apache.org/licenses/LICENSE-2.0). The weights were changed by
+  further training and converted to 8-bit integers.
+  The scripts that produced them are in the folder data-raw/network of
+  https://github.com/wilhanvalasco/LepiVisionR
+
+Training images
+  None is included in the package. They came from Tetila et al. (2024)
+  <doi:10.1016/j.atech.2024.100405>, Obasekore et al. (2023)
+  <doi:10.3390/s23063147> and iNaturalist (CC0 and CC BY), listed with author
+  and licence in data-raw/network/open_photographs.csv of the same repository.

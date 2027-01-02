@@ -14,17 +14,17 @@ Locates caterpillars on photographs of plants, outlines each one, measures the b
 Useful links:
 \itemize{
   \item \url{https://wilhanvalasco.github.io/LepiVisionR/}
-  \item \url{https://github.com/wilhanvalasco/lepiVisionR}
-  \item Report bugs at \url{https://github.com/wilhanvalasco/lepiVisionR/issues}
+  \item \url{https://github.com/wilhanvalasco/LepiVisionR}
+  \item Report bugs at \url{https://github.com/wilhanvalasco/LepiVisionR/issues}
 }
 
 }
 \author{
 \strong{Maintainer}: Wilhan Valasco dos Santos \email{wilhanvalasco@hotmail.com} (\href{https://orcid.org/0000-0002-6533-2407}{ORCID}) [copyright holder]
 
-Authors:
+Other contributors:
 \itemize{
-  \item Wilhan Valasco dos Santos \email{wilhanvalasco@hotmail.com} (\href{https://orcid.org/0000-0002-6533-2407}{ORCID}) [copyright holder]
+  \item Ross Wightman (initial encoder weights, from the Python library 'timm') [contributor, copyright holder]
 }
 
 }

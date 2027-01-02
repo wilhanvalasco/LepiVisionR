@@ -3,7 +3,7 @@
 * The package is now called lepiVisionR, with a lowercase first letter. Replace `library(LepiVisionR)` with `library(lepiVisionR)`.
 * `run_app()` no longer shows "a character vector argument expected" before a photograph is chosen (R 4.4 and earlier).
 * Smaller package, prepared for CRAN: five example photographs instead of six.
-* The network and its results are those of version 0.5.0.
+* The network and its results are those of version 0.5.0. The file `COPYRIGHTS` states the origin of its initial weights.
 
 # LepiVisionR 0.5.0
 

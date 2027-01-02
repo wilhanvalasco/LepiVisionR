@@ -1,3 +1,3 @@
 bibentry("Manual", title = "lepiVisionR: Detection and Size Measurement of Caterpillars from Photographs",
   author = person("Wilhan", "Valasco dos Santos"), year = "2027", note = "R package version 0.6.0",
-  url = "https://github.com/wilhanvalasco/lepiVisionR")
+  url = "https://github.com/wilhanvalasco/LepiVisionR")

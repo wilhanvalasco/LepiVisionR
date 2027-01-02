@@ -17,7 +17,10 @@ jobs:
           - {os: macos-latest, r: 'release'}
           - {os: windows-latest, r: 'release'}
           - {os: windows-latest, r: 'devel'}
-    env: {GITHUB_PAT: "${{ secrets.GITHUB_TOKEN }}"}
+    env:
+      GITHUB_PAT: "${{ secrets.GITHUB_TOKEN }}"
+      _R_CHECK_CRAN_INCOMING_: "true"
+      _R_CHECK_CRAN_INCOMING_REMOTE_: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: r-lib/actions/setup-pandoc@v2

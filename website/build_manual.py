@@ -110,14 +110,14 @@ S.append(('funcoes','Referência das funções','Function reference',
   ['<a href="reference/run_app.html"><code>run_app()</code></a>',('Abre o aplicativo','Opens the application')]])
  +p('A documentação de cada função traz argumentos, valores e exemplos.','The page of each function gives arguments, values and examples.')))
 S.append(('citacao','Citação','Citation',
- f'<p class="cite">Valasco dos Santos, W. (2026). <em>lepiVisionR: Detection and size measurement of caterpillars from photographs</em> (R package version {V["version"]}). https://github.com/wilhanvalasco/lepiVisionR</p>'+code('citation("lepiVisionR")')))
+ f'<p class="cite">Valasco dos Santos, W. (2026). <em>lepiVisionR: Detection and size measurement of caterpillars from photographs</em> (R package version {V["version"]}). https://github.com/wilhanvalasco/LepiVisionR</p>'+code('citation("lepiVisionR")')))
 S.append(('novidades','Novidades','Changelog',V['news']+'<p><a href="news/index.html">'+b('Histórico completo','Full history')+'</a></p>'))
 nav=''.join(f'<a href="#{i}">{b(a,c)}</a>' for i,a,c,_ in S);sec=''.join(f'<section id="{i}"><h2>{b(a,c)}</h2>{t}</section>' for i,a,c,t in S)
 idx=open(os.path.join(os.path.dirname(__file__),'index.html')).read();mark=re.search(r'<a class="mark".*?</a>',idx,re.S).group(0).replace('href="#inicio"','href="index.html"');boot=re.search(r'<script>try\{.*?</script>',idx,re.S).group(0)
 open(os.path.join(os.path.dirname(__file__),'manual.html'),'w').write(f'''<!doctype html>
 <html lang="pt-BR" data-l="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>lepiVisionR: manual</title>
 <meta name="description" content="Manual do lepiVisionR em português e inglês: instalação, uso, aplicativo, lote e metodologia."><link rel="icon" type="image/svg+xml" href="assets/mark.svg">{boot}<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/manual.css"></head>
-<body class="man"><header class="on">{mark}<nav aria-label="Principal"><a href="index.html">{b("Início","Home")}</a><a href="index.html#testar">{b("Testar","Try it")}</a><a href="https://github.com/wilhanvalasco/lepiVisionR">GitHub</a></nav>
+<body class="man"><header class="on">{mark}<nav aria-label="Principal"><a href="index.html">{b("Início","Home")}</a><a href="index.html#testar">{b("Testar","Try it")}</a><a href="https://github.com/wilhanvalasco/LepiVisionR">GitHub</a></nav>
 <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set="pt" aria-label="Português">PT</button><button type="button" data-set="en" aria-label="English">EN</button></div></header>
 <div class="book"><aside><details open><summary>{b("Conteúdo","Contents")}</summary><div class="toc">{nav}</div></details></aside><main>{sec}</main></div>
 <script src="assets/manual.js" defer></script></body></html>''')

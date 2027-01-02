@@ -3,10 +3,13 @@ Type: Package
 Title: Detection and Size Measurement of Caterpillars from Photographs
 Version: 0.6.0
 Date: 2027-01-02
-Authors@R:
+Authors@R: c(
     person(given = c("Wilhan", "Valasco"), family = "dos Santos",
            email = "wilhanvalasco@hotmail.com", role = c("aut", "cre", "cph"),
-           comment = c(ORCID = "0000-0002-6533-2407"))
+           comment = c(ORCID = "0000-0002-6533-2407")),
+    person(given = "Ross", family = "Wightman", role = c("ctb", "cph"),
+           comment = "initial encoder weights, from the Python library 'timm'"))
+Copyright: See the file inst/COPYRIGHTS for the origin of each component.
 Description: Locates caterpillars on photographs of plants, outlines each one,
     measures the body along its curved midline and assigns a size class with
     limits taken from published scouting guides or set by the user. Detection
@@ -43,7 +46,7 @@ VignetteBuilder: knitr
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 URL: https://wilhanvalasco.github.io/LepiVisionR/,
-    https://github.com/wilhanvalasco/lepiVisionR
-BugReports: https://github.com/wilhanvalasco/lepiVisionR/issues
+    https://github.com/wilhanvalasco/LepiVisionR
+BugReports: https://github.com/wilhanvalasco/LepiVisionR/issues
 NeedsCompilation: no
 Config/roxygen2/version: 8.1.0
