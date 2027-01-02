@@ -2,13 +2,13 @@
 
 ## Measure one photograph
 
-The package ships six real photographs from the study, from easy to very
+The package ships five real photographs from the study, from easy to
 difficult. Every line below can be run.
 
 ``` r
 
-library(LepiVisionR)
-photos <- system.file("extdata", "photos", package = "LepiVisionR")
+library(lepiVisionR)
+photos <- system.file("extdata", "photos", package = "lepiVisionR")
 scale <- read.csv(file.path(photos, "scale.csv"))
 res <- analyze_larvae(file.path(photos, "1_easy.jpg"), calibration = scale$px_per_mm[1], quiet = TRUE)
 res
@@ -91,13 +91,12 @@ not stop the others.
 
 ``` r
 
-f <- file.path(photos, c("2_intermediate.jpg", "5_brown.jpg", "missing.jpg"))
-batch <- analyze_larvae(f, calibration = 10, quiet = TRUE)
+f <- c(system.file("extdata", "leaf.jpg", package = "lepiVisionR"), "missing.jpg")
+batch <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
 batch$images[, c("image", "n_larvae", "status")]
-#>                image n_larvae status
-#> 1 2_intermediate.jpg        1     ok
-#> 2        5_brown.jpg        1     ok
-#> 3        missing.jpg       NA failed
+#>         image n_larvae status
+#> 1    leaf.jpg        1     ok
+#> 2 missing.jpg       NA failed
 ```
 
 [`reprocess_larvae()`](https://wilhanvalasco.github.io/LepiVisionR/reference/reprocess_larvae.md)
@@ -131,7 +130,7 @@ caterpillars and those on bare soil are the ones most often missed. In
 photographs without caterpillars, 47 of 130 had a false mark, mostly
 adult moths, slugs, earthworms and millipedes.
 
-Given the right region, length differed from the reference by 1.8% on
+Given the right region, length differed from the reference by 1.7% on
 average (54 outlines accepted by the package). The reference was traced
 on the image with artificial intelligence assistance, not with
 callipers. In millimetres, the scale is the largest source of error.

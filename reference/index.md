@@ -18,6 +18,6 @@
 - [`reprocess_larvae()`](https://wilhanvalasco.github.io/LepiVisionR/reference/reprocess_larvae.md)
   : Analyse some photographs of a batch again
 - [`run_app()`](https://wilhanvalasco.github.io/LepiVisionR/reference/run_app.md)
-  : Open the LepiVisionR application
+  : Open the lepiVisionR application
 - [`size_scheme()`](https://wilhanvalasco.github.io/LepiVisionR/reference/size_scheme.md)
   : Size-class schemes

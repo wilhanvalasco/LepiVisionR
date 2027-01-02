@@ -1,4 +1,4 @@
-# Open the LepiVisionR application
+# Open the lepiVisionR application
 
 Local, bilingual (English and Portuguese) interface: upload photographs,
 inspect and correct detections, calibrate, classify by size and export.

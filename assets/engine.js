@@ -1,4 +1,4 @@
-/* LepiVisionR detector and measurement, ported from the R package (R/image.R, detect.R, segment.R, midline.R).
+/* lepiVisionR detector and measurement, ported from the R package (R/image.R, detect.R, segment.R, midline.R).
    Runs in a Web Worker; the photograph never leaves the visitor's computer. Arrays are indexed x + y * w. */
 (function (root) {
 'use strict';

@@ -53,7 +53,7 @@ which accepts `calibration = "photo"`.
 ## Examples
 
 ``` r
-f <- system.file("extdata", "photos", "1_easy.jpg", package = "LepiVisionR")
+f <- system.file("extdata", "photos", "1_easy.jpg", package = "lepiVisionR")
 photo_scale(f) # the examples were stripped of camera data
 #>        image lens focus_position px_per_mm cv source                    reason
 #> 1 1_easy.jpg <NA>             NA        NA NA   none no focus data in the file

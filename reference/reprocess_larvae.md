@@ -35,7 +35,8 @@ The updated `larva_analysis` object.
 ## Examples
 
 ``` r
-f <- list.files(system.file("extdata", "photos", package = "LepiVisionR"), "jpg$", full.names = TRUE)
+f <- list.files(system.file("extdata", "photos", package = "lepiVisionR"),
+                "jpg$", full.names = TRUE)
 # \donttest{
 res <- analyze_larvae(f[1:2], quiet = TRUE)
 res <- reprocess_larvae(res, basename(f[1]), threshold = 0.4, quiet = TRUE)

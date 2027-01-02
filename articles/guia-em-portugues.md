@@ -2,13 +2,13 @@
 
 ## Medir uma fotografia
 
-O pacote traz seis fotografias reais do estudo, de fácil a muito
-difícil. Todas as linhas abaixo podem ser executadas.
+O pacote traz cinco fotografias reais do estudo, de fácil a difícil.
+Todas as linhas abaixo podem ser executadas.
 
 ``` r
 
-library(LepiVisionR)
-fotos <- system.file("extdata", "photos", package = "LepiVisionR")
+library(lepiVisionR)
+fotos <- system.file("extdata", "photos", package = "lepiVisionR")
 escala <- read.csv(file.path(fotos, "scale.csv"))
 res <- analyze_larvae(file.path(fotos, "1_easy.jpg"), calibration = escala$px_per_mm[1], quiet = TRUE)
 res
@@ -90,13 +90,12 @@ não interrompe as outras.
 
 ``` r
 
-f <- file.path(fotos, c("2_intermediate.jpg", "5_brown.jpg", "ausente.jpg"))
-lote <- analyze_larvae(f, calibration = 10, quiet = TRUE)
+f <- c(system.file("extdata", "leaf.jpg", package = "lepiVisionR"), "ausente.jpg")
+lote <- analyze_larvae(f, calibration = 2.09, quiet = TRUE)
 lote$images[, c("image", "n_larvae", "status")]
-#>                image n_larvae status
-#> 1 2_intermediate.jpg        1     ok
-#> 2        5_brown.jpg        1     ok
-#> 3        ausente.jpg       NA failed
+#>         image n_larvae status
+#> 1    leaf.jpg        1     ok
+#> 2 ausente.jpg       NA failed
 ```
 
 [`reprocess_larvae()`](https://wilhanvalasco.github.io/LepiVisionR/reference/reprocess_larvae.md)
@@ -130,7 +129,7 @@ estão sobre solo nu são as que mais passam sem marca. Em fotos sem
 lagarta, 47 de 130 tiveram marca falsa, a maioria em mariposas adultas,
 lesmas, minhocas e piolhos-de-cobra.
 
-Com a região certa, o comprimento diferiu da referência em 1,8% na média
+Com a região certa, o comprimento diferiu da referência em 1,7% na média
 (54 contornos aceitos pelo pacote). A referência foi traçada na imagem
 com assistência de inteligência artificial, sem paquímetro. Em
 milímetros, a escala é a maior fonte de erro.

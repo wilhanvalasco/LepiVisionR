@@ -1,20 +1,21 @@
-# LepiVisionR
+# lepiVisionR
 
-[![R-CMD-check](https://github.com/wilhanvalasco/LepiVisionR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/wilhanvalasco/LepiVisionR/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/wilhanvalasco/lepiVisionR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/wilhanvalasco/lepiVisionR/actions/workflows/R-CMD-check.yaml)
 
 Detection and size measurement of caterpillars from photographs.
 *[Português abaixo](#portugu%C3%AAs)*
 
 ``` r
 
+# after acceptance on CRAN: install.packages("lepiVisionR")
 install.packages(c("remotes", "shiny", "zip"))
-remotes::install_github("wilhanvalasco/LepiVisionR")
-LepiVisionR::run_app()
+remotes::install_github("wilhanvalasco/lepiVisionR")
+lepiVisionR::run_app()
 ```
 
 ``` r
 
-library(LepiVisionR)
+library(lepiVisionR)
 res <- analyze_larvae("photo.jpg", calibration = 12)   # 12 pixels per mm
 plot(res)
 export_results(res, "results")
@@ -24,7 +25,7 @@ res <- analyze_larvae("field_photos/", calibration = "photo")
 ```
 
 ![Original and processed photograph in the
-application](reference/figures/app-compare.png)
+application](reference/figures/app-compare.jpg)
 
 Original and processed photograph in the application
 
@@ -55,8 +56,10 @@ reference](https://wilhanvalasco.github.io/LepiVisionR/reference/index.html)
 
 ## Validation
 
-Results on photographs kept out of training. A mark is correct when it
-overlaps the reference box by at least 0.30.
+Results on photographs kept out of training. A mark is correct when its
+intersection over union with the reference box reaches 0.30. In the two
+public sets (last rows), whose boxes can be larger than the body, a mark
+with at least 70% of its area inside the box also counts.
 
 | Photographs | Caterpillars | Found | Marks correct |
 |----|----|----|----|
@@ -101,7 +104,7 @@ photographs are not redistributed.
 
 Localiza lagartas em fotografias, contorna o corpo, mede pela linha
 central e classifica por tamanho. Use
-[`LepiVisionR::run_app()`](https://wilhanvalasco.github.io/LepiVisionR/reference/run_app.md)
+[`lepiVisionR::run_app()`](https://wilhanvalasco.github.io/LepiVisionR/reference/run_app.md)
 e escolha PT. O aplicativo tem as abas Analisar, Lote, Relatório e
 Exportar, com fotografias reais de exemplo. Em fotos fora do treino,
 encontrou 84% das lagartas em soja em vaso (88% das marcações corretas),
